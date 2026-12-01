@@ -41,6 +41,7 @@ body.open .menu a:nth-child(2){transition-delay:.05s}body.open .menu a:nth-child
 .hero .eyebrow{font-size:12px;letter-spacing:.4em;color:var(--sub)}
 .hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(56px,11vw,150px);line-height:1.08;letter-spacing:-.02em;margin-top:18px}
 .hero h1 span{color:var(--p)}
+.hero h1,.hero p,.hero .eyebrow{max-width:55vw}
 .hero p{margin-top:36px;font-size:clamp(16px,1.6vw,20px);color:var(--sub);max-width:560px}
 .scroll{position:absolute;left:40px;bottom:36px;font-size:11px;letter-spacing:.3em;color:var(--sub);display:flex;align-items:center;gap:14px}
 .scroll::after{content:"";width:60px;height:1px;background:var(--sub);animation:sl 2.4s infinite}
@@ -101,6 +102,21 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
 .rv.on{opacity:1;transform:none}
 
+
+.ph{background:#000;color:#555;display:flex;align-items:flex-end;justify-content:flex-start;padding:14px 16px;font-size:11px;letter-spacing:.2em;width:100%}
+.ph-hero{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:34vw;max-width:460px;aspect-ratio:3/4}
+.ph-wide{aspect-ratio:16/7;margin-bottom:72px}
+.land .ph{aspect-ratio:4/5;margin-bottom:24px}
+.ph-ether{aspect-ratio:21/8;margin-bottom:1px}
+.work .ph{width:120px;aspect-ratio:3/4;padding:8px;font-size:9px}
+.work{grid-template-columns:200px 120px 1fr auto !important}
+@media(max-width:900px){
+  .hero h1,.hero p,.hero .eyebrow{max-width:none}
+  .ph-hero{position:static;transform:none;width:100%;max-width:none;aspect-ratio:4/3;margin-top:40px}
+  .hero{height:auto;padding-top:120px;padding-bottom:100px}
+  .work{grid-template-columns:90px 1fr auto !important}
+  .work .ph{width:90px}
+}
 @media(max-width:900px){
   .in{padding:0 24px}
   header{padding:22px 24px}
@@ -137,6 +153,7 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
   <div class="eyebrow rv">THE CHRONICLE OF ETHERIA</div>
   <h1 class="rv">에테리아<br><span>전기</span></h1>
   <p class="rv">해는 동쪽을, 달은 서쪽을 다스린다.<br>그 사이에서 사람들은 사랑하고, 배신하고, 왕관을 다툰다.</p>
+  <div class="ph ph-hero rv">IMAGE · 메인 비주얼</div>
   <div class="scroll">SCROLL</div>
 </section>
 
@@ -146,6 +163,7 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
       <div class="num rv">01<b>대륙</b></div>
       <h2 class="statement rv">해와 달은<br><em>같은 하늘에 뜨지 않는다.</em></h2>
     </div>
+    <div class="ph ph-wide rv">IMAGE · 에테리아 대륙 지도</div>
     <div class="body2">
       <div></div>
       <div class="txt rv">
@@ -164,21 +182,25 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
     </div>
     <div class="lands">
       <div class="land rv">
+        <div class="ph">IMAGE · WEST</div>
         <div class="dir">WEST</div><h3>루나리아</h3><div class="k">달의 제국 · 서대제국</div>
         <p>대륙에서 가장 강한 기사단과 가장 오래된 마도단을 가진 나라. 명예와 맹세를 목숨보다 무겁게 여기고, 보름달이 뜨는 밤마다 황궁에서 기사 서임식이 열린다.</p>
         <div class="units">황실 다섯 부대<br>은월 기사단 · 삭월 기사단<br>만월 친위대 · 월광 마도단 · 월식대</div>
       </div>
       <div class="land rv">
+        <div class="ph">IMAGE · EAST</div>
         <div class="dir">EAST</div><h3>헬리오스</h3><div class="k">태양의 제국 · 동대제국</div>
         <p>금과 궁정과 사교계의 나라. 루나리아가 칼로 다스린다면 헬리오스는 금화와 혼인과 소문으로 다스린다. 이곳에선 칼보다 소문이 사람을 더 많이 죽인다.</p>
         <div class="units">라이너 대공가 · 에스테르 대공가<br>발렌 후작가 · 아스텔 백작가</div>
       </div>
       <div class="land rv">
+        <div class="ph">IMAGE · NORTH</div>
         <div class="dir">NORTH</div><h3>노르덴</h3><div class="k">얼음 부족 연합</div>
         <p>왕관 대신 얼음 도끼를 드는 땅. 왕이 없고 부족장들이 모인 '서리 회의'가 큰일을 정한다. 겨울이 길어 식량이 모자라는 해면 남쪽 국경을 넘는다.</p>
         <div class="units">5년 전 · 서리 전쟁</div>
       </div>
       <div class="land rv">
+        <div class="ph">IMAGE · SOUTH</div>
         <div class="dir">SOUTH</div><h3>세렌 군도</h3><div class="k">자유 무역항의 바다</div>
         <p>대륙의 향신료와 비단, 소문과 밀수품이 모두 이 항구들을 거쳐 간다. 어느 제국에도 완전히 속하지 않고, 항구마다 주인이 따로 있다.</p>
         <div class="units">헬리오스 쪽 바닷길 · 에스테르 대공가</div>
@@ -193,6 +215,7 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
       <div class="num rv">03<b>에테르와 신앙</b></div>
       <h2 class="statement rv">보이지 않는 힘과,<br><em>누구도 뒤집지 못하는 판결.</em></h2>
     </div>
+    <div class="ph ph-ether rv">IMAGE · 에테르</div>
     <div class="grid4 rv">
       <div><small>ETHER</small><h3>에테르</h3><p>공기와 물과 피 속에 흐르는 보이지 않는 힘. 타고난 사람만 다룰 수 있고, 그중에서도 극소수만 '마법사'라 불린다.</p></div>
       <div><small>MAGIC</small><h3>마도와 금화</h3><p>루나리아는 에테르를 학문으로 다듬어 마도단을 세웠다. 헬리오스는 마법사를 믿지 않는다. 대신 마법사를 고용할 금화를 믿는다.</p></div>
@@ -225,9 +248,9 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
       <h2 class="statement rv">에테리아에서<br><em>쓰이고 있는 이야기.</em></h2>
     </div>
     <div class="works">
-      <div class="work soon rv"><div class="part">PART 1 · 루나리아</div><div><b>황실 다섯 부대 시리즈</b><span>은월 · 삭월 · 만월 · 월광 · 월식</span></div><div class="arr">준비 중</div></div>
-      <a class="work rv" href="helios.html"><div class="part">PART 2 · 헬리오스</div><div><b>결혼 첫날밤, 남편은 첫사랑에게 갔다</b><span>북부대공 루카스 vs 남부대공 로렌초</span></div><div class="arr">→</div></a>
-      <div class="work soon rv"><div class="part">PART 3 · 노르덴 · 세렌</div><div><b>얼음과 바다의 이야기</b><span>아직 쓰이지 않았다</span></div><div class="arr">준비 중</div></div>
+      <div class="work soon rv"><div class="part">PART 1 · 루나리아</div><div class="ph">COVER</div><div><b>황실 다섯 부대 시리즈</b><span>은월 · 삭월 · 만월 · 월광 · 월식</span></div><div class="arr">준비 중</div></div>
+      <a class="work rv" href="helios.html"><div class="part">PART 2 · 헬리오스</div><div class="ph">COVER</div><div><b>결혼 첫날밤, 남편은 첫사랑에게 갔다</b><span>북부대공 루카스 vs 남부대공 로렌초</span></div><div class="arr">→</div></a>
+      <div class="work soon rv"><div class="part">PART 3 · 노르덴 · 세렌</div><div class="ph">COVER</div><div><b>얼음과 바다의 이야기</b><span>아직 쓰이지 않았다</span></div><div class="arr">준비 중</div></div>
     </div>
   </div>
 </section>
