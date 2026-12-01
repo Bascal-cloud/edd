@@ -30,8 +30,16 @@ nav a{font-size:13px;color:var(--sub);text-decoration:none;white-space:nowrap;le
 nav a:hover{color:var(--p)}
 
 /* hero */
-.hero{height:380px;background:url(hero.jpg) center 18%/cover no-repeat}
-@media(max-width:600px){.hero{height:300px}}
+.hero{min-height:440px;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(8,6,20,.78) 100%),url(hero.jpg) center 18%/cover no-repeat;color:#fff;display:flex;align-items:flex-end;padding:0 0 44px}
+.hero .wrap{width:100%}
+.hero .en{font-size:11px;letter-spacing:.38em;opacity:.75}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:34px;margin:6px 0 12px}
+.hero p{font-size:15px;line-height:1.8;opacity:.92;max-width:520px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.hero p em{color:#fff}
+.play{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;background:#fff;color:var(--p);font-weight:700;font-size:15px;text-decoration:none;border-radius:2px;transition:.25s}
+.play:hover{background:var(--p);color:#fff}
+.play[aria-disabled=true]{opacity:.85}
+@media(max-width:600px){.hero{min-height:420px}.hero h1{font-size:28px}}
 
 /* divider */
 .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0}
@@ -142,17 +150,17 @@ footer p{font-size:13px;opacity:.65;margin-top:10px}
   <a href="./" style="color:#2f2498;font-weight:600">← 에테리아</a>  <a href="#empire">제국</a><a href="#powers">세 축</a><a href="#houses">가문</a><a href="#rules">사교계</a><a href="#people">인물</a><a href="#play">플레이</a>
 </div></nav>
 
-<header class="hero" role="img" aria-label="루카스와 리디아"></header>
-
-
-<section id="empire" style="padding-top:64px">
+<header class="hero" id="empire">
   <div class="wrap">
-    <div class="sh"><div class="en">The Empire</div><h2>헬리오스 제국</h2><div class="orn"><i></i></div></div>
-    <p>태양을 섬기는 대륙 동쪽의 제국. 서쪽 달의 제국 루나리아가 기사와 마도의 나라라면, 헬리오스는 <em>금과 궁정과 사교계</em>의 나라다.</p>
-    <p>이곳에선 칼보다 소문이 사람을 더 많이 죽인다.</p>
-    <p>늙은 황제 아우렐 3세의 기침이 잦아지면서, 황태자와 2황자의 후계 다툼이 수면 아래서 시작됐다.</p>
+    <div class="en">THE EMPIRE</div>
+    <h1>헬리오스 제국</h1>
+    <p>태양을 섬기는 대륙 동쪽의 제국. 헬리오스는 <em>금과 궁정과 사교계</em>의 나라다. 이곳에선 칼보다 소문이 사람을 더 많이 죽인다.</p>
+    <p>늙은 황제 아우렐 3세의 기침이 잦아지면서, 후계 다툼이 수면 아래서 시작됐다.</p>
+    <a class="play" id="playBtn" href="#" aria-disabled="true" onclick="if(this.getAttribute('href')==='#'){alert('곧 공개됩니다!');return false}">플레이하러 가기 →</a>
   </div>
-</section>
+</header>
+
+
 
 <section id="powers" class="alt">
   <div class="wrap">
