@@ -142,6 +142,15 @@ footer p{font-size:13px;opacity:.65;margin-top:10px}
   .starts{grid-template-columns:1fr}
   .subs img{width:80px;height:80px}
 }
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s ease}
+.rv.on{opacity:1;transform:none}
+.hero .wrap>*{opacity:0;transform:translateY(24px);animation:up 1s ease forwards}
+.hero .wrap>*:nth-child(2){animation-delay:.12s}.hero .wrap>*:nth-child(3){animation-delay:.24s}.hero .wrap>*:nth-child(4){animation-delay:.36s}.hero .wrap>*:nth-child(5){animation-delay:.48s}
+@keyframes up{to{opacity:1;transform:none}}
+.hero{background-size:110%;animation:zoom 14s ease-out forwards}
+@keyframes zoom{from{background-size:auto,118%}to{background-size:auto,104%}}
+@media(max-width:600px){.hero{animation:none;background-size:cover}}
 </style>
 </head>
 <body>
@@ -302,5 +311,10 @@ footer p{font-size:13px;opacity:.65;margin-top:10px}
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('section .sh, section .wrap>p, .powers>div, .note, .house, .rule, .char, .subs>div, .start, .status, .cmds, footer .wrap>*').forEach(el=>el.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
+</script>
 </body>
 </html>
