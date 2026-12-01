@@ -114,6 +114,13 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
 
 .work .ph{transition:background .45s ease,transform .45s ease}
 .work:hover .ph,.work:active .ph,.work:focus-visible .ph,.work.tap .ph{background:var(--p);color:rgba(255,255,255,.6);transform:scale(1.04)}
+
+.mapbox{position:relative;margin-bottom:72px}
+.mapbox img{width:100%;display:block}
+.zone{position:absolute;cursor:default}
+.zone span{position:absolute;transform:translate(-50%,-40%);font-family:var(--serif);font-weight:800;font-size:clamp(18px,2.4vw,30px);color:#fff;text-shadow:0 2px 14px rgba(20,12,60,.85),0 0 2px rgba(20,12,60,.6);white-space:nowrap;text-align:center;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none}
+.zone span small{display:block;font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.2em;opacity:.85}
+.zone:hover span,.zone.tap span{opacity:1;transform:translate(-50%,-50%)}
 @media(max-width:900px){
   .hero h1,.hero p,.hero .eyebrow{max-width:none}
   .ph-hero{position:static;transform:none;width:100%;max-width:none;aspect-ratio:4/3;margin-top:40px}
@@ -167,7 +174,13 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
       <div class="num rv">01<b>대륙</b></div>
       <h2 class="statement rv">해와 달은<br><em>같은 하늘에 뜨지 않는다.</em></h2>
     </div>
-    <img class="rv" src="map.jpg" alt="에테리아 대륙 지도" style="width:100%;aspect-ratio:1920/1088;object-fit:cover;margin-bottom:72px">
+    <div class="mapbox rv">
+      <img src="map.jpg" alt="에테리아 대륙 지도">
+      <div class="zone" style="left:6%;top:30%;width:38%;height:45%"><span style="left:30%;top:45%">루나리아<small>서대제국</small></span></div>
+      <div class="zone" style="left:44%;top:22%;width:48%;height:40%"><span style="left:45%;top:50%">헬리오스<small>동대제국</small></span></div>
+      <div class="zone" style="left:8%;top:8%;width:84%;height:14%"><span style="left:50%;top:60%">노르덴<small>얼음 부족 연합</small></span></div>
+      <div class="zone" style="left:55%;top:62%;width:40%;height:30%"><span style="left:55%;top:50%">세렌 군도<small>자유 무역항</small></span></div>
+    </div>
     <div class="body2">
       <div></div>
       <div class="txt rv">
@@ -268,6 +281,7 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*0.08+'s';io.observe(el)});
 document.querySelectorAll('.work').forEach(w=>w.addEventListener('touchstart',()=>{document.querySelectorAll('.work.tap').forEach(x=>x.classList.remove('tap'));w.classList.add('tap')},{passive:true}));
+document.querySelectorAll('.zone').forEach(z=>z.addEventListener('touchstart',()=>{document.querySelectorAll('.zone.tap').forEach(x=>x.classList.remove('tap'));z.classList.add('tap')},{passive:true}));
 </script>
 </body>
 </html>
