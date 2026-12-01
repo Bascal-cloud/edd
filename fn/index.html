@@ -110,6 +110,9 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
 .ph-ether{aspect-ratio:21/8;margin-bottom:1px}
 .work .ph{width:120px;aspect-ratio:3/4;padding:8px;font-size:9px}
 .work{grid-template-columns:200px 120px 1fr auto !important}
+
+.work .ph{transition:background .45s ease,transform .45s ease}
+.work:hover .ph,.work:active .ph,.work:focus-visible .ph,.work.tap .ph{background:var(--p);color:rgba(255,255,255,.6);transform:scale(1.04)}
 @media(max-width:900px){
   .hero h1,.hero p,.hero .eyebrow{max-width:none}
   .ph-hero{position:static;transform:none;width:100%;max-width:none;aspect-ratio:4/3;margin-top:40px}
@@ -263,6 +266,7 @@ footer .meta{display:flex;justify-content:space-between;margin-top:80px;font-siz
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*0.08+'s';io.observe(el)});
+document.querySelectorAll('.work').forEach(w=>w.addEventListener('touchstart',()=>{document.querySelectorAll('.work.tap').forEach(x=>x.classList.remove('tap'));w.classList.add('tap')},{passive:true}));
 </script>
 </body>
 </html>
