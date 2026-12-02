@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>헬리오스 제국 — 에테리아 전기</title>
+<meta name="description" content="태양을 섬기는 금과 궁정과 사교계의 나라, 헬리오스 제국.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --p:#2f2498; --p2:#4a3fc0; --pl:#f3f1fc; --ink:#1d1a3a; --sub:#6e6a8c; --line:#e3e0f2; --w:#fff;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  --serif:'Nanum Myeongjo',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--w);line-height:1.75;font-size:16px;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif)}
+em{font-style:normal;font-family:var(--serif);font-weight:800;color:var(--p)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:14px;padding-bottom:14px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{font-size:13px;color:var(--sub);text-decoration:none;white-space:nowrap;letter-spacing:.02em}
+nav a:hover{color:var(--p)}
+
+/* hero */
+.hero{min-height:440px;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(8,6,20,.78) 100%),url(helios_city.jpg) center 40%/cover no-repeat;color:#fff;display:flex;align-items:flex-end;padding:0 0 44px}
+.hero .wrap{width:100%}
+.hero .en{font-size:11px;letter-spacing:.38em;opacity:.75}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:34px;margin:6px 0 12px}
+.hero p{font-size:15px;line-height:1.8;opacity:.92;max-width:520px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.hero p em{color:#fff}
+.play{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;background:#fff;color:var(--p);font-weight:700;font-size:15px;text-decoration:none;border-radius:2px;transition:.25s}
+.play:hover{background:var(--p);color:#fff}
+.play[aria-disabled=true]{opacity:.85}
+@media(max-width:600px){.hero{min-height:420px}.hero h1{font-size:28px}}
+
+/* divider */
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0}
+.orn::before,.orn::after{content:"";height:1px;width:72px;background:currentColor;opacity:.35}
+.orn i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor;display:block}
+
+/* sections */
+section{padding:88px 0}
+section.alt{background:var(--p);color:var(--w)}
+section.soft{background:var(--pl)}
+.sh{text-align:center;margin-bottom:48px}
+.sh .en{font-size:11px;letter-spacing:.38em;color:var(--sub);text-transform:uppercase}
+.sh h2{font-family:var(--serif);font-weight:800;font-size:30px;margin-top:8px;color:var(--p)}
+section.alt .sh .en{color:rgba(255,255,255,.6)}
+section.alt .sh h2{color:var(--w)}
+section.alt .orn{color:var(--w)}
+.sh .orn{color:var(--p)}
+.lead{font-size:16px;color:var(--sub);text-align:center;max-width:560px;margin:0 auto}
+section.alt .lead{color:rgba(255,255,255,.78)}
+p+p{margin-top:14px}
+
+/* powers */
+.powers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);margin-top:40px}
+.powers div{background:var(--p);padding:28px 14px;text-align:center}
+.powers small{display:block;font-size:11px;letter-spacing:.2em;opacity:.6}
+.powers b{display:block;font-family:var(--serif);font-size:18px;margin:8px 0 12px}
+.powers span{font-size:13px;opacity:.8;line-height:1.7}
+.note{margin-top:36px;font-size:15px;color:rgba(255,255,255,.82);text-align:center}
+
+/* houses */
+.house{display:grid;grid-template-columns:4px 1fr;gap:22px;padding:28px 0;border-top:1px solid var(--line)}
+.house:last-child{border-bottom:1px solid var(--line)}
+.house .bar{background:var(--c)}
+.house h3{font-family:var(--serif);font-size:22px;font-weight:800}
+.house h3 small{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--c);margin-left:10px;letter-spacing:.04em}
+.house .crest{font-size:13px;color:var(--sub);margin:4px 0 10px}
+.house p{font-size:15px}
+
+/* rules */
+.rule{border:1px solid rgba(255,255,255,.2);padding:30px 28px;margin-top:20px}
+.rule h3{font-family:var(--serif);font-size:20px;margin-bottom:12px}
+.rule p,.rule li{font-size:15px;color:rgba(255,255,255,.86)}
+.rule ol{list-style:none;counter-reset:n;margin-top:12px}
+.rule ol li{counter-increment:n;padding-left:34px;position:relative;margin-top:10px}
+.rule ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:22px;height:22px;border:1px solid rgba(255,255,255,.5);border-radius:50%;font-size:12px;display:grid;place-items:center}
+.rule.hi{background:var(--w);color:var(--ink);border-color:var(--w)}
+.rule.hi h3{color:var(--p)}
+.rule.hi p{color:var(--ink)}
+.fan{display:grid;grid-template-columns:1fr auto;gap:8px 20px;margin-top:6px}
+.fan dt{font-size:15px;color:rgba(255,255,255,.86)}
+.fan dd{font-family:var(--serif);font-weight:700;font-size:15px;text-align:right}
+.cal{margin-top:4px}
+.cal div{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+.cal div:first-child{border-top:0}
+.cal time{font-size:13px;opacity:.6;padding-top:3px}
+.cal b{font-family:var(--serif);font-size:17px;display:block}
+.cal span{font-size:14px;opacity:.75}
+
+/* characters */
+.chars{display:grid;gap:56px}
+.char{display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:center}
+.char img{width:180px;height:180px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 0 0 7px var(--w),0 0 0 8px var(--c)}
+.char .role{font-size:12px;letter-spacing:.08em;color:var(--c);font-weight:600}
+.char h3{font-family:var(--serif);font-size:26px;font-weight:800;margin:2px 0 10px}
+.char p{font-size:15px}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:72px;padding-top:48px;border-top:1px solid var(--line);text-align:center}
+.subs img{width:96px;height:96px;object-fit:cover;border-radius:50%;margin:0 auto 12px;box-shadow:0 0 0 1px var(--line)}
+.subs b{font-family:var(--serif);font-size:17px;display:block}
+.subs span{font-size:13px;color:var(--sub)}
+
+/* play */
+.starts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.start{border:1px solid rgba(255,255,255,.22);padding:26px 24px}
+.start small{font-size:11px;letter-spacing:.3em;opacity:.6}
+.start h3{font-family:var(--serif);font-size:20px;margin:6px 0 10px}
+.start p{font-size:14px;opacity:.82}
+.status{background:var(--w);color:var(--ink);padding:24px 26px;margin-top:16px;font-size:15px;line-height:2}
+.status small{display:block;font-size:12px;color:var(--sub);letter-spacing:.06em;margin-bottom:6px}
+.cmds{margin-top:16px;border:1px solid rgba(255,255,255,.22);padding:26px 28px}
+.cmds h3{font-family:var(--serif);font-size:20px;margin-bottom:10px}
+.cmds dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+.cmds dt{font-weight:600;font-size:15px}
+.cmds dd{font-size:15px;opacity:.82}
+.mode{margin-top:16px;background:var(--w);color:var(--ink);padding:22px 26px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mode small{font-size:12px;color:var(--sub);width:100%}
+.mode b{font-family:var(--serif);font-size:24px;color:var(--p)}
+.mode span{font-size:14px;color:var(--sub)}
+
+footer{background:var(--p);color:var(--w);text-align:center;padding:24px 0 80px}
+footer .end{font-family:var(--serif);font-size:22px;font-weight:700}
+footer p{font-size:13px;opacity:.65;margin-top:10px}
+
+@media(max-width:600px){
+  body{font-size:15px}
+  section{padding:68px 0}
+  .sh h2{font-size:26px}
+  .powers{grid-template-columns:1fr}
+  .char{grid-template-columns:1fr;text-align:center;gap:20px}
+  .char img{margin:0 auto;width:150px;height:150px}
+  .starts{grid-template-columns:1fr}
+  .subs img{width:80px;height:80px}
+}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s ease}
+.rv.on{opacity:1;transform:none}
+.hero .wrap>*{opacity:0;transform:translateY(24px);animation:up 1s ease forwards}
+.hero .wrap>*:nth-child(2){animation-delay:.12s}.hero .wrap>*:nth-child(3){animation-delay:.24s}.hero .wrap>*:nth-child(4){animation-delay:.36s}.hero .wrap>*:nth-child(5){animation-delay:.48s}
+@keyframes up{to{opacity:1;transform:none}}
+.hero{background-size:110%;animation:zoom 14s ease-out forwards}
+@keyframes zoom{from{background-size:auto,118%}to{background-size:auto,104%}}
+@media(max-width:600px){.hero{animation:none;background-size:cover}}
+
+/* figures */
+.figs{display:grid;gap:0}
+.fig{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:26px 0;border-top:1px solid var(--line)}
+.fig:last-child{border-bottom:1px solid var(--line)}
+.fig .tag{font-size:12px;color:var(--c,var(--p));font-weight:600;letter-spacing:.04em;padding-top:6px}
+.fig h3{font-family:var(--serif);font-size:21px;font-weight:800}
+.fig h3 small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--sub);margin-left:8px}
+.fig p{font-size:15px;margin-top:6px}
+section.alt .fig{border-color:rgba(255,255,255,.16)}
+section.alt .fig .tag{color:rgba(255,255,255,.6)}
+section.alt .fig h3 small{color:rgba(255,255,255,.6)}
+section.alt .fig p{color:rgba(255,255,255,.86)}
+/* symbols */
+.syms{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.syms div{background:var(--w);padding:26px 22px}
+.syms small{font-size:11px;letter-spacing:.24em;color:var(--sub)}
+.syms b{display:block;font-family:var(--serif);font-size:19px;color:var(--p);margin:6px 0 8px}
+.syms span{font-size:14px;color:var(--ink);line-height:1.7;display:block}
+.motto{margin-top:36px;text-align:center;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--p)}
+.motto small{display:block;font-family:var(--sans);font-size:12px;color:var(--sub);font-weight:400;margin-top:6px;letter-spacing:.04em}
+/* works */
+.work{display:grid;grid-template-columns:160px 1fr;gap:26px;align-items:center;border:1px solid rgba(255,255,255,.22);padding:24px}
+.work img{width:160px;aspect-ratio:2/3;object-fit:cover}
+.work small{font-size:11px;letter-spacing:.3em;opacity:.6}
+.work h3{font-family:var(--serif);font-size:21px;margin:6px 0 10px}
+.work p{font-size:14px;opacity:.85}
+.work .who{margin-top:12px;font-size:13px;opacity:.7}
+.work a{display:inline-block;margin-top:16px;color:#fff;font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+@media(max-width:600px){.syms{grid-template-columns:1fr}.fig{grid-template-columns:1fr;gap:4px}.work{grid-template-columns:1fr}.work img{width:140px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="./" style="color:#2f2498;font-weight:600">← 에테리아</a>  <a href="#symbols">상징</a><a href="#imperial">황실</a><a href="#court">궁정</a><a href="#houses">가문</a><a href="#manners">예절</a><a href="#season">행사</a><a href="#works">이야기</a>
+</div></nav>
+
+<header class="hero" id="empire">
+  <div class="wrap">
+    <div class="en">THE EMPIRE</div>
+    <h1>헬리오스 제국</h1>
+    <p>태양을 섬기는 대륙 동쪽의 제국. 서쪽의 달의 제국 루나리아가 기사와 마도의 나라라면, 헬리오스는 <em>금과 궁정과 사교계</em>의 나라다. 이곳에선 칼보다 소문이 사람을 더 많이 죽인다.</p>
+    <p>늙은 황제 아우렐 3세의 기침이 잦아지면서, 후계 다툼이 수면 아래서 시작됐다.</p>
+    <a class="play" id="playBtn" href="https://crack.wrtn.ai/detail/6b0ec30914e3f49bc816e10f" target="_blank" rel="noopener">플레이하러 가기 →</a>
+  </div>
+</header>
+
+<section id="symbols">
+  <div class="wrap">
+    <div class="sh"><div class="en">Symbols</div><h2>제국의 상징</h2><div class="orn"><i></i></div></div>
+    <div class="syms">
+      <div><small>국장</small><b>열두 줄기의 황금 태양</b><span>열두 줄기 빛은 제국을 세운 열두 가문을 뜻한다. 지금 남은 가문은 일곱뿐이다.</span></div>
+      <div><small>황실의 색</small><b>금과 흰색</b><span>온몸을 금색으로 두를 수 있는 건 황족뿐이다. 귀족은 장식에만 금을 쓴다.</span></div>
+      <div><small>수도</small><b>솔리스</b><span>대륙에서 가장 해가 오래 드는 도시. 황궁 '황금궁'과 대신전이 언덕 위에 마주 서 있다.</span></div>
+      <div><small>국교</small><b>태양신 대신전</b><span>황제의 대관과 귀족의 혼인을 인가하는 곳. 혼인 무효 청원도 이곳에서 심사한다.</span></div>
+    </div>
+    <p class="motto">빛 아래 숨길 것은 없다<small>헬리오스 황실의 표어 — 귀족들은 이 말을 "소문은 결국 다 퍼진다"로 읽는다</small></p>
+  </div>
+</section>
+
+<section id="imperial" class="alt">
+  <div class="wrap">
+    <div class="sh"><div class="en">The Imperial Family</div><h2>황실</h2><div class="orn"><i></i></div></div>
+    <div class="figs">
+      <div class="fig"><div class="tag">황제</div><div><h3>아우렐 헬리오스 3세<small>58</small></h3><p>30년을 재위한 노련한 군주. 신하들을 서로 견제시키는 균형술로 제국을 다스려 왔다. 2년 전부터 잦아진 기침을 숨기며 공식 석상에 드물게 나온다.</p></div></div>
+      <div class="fig"><div class="tag">황후</div><div><h3>셀레스틴 황후<small>54</small></h3><p>대신전 대사제 가문 출신으로 황태자의 생모. 말수가 적고 늘 흰 옷을 입는다. 대신전이 그녀의 뜻을 거스른 적은 한 번도 없다.</p></div></div>
+      <div class="fig"><div class="tag">황태자</div><div><h3>클로비스 헬리오스<small>30</small></h3><p>황후 소생의 장자. 원칙과 법도를 따지는 원칙주의자. 다음 황좌에 앉으려면 군부의 지지가 필요하다.</p></div></div>
+      <div class="fig"><div class="tag">제2황자</div><div><h3>마르셀 헬리오스<small>25</small></h3><p>후궁 소생. 사교계의 총아이자 연회의 꽃. 웃음이 헤프지만, 그 웃음 뒤에 재상파의 자금이 있다.</p></div></div>
+      <div class="fig"><div class="tag">후궁</div><div><h3>엘로이즈 후궁<small>46</small></h3><p>재상 발렌 후작의 누이이자 마르셀의 생모. 재상파가 2황자를 미는 가장 단순한 이유다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="court">
+  <div class="wrap">
+    <div class="sh"><div class="en">The Court</div><h2>궁정의 인물들</h2><div class="orn"><i></i></div></div>
+    <div class="figs">
+      <div class="fig" style="--c:#466f8f"><div class="tag">재상</div><div><h3>오르반 발렌 후작<small>52</small></h3><p>행정과 세금, 사교계 여론을 쥔 문관의 수장. 늘 온화하게 웃고, 절대 직접 손을 더럽히지 않는다.</p></div></div>
+      <div class="fig" style="--c:#5b6383"><div class="tag">북부대공</div><div><h3>루카스 폰 라이너<small>29</small></h3><p>라이너 대공가의 가주이자 제국 기사단 총사령관. 전장의 천재. 황태자파와 2황자파 모두 그를 원하지만, 아직 어느 쪽에도 서지 않았다.</p></div></div>
+      <div class="fig" style="--c:#a3304d"><div class="tag">남부대공</div><div><h3>로렌초 에스테르<small>27</small></h3><p>남부의 바닷길과 은행을 쥔 젊은 대공. 사교계의 한량으로 통하지만, 7년 동안 남부의 돈줄을 하나로 묶어 왔다. 2황자 마르셀의 술친구.</p></div></div>
+      <div class="fig" style="--c:#8a6a3d"><div class="tag">살롱 여주인</div><div><h3>이졸데 드 노아 백작 부인<small>38</small></h3><p>수도 최고의 살롱 '은방패'의 주인. 그녀의 살롱에 초대받지 못한 영애는 그해 사교계에 없는 사람이 된다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="powers" class="alt">
+  <div class="wrap">
+    <div class="sh"><div class="en">Three Powers</div><h2>궁정의 세 축</h2><div class="orn"><i></i></div></div>
+    <div class="powers">
+      <div><small>군부</small><b>라이너 대공가</b><span>제국 기사단<br>북부 국경</span></div>
+      <div><small>남부 자본</small><b>에스테르 대공가</b><span>바닷길 · 무역<br>은행</span></div>
+      <div><small>재상파</small><b>발렌 후작가</b><span>행정 · 세금<br>사교계 여론</span></div>
+    </div>
+    <p class="note">다음 황제는 군대를 쥔 라이너가와 돈을 쥔 에스테르가가<br>어느 쪽에 서느냐로 정해진다.</p>
+  </div>
+</section>
+
+<section id="houses">
+  <div class="wrap">
+    <div class="sh"><div class="en">Noble Houses</div><h2>귀족 가문</h2><div class="orn"><i></i></div></div>
+    <div class="house" style="--c:#5b6383"><div class="bar"></div><div>
+      <h3>라이너 대공가<small>북부의 방패</small></h3>
+      <div class="crest">서리꽃을 문 은빛 늑대 · 검정과 은</div>
+      <p>대대로 기사단 총사령관을 낸 무가. 북부 요새 빙벽성과 수도의 대공저를 가졌다. 기사단이 황제보다 대공 말을 더 잘 듣는다는 말이 있다.</p>
+    </div></div>
+    <div class="house" style="--c:#a3304d"><div class="bar"></div><div>
+      <h3>에스테르 대공가<small>황금 석류</small></h3>
+      <div class="crest">반으로 갈라진 황금 석류 · 와인과 금</div>
+      <p>남부 세렌 해안의 대공가. 자체 함대와 은행을 가진 사실상의 소왕국. 7년 전 남부 봉기 때 장남 에드먼드를 잃었다.</p>
+    </div></div>
+    <div class="house" style="--c:#466f8f"><div class="bar"></div><div>
+      <h3>발렌 후작가<small>깃펜과 저울</small></h3>
+      <div class="crest">저울을 든 깃펜 · 회청색</div>
+      <p>대대로 재상을 낸 문관 가문. 행정과 세금을 쥐었고, 황궁에 떠도는 소문 절반은 발렌가가 만든다는 말이 있다.</p>
+    </div></div>
+    <div class="house" style="--c:#2f2498"><div class="bar"></div><div>
+      <h3>아스텔 백작가<small>황실 기록관</small></h3>
+      <div class="crest">봉인된 두루마리와 별 하나 · 남색</div>
+      <p>대대로 황실 기록관을 맡아 온 청렴한 중립 가문. 영지는 작지만 황제의 문서와 혈통 기록, 조약을 관리한다.</p>
+    </div></div>
+    <div class="house" style="--c:#8a6a3d"><div class="bar"></div><div>
+      <h3>드 노아 백작가<small>은방패</small></h3>
+      <div class="crest">은빛 방패와 깃털 · 은과 상아</div>
+      <p>수도 사교계의 안주인 가문. 대대로 살롱을 열어 왔고, 누가 누구와 춤췄는지는 이 가문이 가장 먼저 안다.</p>
+    </div></div>
+    <div class="house" style="--c:#b8608c"><div class="bar"></div><div>
+      <h3>몬테 남작가<small>시든 장미</small></h3>
+      <div class="crest">이제 아무도 기억하지 않는 문장 · 연분홍</div>
+      <p>빚더미에 앉아 작위만 남은 몰락 가문. 그런데도 영애의 드레스와 보석은 늘 새것이다.</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="manners" class="alt">
+  <div class="wrap">
+    <div class="sh"><div class="en">Manners & Customs</div><h2>예절과 문화</h2><div class="orn"><i></i></div></div>
+    <div class="rule">
+      <h3>서열과 호칭</h3>
+      <p>황족 > 대공 > 공작 > 후작 > 백작 > 자작 > 남작. 무도회장에는 서열이 높은 순서로 입장하고, 낮은 사람이 먼저 말을 걸 수 없다. 대공의 배우자는 대공비(부군)라 불리며 황족 바로 다음 자리에 선다.</p>
+    </div>
+    <div class="rule">
+      <h3>태양의 인사</h3>
+      <p>오른손을 가슴에 얹고 고개를 숙인다. 손바닥이 심장에 닿으면 충성, 손등이 닿으면 형식적인 예의다. 황족 앞에서는 상대가 말을 걸 때까지 고개를 들지 않는다.</p>
+    </div>
+    <div class="rule">
+      <h3>장갑의 예절</h3>
+      <p>공식 석상에서 귀족은 장갑을 벗지 않는다. 상대 앞에서 장갑을 벗는 건 두 가지 중 하나다. <em style="color:#fff">결투를 청하거나, 맨손으로 닿고 싶을 만큼 가깝거나.</em></p>
+    </div>
+    <div class="rule">
+      <h3>부채의 언어</h3>
+      <dl class="fan">
+        <dt>반만 펼쳐 턱을 가린다</dt><dd>관심 있어요</dd>
+        <dt>접은 부채로 손목을 두 번 친다</dt><dd>다가오지 마세요</dd>
+        <dt>부채를 떨어뜨린다</dt><dd>주워 주는 사람과 춤추겠어요</dd>
+      </dl>
+    </div>
+    <div class="rule">
+      <h3>정부에 관한 불문율</h3>
+      <p>귀족 부부가 각자 정부를 두는 건 공공연한 비밀이다. 단, 세 가지는 금기다.</p>
+      <ol>
+        <li>정부를 공식 행사에 동반하는 것</li>
+        <li>정부에게 가문의 보석을 주는 것</li>
+        <li>배우자의 원수를 정부로 삼는 것</li>
+      </ol>
+    </div>
+    <div class="rule hi">
+      <h3>결혼과 혼인 무효 청원</h3>
+      <p>귀족의 정략결혼은 황제가 인가하고, 이혼도 황제만 허락할 수 있다. 단 하나의 예외 — 결혼 후 1년이 지나도록 첫날밤이 치러지지 않았다면, 한쪽이 대신전에 청원해 결혼을 <em>없던 일</em>로 만들 수 있다. 청원이 받아들여지면 상대 가문은 제국의 웃음거리가 된다.</p>
+    </div>
+    <div class="rule">
+      <h3>「황금 깃펜」</h3>
+      <p>귀족들이 매주 몰래 돌려 읽는 익명 가십지. 필자 '깃펜 부인'의 정체는 아무도 모른다. 깃펜 1면에 오른 이름은 그 주 내내 모든 살롱에서 오르내린다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="season">
+  <div class="wrap">
+    <div class="sh"><div class="en">The Social Season</div><h2>연중 행사</h2><div class="orn"><i></i></div></div>
+    <div class="figs">
+      <div class="fig"><div class="tag">1월 1일</div><div><h3>신년 무도회<small>황금궁 황금의 홀</small></h3><p>사교 시즌의 개막. 누가 누구의 팔을 잡고 입장하느냐로 그해의 판도가 정해진다.</p></div></div>
+      <div class="fig"><div class="tag">3월</div><div><h3>데뷔탕트<small>은방패 살롱</small></h3><p>성인이 된 영애와 영식이 처음 사교계에 나서는 날. 첫 춤 상대가 그 사람의 첫 소문이 된다.</p></div></div>
+      <div class="fig"><div class="tag">5월</div><div><h3>황실 사냥 대회<small>황실 사냥터</small></h3><p>귀족 남성들이 무용을 겨룬다. 우승자는 원하는 사람에게 첫 사냥감을 바칠 수 있고, 그건 공개 구애로 받아들여진다.</p></div></div>
+      <div class="fig"><div class="tag">6월 하지</div><div><h3>태양제<small>수도 솔리스 전역</small></h3><p>헬리오스 최대의 축제. 해가 가장 긴 날 밤 가면무도회가 열리고, 가면 아래에선 신분을 묻지 않는다.</p></div></div>
+      <div class="fig"><div class="tag">9월</div><div><h3>수확 연회<small>황금궁</small></h3><p>사교 시즌의 마감. 이날까지 약혼과 파혼, 그해의 스캔들이 모두 정리된다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="works" class="alt">
+  <div class="wrap">
+    <div class="sh"><div class="en">Stories of Helios</div><h2>헬리오스의 이야기</h2><div class="orn"><i></i></div></div>
+    <div class="work">
+      <img src="helios_cover.webp" alt="결혼 첫날밤 남편은 첫사랑에게 갔다">
+      <div>
+        <small>STORY 01</small>
+        <h3>결혼 첫날밤, 남편은 첫사랑에게 갔다</h3>
+        <p>황명으로 북부대공 루카스와 결혼한 당신. 첫날밤 그는 첫사랑 리디아에게 갔다. 1년 뒤 신년 무도회, 당신은 남편의 원수 로렌초와 팔짱을 끼고 나타난다.</p>
+        <div class="who">루카스 폰 라이너 · 로렌초 에스테르 · 리디아 몬테</div>
+        <a href="https://crack.wrtn.ai/detail/6b0ec30914e3f49bc816e10f" target="_blank" rel="noopener">플레이하러 가기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="orn"><i></i></div>
+    <p class="end" style="opacity:1;margin-top:22px">빛 아래 숨길 것은 없다.</p>
+    <p>에테리아 전기 · 헬리오스 &nbsp;·&nbsp; 바스칼</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('section .sh, section .wrap>p, .powers>div, .note, .house, .rule, .fig, .syms>div, .motto, .work, footer .wrap>*').forEach(el=>el.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
+</script>
+</body>
+</html>
