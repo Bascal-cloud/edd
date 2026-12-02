@@ -275,6 +275,21 @@ section.dark .sh .en{color:rgba(255,255,255,.6)}section.dark .sh h2{color:#fff}s
 .oinfo .cr{font-size:12px;opacity:.6;margin:4px 0 12px;letter-spacing:.04em}
 .oinfo p{font-size:15px;opacity:.88}
 @media(max-width:600px){.ord{width:31%}.ord img{width:86px;height:86px}.ord b{font-size:14px}}
+.mhint{text-align:center;font-size:13px;opacity:.6;margin:-24px 0 26px;letter-spacing:.04em}
+.moonlit{position:relative;cursor:none;touch-action:pan-y;user-select:none}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px 40px;padding:20px 6px}
+.mi small{font-size:11px;letter-spacing:.3em;color:#9fb6ff}
+.mi b{display:block;font-family:var(--serif);font-size:21px;margin:6px 0 10px;color:#f1f4ff}
+.mi p{font-size:14.5px;line-height:1.8;color:rgba(235,240,255,.85)}
+.shade{position:absolute;inset:-30px;pointer-events:none;--x:50%;--y:30%;--r:150px;
+background:radial-gradient(circle var(--r) at var(--x) var(--y),rgba(190,210,255,.07) 0,rgba(8,12,28,.15) 55%,rgba(8,12,28,.97) 100%);transition:opacity 1.2s ease}
+.moonlit.full .shade{opacity:0}
+.moonlit.full{cursor:default}
+.fullmoon{display:block;margin:34px auto 0;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;padding:10px 20px;font-size:13px;font-family:var(--sans);cursor:pointer;letter-spacing:.04em;transition:.3s}
+.fullmoon span{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #fff;font-size:0;vertical-align:-1px;margin-right:6px;transition:.4s}
+.fullmoon.on span{background:#eef3ff;box-shadow:0 0 12px 3px rgba(200,220,255,.7)}
+.fullmoon:hover{background:rgba(255,255,255,.08)}
+@media(max-width:600px){.mgrid{grid-template-columns:1fr;gap:34px}.shade{--r:120px}}
 </style>
 </head>
 <body>
@@ -369,17 +384,15 @@ section.dark .sh .en{color:rgba(255,255,255,.6)}section.dark .sh h2{color:#fff}s
   </div>
 </section>
 
-<section id="manners">
+<section id="manners" class="dark">
   <div class="wrap">
     <div class="sh"><div class="en">Manners & Customs</div><h2>예절과 문화</h2><div class="orn"><i></i></div></div>
-    <div class="syms">
-      <div><small>맹세</small><b>달 아래의 맹세</b><span>보름달 아래서 한 맹세는 신전이 증인이 된다. 맹세를 깬 기사는 은반지를 빼앗기고, 신전 명부에서 이름이 지워진다.</span></div>
-      <div><small>인사</small><b>검의 예</b><span>칼자루를 상대 쪽으로 내밀면 '내 목숨을 맡긴다'는 충성의 뜻이다. 칼끝을 바닥에 대고 고개를 숙이면 경의, 칼을 등 뒤로 감추면 적의가 없다는 뜻이다.</span></div>
-      <div><small>사랑</small><b>은반지</b><span>기사는 서임 때 은반지를 하나 받는다. 그 반지를 누군가에게 건네는 건 '내 검을 당신에게 바친다'는 뜻으로, 사실상의 청혼이다.</span></div>
-      <div><small>명예</small><b>결투의 권리</b><span>귀족 사이의 명예 다툼은 결투로 끝낸다. 검을 쥘 수 없는 사람은 대리 기사를 세울 수 있다. 2황자 리시안의 대리 기사는 아직 한 번도 정해진 적이 없다.</span></div>
-      <div><small>금기</small><b>황족의 몸</b><span>허락 없이 황족의 몸에 손을 대면 중죄다. 단, 전담 시종과 전담 기사, 주치의는 예외다. 그래서 황족 곁 전담 자리는 궁정에서 가장 탐나는 자리다.</span></div>
-      <div><small>금기</small><b>삭월의 밤</b><span>달이 뜨지 않는 그믐밤엔 칼을 뽑지 않는다. 그날 흘린 피는 여신이 보지 못한다고 믿는다. 월식대가 움직이는 건 대개 이런 밤이다.</span></div>
+    <p class="mhint">어둠 속을 달빛으로 비춰 보세요</p>
+    <div class="moonlit" id="moonlit">
+      <div class="mgrid"><div class="mi"><small>맹세</small><b>달 아래의 맹세</b><p>보름달 아래서 한 맹세는 신전이 증인이 된다. 맹세를 깬 기사는 은반지를 빼앗기고, 신전 명부에서 이름이 지워진다.</p></div><div class="mi"><small>인사</small><b>검의 예</b><p>칼자루를 상대 쪽으로 내밀면 '내 목숨을 맡긴다'는 충성의 뜻이다. 칼끝을 바닥에 대고 고개를 숙이면 경의, 칼을 등 뒤로 감추면 적의가 없다는 뜻이다.</p></div><div class="mi"><small>사랑</small><b>은반지</b><p>기사는 서임 때 은반지를 하나 받는다. 그 반지를 누군가에게 건네는 건 '내 검을 당신에게 바친다'는 뜻으로, 사실상의 청혼이다.</p></div><div class="mi"><small>명예</small><b>결투의 권리</b><p>귀족 사이의 명예 다툼은 결투로 끝낸다. 검을 쥘 수 없는 사람은 대리 기사를 세울 수 있다. 2황자 리시안의 대리 기사는 아직 한 번도 정해진 적이 없다.</p></div><div class="mi"><small>금기</small><b>황족의 몸</b><p>허락 없이 황족의 몸에 손을 대면 중죄다. 단, 전담 시종과 전담 기사, 주치의는 예외다. 그래서 황족 곁 전담 자리는 궁정에서 가장 탐나는 자리다.</p></div><div class="mi"><small>금기</small><b>삭월의 밤</b><p>달이 뜨지 않는 그믐밤엔 칼을 뽑지 않는다. 그날 흘린 피는 여신이 보지 못한다고 믿는다. 월식대가 움직이는 건 대개 이런 밤이다.</p></div></div>
+      <div class="shade" id="shade"></div>
     </div>
+    <button class="fullmoon" id="fullmoon"><span>○</span> 보름달 띄우기</button>
   </div>
 </section>
 
@@ -426,9 +439,17 @@ const ph=document.getElementById('phases'),ev=document.getElementById('ev'),sec=
 EV.forEach((e,i)=>{const b=document.createElement('button');b.className='ph'+(i==6?' eclipse':'');b.innerHTML='<span class="m" style="--cp:'+e[4]+'"></span><span>'+e[0]+'</span>';b.onclick=()=>sel(i);ph.appendChild(b)});
 function sel(i){document.querySelectorAll('.ph').forEach((p,j)=>p.classList.toggle('on',j==i));const e=EV[i];sec.style.background=e[5];ev.innerHTML='<div class="fade"><small>'+e[0]+'</small><h3>'+e[1]+'</h3><div class="pl">'+e[2]+'</div><p>'+e[3]+'</p></div>'}
 sel(2);
-document.querySelectorAll('section .sh, section .wrap>p, .note, .fig, .syms>div, .motto, .work, footer .wrap>*').forEach(el=>el.classList.add('rv'));
+document.querySelectorAll('section .sh, section .wrap>p, .note, .fig, .syms>div, .motto, .work, .moonlit, footer .wrap>*').forEach(el=>el.classList.add('rv'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
+
+(()=>{const ml=document.getElementById('moonlit'),sh=document.getElementById('shade'),fb=document.getElementById('fullmoon');let user=false,t=0;
+function put(x,y){const r=sh.getBoundingClientRect();sh.style.setProperty('--x',(x-r.left)+'px');sh.style.setProperty('--y',(y-r.top)+'px')}
+ml.addEventListener('pointermove',e=>{user=true;put(e.clientX,e.clientY)});
+ml.addEventListener('pointerdown',e=>{user=true;put(e.clientX,e.clientY)});
+ml.addEventListener('touchmove',e=>{user=true;const p=e.touches[0];put(p.clientX,p.clientY)},{passive:true});
+(function drift(){if(!user&&!ml.classList.contains('full')){t+=0.006;const r=sh.getBoundingClientRect();put(r.left+r.width*(0.5+0.32*Math.cos(t)),r.top+r.height*(0.5+0.3*Math.sin(t*1.3)))}requestAnimationFrame(drift)})();
+fb.onclick=()=>{const on=ml.classList.toggle('full');fb.classList.toggle('on',on);fb.lastChild.textContent=on?' 달 가리기':' 보름달 띄우기'};})();
 </script>
 </body>
 </html>
