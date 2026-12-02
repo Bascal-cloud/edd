@@ -28,6 +28,9 @@ background:radial-gradient(ellipse at center,rgba(13,10,36,.35) 0%,rgba(13,10,36
 .hero .go i{width:14px;height:14px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);animation:bob 1.6s infinite}
 @keyframes bob{50%{transform:translateY(6px) rotate(45deg)}}
 
+.hero .orig{font-family:var(--en);font-size:11px;letter-spacing:.5em;color:#fff;opacity:.85;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.hero .orig::before,.hero .orig::after{content:"";width:36px;height:1px;background:var(--gold);opacity:.7}
+.hero .copy{position:absolute;bottom:22px;left:0;right:0;font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.55);font-family:var(--en)}
 /* section head */
 .sh{text-align:center;margin-bottom:40px}
 .sh .en{font-family:var(--en);font-size:12px;letter-spacing:.38em;color:var(--gold)}
@@ -133,10 +136,12 @@ footer small{display:block;margin-top:12px;font-family:var(--en);letter-spacing:
 <body>
 
 <header class="hero" id="top">
+  <div class="orig">A BASCAL ORIGINAL SERIES</div>
   <div class="en">THE CHRONICLE OF ETHERIA</div>
   <h1>에테리아 <b>전기</b></h1>
   <p>해는 동쪽을, 달은 서쪽을 다스린다.<br>그 사이에서 사람들은 사랑하고, 배신하고, 왕관을 다툰다.</p>
   <a class="go" href="#lobby">나라를 선택하세요<i></i></a>
+  <div class="copy">© 2026 BASCAL. All rights reserved.</div>
 </header>
 
 <section id="lobby">
@@ -204,7 +209,8 @@ footer small{display:block;margin-top:12px;font-family:var(--en);letter-spacing:
 
 <footer>
   <p>해와 달 사이, 당신의 이야기가 시작된다.</p>
-  <small>THE CHRONICLE OF ETHERIA · BASCAL</small>
+  <small>A BASCAL ORIGINAL SERIES · THE CHRONICLE OF ETHERIA</small>
+  <small>© 2026 BASCAL. All rights reserved. 이 사이트의 세계관, 설정, 이미지의 저작권은 바스칼에게 있습니다.</small>
 </footer>
 
 <script>
