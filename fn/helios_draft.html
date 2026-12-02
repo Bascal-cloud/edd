@@ -217,19 +217,19 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 .crestc .b p{font-size:13px;line-height:1.65}
 .hint{text-align:center;font-size:12px;color:var(--sub);margin-top:18px}
 /* sun timeline */
-#season{transition:background 1s ease;color:#fff}
+#season{transition:background 1s ease;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 #season .sh .en{color:rgba(255,255,255,.7)}#season .sh h2{color:#fff}#season .orn{color:#fff}
 .arc{position:relative;max-width:620px;margin:0 auto;aspect-ratio:2/1}
 .arc svg{position:absolute;inset:0;width:100%;height:100%}
 .pt{position:absolute;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--sans)}
 .pt i{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.2);transition:.3s;display:block}
-.pt span{font-size:12px;opacity:.8;white-space:nowrap}
+.pt span{font-size:12px;opacity:.95;white-space:nowrap;font-weight:600}
 .pt.on i{width:30px;height:30px;background:#ffe6a8;box-shadow:0 0 30px 12px rgba(255,214,120,.65)}
 .ev{text-align:center;margin-top:10px;min-height:150px}
 .ev small{font-size:12px;letter-spacing:.2em;opacity:.7}
 .ev h3{font-family:var(--serif);font-size:28px;margin:6px 0 4px}
-.ev .pl{font-size:13px;opacity:.7}
-.ev p{font-size:15px;max-width:480px;margin:12px auto 0;opacity:.92}
+.ev .pl{font-size:13px;opacity:.85}
+.ev p{font-size:15px;max-width:480px;margin:12px auto 0}
 @media(max-width:600px){.crests{grid-template-columns:repeat(2,1fr)}.crestc{height:230px}.node{width:96px}.node .medal{width:62px;height:62px;font-size:21px}.node.big .medal{width:80px;height:80px}.pt span{font-size:10px}.ev h3{font-size:24px}}
 </style>
 </head>
@@ -404,10 +404,10 @@ function lines(){const t=document.getElementById('tree'),sv=document.getElementB
 window.addEventListener('resize',lines);setTimeout(lines,100);
 document.querySelectorAll('.crestc').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));
 const EV=[['1월 1일','신년 무도회','황금궁 · 황금의 홀','사교 시즌의 개막. 누가 누구의 팔을 잡고 입장하느냐로 그해의 판도가 정해진다.','linear-gradient(180deg,#1b1540,#3a2a78)'],
-['3월','데뷔탕트','은방패 살롱','성인이 된 영애와 영식이 처음 사교계에 나서는 날. 첫 춤 상대가 그 사람의 첫 소문이 된다.','linear-gradient(180deg,#3a2f8f,#c98fb4)'],
-['5월','황실 사냥 대회','황실 사냥터','귀족 남성들이 무용을 겨룬다. 우승자는 원하는 사람에게 첫 사냥감을 바칠 수 있고, 그건 공개 구애로 받아들여진다.','linear-gradient(180deg,#3f5fa8,#9cc0d8)'],
-['6월 하지','태양제','수도 솔리스 전역','헬리오스 최대의 축제. 해가 가장 긴 날 밤 가면무도회가 열리고, 가면 아래에선 신분을 묻지 않는다.','linear-gradient(180deg,#c9762f,#f1c36a)'],
-['9월','수확 연회','황금궁','사교 시즌의 마감. 이날까지 약혼과 파혼, 그해의 스캔들이 모두 정리된다.','linear-gradient(180deg,#7a2f3d,#d47d4f)']];
+['3월','데뷔탕트','은방패 살롱','성인이 된 영애와 영식이 처음 사교계에 나서는 날. 첫 춤 상대가 그 사람의 첫 소문이 된다.','linear-gradient(180deg,#2c2270,#7a4a86)'],
+['5월','황실 사냥 대회','황실 사냥터','귀족 남성들이 무용을 겨룬다. 우승자는 원하는 사람에게 첫 사냥감을 바칠 수 있고, 그건 공개 구애로 받아들여진다.','linear-gradient(180deg,#223a72,#3f6a95)'],
+['6월 하지','태양제','수도 솔리스 전역','헬리오스 최대의 축제. 해가 가장 긴 날 밤 가면무도회가 열리고, 가면 아래에선 신분을 묻지 않는다.','linear-gradient(180deg,#7a3b12,#b0661f)'],
+['9월','수확 연회','황금궁','사교 시즌의 마감. 이날까지 약혼과 파혼, 그해의 스캔들이 모두 정리된다.','linear-gradient(180deg,#4a1a2a,#8a3a33)']];
 const ang=[170,132,112,90,12],arc=document.getElementById('arc'),ev=document.getElementById('ev'),sec=document.getElementById('season');
 EV.forEach((e,i)=>{const a=ang[i]*Math.PI/180,x=(300+270*Math.cos(a))/6,y=(290-270*Math.sin(a))/3;const b=document.createElement('button');b.className='pt';b.style.left=x+'%';b.style.top=y+'%';b.innerHTML='<i></i><span>'+e[0]+'</span>';b.onclick=()=>sel(i);arc.appendChild(b)});
 function sel(i){document.querySelectorAll('.pt').forEach((p,j)=>p.classList.toggle('on',j==i));const e=EV[i];sec.style.background=e[4];ev.innerHTML='<div class="fade"><small>'+e[0]+'</small><h3>'+e[1]+'</h3><div class="pl">'+e[2]+'</div><p>'+e[3]+'</p></div>'}
