@@ -30,11 +30,11 @@ nav a{font-size:13px;color:var(--sub);text-decoration:none;white-space:nowrap;le
 nav a:hover{color:var(--p)}
 
 /* hero */
-.hero{min-height:440px;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(8,6,20,.78) 100%),url(helios_city.jpg) center 40%/cover no-repeat;color:#fff;display:flex;align-items:flex-end;padding:0 0 44px}
+.hero{min-height:440px;background:linear-gradient(90deg,rgba(10,7,28,.82) 0%,rgba(10,7,28,.55) 45%,rgba(10,7,28,.1) 80%),linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(8,6,20,.85) 100%),url(helios_city.jpg) center 40%/cover no-repeat;color:#fff;display:flex;align-items:flex-end;padding:0 0 44px}
 .hero .wrap{width:100%}
 .hero .en{font-size:11px;letter-spacing:.38em;opacity:.75}
-.hero h1{font-family:var(--serif);font-weight:800;font-size:34px;margin:6px 0 12px}
-.hero p{font-size:15px;line-height:1.8;opacity:.92;max-width:520px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:34px;margin:6px 0 12px;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.hero p{font-size:15px;line-height:1.8;max-width:520px;text-shadow:0 1px 12px rgba(0,0,0,.8)}
 .hero p em{color:#fff}
 .play{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;background:#fff;color:var(--p);font-weight:700;font-size:15px;text-decoration:none;border-radius:2px;transition:.25s}
 .play:hover{background:var(--p);color:#fff}
@@ -149,7 +149,7 @@ footer p{font-size:13px;opacity:.65;margin-top:10px}
 .hero .wrap>*:nth-child(2){animation-delay:.12s}.hero .wrap>*:nth-child(3){animation-delay:.24s}.hero .wrap>*:nth-child(4){animation-delay:.36s}.hero .wrap>*:nth-child(5){animation-delay:.48s}
 @keyframes up{to{opacity:1;transform:none}}
 .hero{background-size:110%;animation:zoom 14s ease-out forwards}
-@keyframes zoom{from{background-size:auto,118%}to{background-size:auto,104%}}
+@keyframes zoom{from{background-size:auto,auto,118%}to{background-size:auto,auto,104%}}
 @media(max-width:600px){.hero{animation:none;background-size:cover}}
 
 /* figures */
