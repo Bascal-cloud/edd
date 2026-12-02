@@ -153,10 +153,10 @@ footer small{display:block;margin-top:12px;font-family:var(--en);letter-spacing:
   <div class="wrap">
     <div class="sh rv"><div class="en">CHOOSE YOUR LAND</div><h2>네 개의 땅</h2><p>어느 땅의 이야기로 들어가시겠어요?</p></div>
     <div class="lobby rv" id="lob">
-      <button class="land" data-k="lunaria" style="--c:#9fb6ff"><div class="img" style="background-image:url(lunaria_city.jpg)"></div><div class="tx"><div class="dir">WEST</div><h3>루나리아</h3><div class="ep">달의 제국 · 서대제국</div><div class="more">VIEW</div></div></button>
-      <button class="land" data-k="helios" style="--c:#e6c27a"><div class="img" style="background-image:url(helios_city.jpg)"></div><div class="tx"><div class="dir">EAST</div><h3>헬리오스</h3><div class="ep">태양의 제국 · 동대제국</div><div class="more">VIEW</div></div></button>
-      <button class="land" data-k="norden" style="--c:#bfe3f0"><div class="img" style="background-image:url(norden_land.jpg)"></div><div class="tx"><div class="dir">NORTH</div><h3>노르덴</h3><div class="ep">얼음 부족 연합</div><div class="more">VIEW</div></div></button>
-      <button class="land" data-k="seren" style="--c:#7fd6c8"><div class="img" style="background-image:url(seren_isles.jpg)"></div><div class="tx"><div class="dir">SOUTH</div><h3>세렌 군도</h3><div class="ep">자유 무역항의 바다</div><div class="more">VIEW</div></div></button>
+      <button class="land" data-k="lunaria" style="--c:#9fb6ff"><div class="img" style="background-position:62% center;background-image:url(lunaria_city.jpg)"></div><div class="tx"><div class="dir">WEST</div><h3>루나리아</h3><div class="ep">달의 제국 · 서대제국</div><div class="more">VIEW</div></div></button>
+      <button class="land" data-k="helios" style="--c:#e6c27a"><div class="img" style="background-position:55% center;background-image:url(helios_city.jpg)"></div><div class="tx"><div class="dir">EAST</div><h3>헬리오스</h3><div class="ep">태양의 제국 · 동대제국</div><div class="more">VIEW</div></div></button>
+      <button class="land" data-k="norden" style="--c:#bfe3f0"><div class="img" style="background-position:50% center;background-image:url(norden_land.jpg)"></div><div class="tx"><div class="dir">NORTH</div><h3>노르덴</h3><div class="ep">얼음 부족 연합</div><div class="more">VIEW</div></div></button>
+      <button class="land" data-k="seren" style="--c:#7fd6c8"><div class="img" style="background-position:50% center;background-image:url(seren_isles.jpg)"></div><div class="tx"><div class="dir">SOUTH</div><h3>세렌 군도</h3><div class="ep">자유 무역항의 바다</div><div class="more">VIEW</div></div></button>
     </div>
     <div class="panel" id="panel"><div class="pin" id="pin"></div></div>
   </div>
@@ -220,22 +220,22 @@ footer small{display:block;margin-top:12px;font-family:var(--en);letter-spacing:
 
 <script>
 const L={
-lunaria:{img:'lunaria_city.jpg',c:'#9fb6ff',dir:'WEST',name:'루나리아',ep:'달의 제국 · 서대제국',
+lunaria:{pos:'60% 6%',img:'lunaria_city.jpg',c:'#9fb6ff',dir:'WEST',name:'루나리아',ep:'달의 제국 · 서대제국',
  txt:'대륙에서 가장 강한 기사단과 가장 오래된 마도단을 가진 나라. 명예와 맹세를 목숨보다 무겁게 여기고, 보름달이 뜨는 밤마다 황궁에서 기사 서임식이 열린다.',
  f:[['섬기는 신','달의 여신'],['다스리는 힘','칼과 마도'],['황실 부대','은월 · 삭월 기사단, 만월 친위대, 월광 마도단, 월식대']],link:null},
-helios:{img:'helios_city.jpg',c:'#e6c27a',dir:'EAST',name:'헬리오스',ep:'태양의 제국 · 동대제국',
+helios:{pos:'52% 14%',img:'helios_city.jpg',c:'#e6c27a',dir:'EAST',name:'헬리오스',ep:'태양의 제국 · 동대제국',
  txt:'금과 궁정과 사교계의 나라. 루나리아가 칼로 다스린다면 헬리오스는 금화와 혼인과 소문으로 다스린다. 이곳에선 칼보다 소문이 사람을 더 많이 죽인다.',
  f:[['섬기는 신','태양신'],['다스리는 힘','금화와 혼인과 소문'],['대가문','라이너 · 에스테르 대공가, 발렌 후작가, 아스텔 백작가']],link:'helios.html'},
-norden:{img:'norden_land.jpg',c:'#bfe3f0',dir:'NORTH',name:'노르덴',ep:'얼음 부족 연합',
+norden:{pos:'50% 0%',img:'norden_land.jpg',c:'#bfe3f0',dir:'NORTH',name:'노르덴',ep:'얼음 부족 연합',
  txt:'왕관 대신 얼음 도끼를 드는 땅. 왕이 없고 부족장들이 모인 서리 회의가 큰일을 정한다. 겨울이 길어 식량이 모자라는 해면 남쪽 국경을 넘는다.',
  f:[['다스리는 힘','서리 회의'],['최근의 전쟁','5년 전 서리 전쟁']],link:null},
-seren:{img:'seren_isles.jpg',c:'#7fd6c8',dir:'SOUTH',name:'세렌 군도',ep:'자유 무역항의 바다',
+seren:{pos:'50% 40%',img:'seren_isles.jpg',c:'#7fd6c8',dir:'SOUTH',name:'세렌 군도',ep:'자유 무역항의 바다',
  txt:'대륙의 향신료와 비단, 소문과 밀수품이 모두 이 항구들을 거쳐 간다. 어느 제국에도 완전히 속하지 않고, 항구마다 주인이 따로 있다.',
  f:[['다스리는 힘','금화'],['연결된 가문','헬리오스 에스테르 대공가의 바닷길']],link:null}};
 const lob=document.getElementById('lob'),panel=document.getElementById('panel'),pin=document.getElementById('pin');
 function pick(k,scroll){const d=L[k];document.querySelectorAll('.land').forEach(b=>b.classList.toggle('on',b.dataset.k==k));lob.classList.add('picked');
 pin.style.setProperty('--c',d.c);
-pin.innerHTML='<div class="pimg" style="background-image:url('+d.img+')"></div><div class="pbody"><div class="dir">'+d.dir+'</div><h3>'+d.name+'</h3><div class="ep">'+d.ep+'</div><p>'+d.txt+'</p><dl class="facts">'+d.f.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')+'</dl>'+(d.link?'<a class="cta" href="'+d.link+'">'+d.name+'로 들어가기 →</a>':'<span class="soon">COMING SOON</span>')+'</div>';
+pin.innerHTML='<div class="pimg" style="background-position:'+d.pos+';background-image:url('+d.img+')"></div><div class="pbody"><div class="dir">'+d.dir+'</div><h3>'+d.name+'</h3><div class="ep">'+d.ep+'</div><p>'+d.txt+'</p><dl class="facts">'+d.f.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')+'</dl>'+(d.link?'<a class="cta" href="'+d.link+'">'+d.name+'로 들어가기 →</a>':'<span class="soon">COMING SOON</span>')+'</div>';
 panel.classList.add('open');if(scroll)setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),150)}
 document.querySelectorAll('.land').forEach(b=>b.onclick=()=>pick(b.dataset.k,true));
 document.querySelectorAll('.zone').forEach(b=>{b.addEventListener('touchstart',()=>{document.querySelectorAll('.zone.tap').forEach(x=>x.classList.remove('tap'));b.classList.add('tap')},{passive:true});b.onclick=()=>{pick(b.dataset.k,false);document.getElementById('lobby').scrollIntoView({behavior:'smooth'})}});
