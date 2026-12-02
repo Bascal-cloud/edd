@@ -181,12 +181,62 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 .work .who{margin-top:12px;font-size:13px;opacity:.7}
 .work a{display:inline-block;margin-top:16px;color:#fff;font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
 @media(max-width:600px){.syms{grid-template-columns:1fr}.fig{grid-template-columns:1fr;gap:4px}.work{grid-template-columns:1fr}.work img{width:140px}}
+
+/* family tree */
+.tree{position:relative;max-width:560px;margin:0 auto}
+.tree svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.trow{display:flex;justify-content:space-around;position:relative;z-index:1}
+.trow+.trow{margin-top:44px}
+.node{background:none;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--sans);width:120px}
+.node .medal{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.5);background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.18),rgba(255,255,255,.02));font-family:var(--serif);font-size:26px;font-weight:800;transition:.3s;position:relative}
+.node .medal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(255,255,255,.25)}
+.node.big .medal{width:96px;height:96px;font-size:32px;border-color:#e8c478;color:#e8c478}
+.node b{font-family:var(--serif);font-size:15px;line-height:1.3}
+.node small{font-size:11px;opacity:.65;letter-spacing:.08em}
+.node.on .medal,.node:hover .medal{background:#fff;color:var(--p);transform:scale(1.06)}
+.tinfo{margin-top:40px;border-top:1px solid rgba(255,255,255,.2);padding-top:26px;min-height:130px;text-align:center}
+.tinfo h3{font-family:var(--serif);font-size:22px}
+.tinfo h3 small{font-family:var(--sans);font-size:12px;opacity:.6;margin-left:8px;font-weight:500}
+.tinfo p{font-size:15px;opacity:.86;max-width:520px;margin:10px auto 0}
+.tinfo .fade{animation:fi .5s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* crest cards */
+.crests{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.crestc{perspective:900px;height:250px;cursor:pointer}
+.crestc .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.crestc:hover .in,.crestc.flip .in{transform:rotateY(180deg)}
+.crestc .f,.crestc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.crestc .f{background:var(--c);color:#fff}
+.crestc .f::before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.35)}
+.crestc .f svg{width:84px;height:84px;margin-bottom:14px}
+.crestc .f b{font-family:var(--serif);font-size:18px}
+.crestc .f small{font-size:11px;opacity:.75;margin-top:4px;letter-spacing:.06em}
+.crestc .b{background:var(--w);border:1px solid var(--c);transform:rotateY(180deg);color:var(--ink)}
+.crestc .b b{font-family:var(--serif);font-size:16px;color:var(--c)}
+.crestc .b .cr{font-size:11px;color:var(--sub);margin:4px 0 10px}
+.crestc .b p{font-size:13px;line-height:1.65}
+.hint{text-align:center;font-size:12px;color:var(--sub);margin-top:18px}
+/* sun timeline */
+#season{transition:background 1s ease;color:#fff}
+#season .sh .en{color:rgba(255,255,255,.7)}#season .sh h2{color:#fff}#season .orn{color:#fff}
+.arc{position:relative;max-width:620px;margin:0 auto;aspect-ratio:2/1}
+.arc svg{position:absolute;inset:0;width:100%;height:100%}
+.pt{position:absolute;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--sans)}
+.pt i{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.2);transition:.3s;display:block}
+.pt span{font-size:12px;opacity:.8;white-space:nowrap}
+.pt.on i{width:30px;height:30px;background:#ffe6a8;box-shadow:0 0 30px 12px rgba(255,214,120,.65)}
+.ev{text-align:center;margin-top:10px;min-height:150px}
+.ev small{font-size:12px;letter-spacing:.2em;opacity:.7}
+.ev h3{font-family:var(--serif);font-size:28px;margin:6px 0 4px}
+.ev .pl{font-size:13px;opacity:.7}
+.ev p{font-size:15px;max-width:480px;margin:12px auto 0;opacity:.92}
+@media(max-width:600px){.crests{grid-template-columns:repeat(2,1fr)}.crestc{height:230px}.node{width:96px}.node .medal{width:62px;height:62px;font-size:21px}.node.big .medal{width:80px;height:80px}.pt span{font-size:10px}.ev h3{font-size:24px}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a href="./" style="color:#2f2498;font-weight:600">← 에테리아</a>  <a href="#symbols">상징</a><a href="#imperial">황실</a><a href="#court">궁정</a><a href="#houses">가문</a><a href="#manners">예절</a><a href="#season">행사</a><a href="#works">이야기</a>
+  <a href="./" style="color:#2f2498;font-weight:600">← 에테리아</a>  <a href="#symbols">상징</a><a href="#imperial">황실</a><a href="#court">궁정</a><a href="#houses">가문</a><a href="#manners">예절</a><a href="#season">달력</a><a href="#works">이야기</a>
 </div></nav>
 
 <header class="hero" id="empire">
@@ -214,14 +264,14 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 
 <section id="imperial" class="alt">
   <div class="wrap">
-    <div class="sh"><div class="en">The Imperial Family</div><h2>황실</h2><div class="orn"><i></i></div></div>
-    <div class="figs">
-      <div class="fig"><div class="tag">황제</div><div><h3>아우렐 헬리오스 3세<small>58</small></h3><p>30년을 재위한 노련한 군주. 신하들을 서로 견제시키는 균형술로 제국을 다스려 왔다. 2년 전부터 잦아진 기침을 숨기며 공식 석상에 드물게 나온다.</p></div></div>
-      <div class="fig"><div class="tag">황후</div><div><h3>셀레스틴 황후<small>54</small></h3><p>대신전 대사제 가문 출신으로 황태자의 생모. 말수가 적고 늘 흰 옷을 입는다. 대신전이 그녀의 뜻을 거스른 적은 한 번도 없다.</p></div></div>
-      <div class="fig"><div class="tag">황태자</div><div><h3>클로비스 헬리오스<small>30</small></h3><p>황후 소생의 장자. 원칙과 법도를 따지는 원칙주의자. 다음 황좌에 앉으려면 군부의 지지가 필요하다.</p></div></div>
-      <div class="fig"><div class="tag">제2황자</div><div><h3>마르셀 헬리오스<small>25</small></h3><p>후궁 소생. 사교계의 총아이자 연회의 꽃. 웃음이 헤프지만, 그 웃음 뒤에 재상파의 자금이 있다.</p></div></div>
-      <div class="fig"><div class="tag">후궁</div><div><h3>엘로이즈 후궁<small>46</small></h3><p>재상 발렌 후작의 누이이자 마르셀의 생모. 재상파가 2황자를 미는 가장 단순한 이유다.</p></div></div>
+    <div class="sh"><div class="en">The Imperial Family</div><h2>황실 가계도</h2><div class="orn"><i></i></div></div>
+    <div class="tree" id="tree">
+      <svg class="lines" id="tlines"></svg>
+      <div class="trow"><button class="node big" data-k="aurel"><span class="medal">☀</span><b>아우렐 3세</b><small>황제</small></button></div>
+      <div class="trow"><button class="node" data-k="celes"><span class="medal">셀</span><b>셀레스틴</b><small>황후</small></button><button class="node" data-k="elo"><span class="medal">엘</span><b>엘로이즈</b><small>후궁</small></button></div>
+      <div class="trow"><button class="node" data-k="clovis"><span class="medal">클</span><b>클로비스</b><small>황태자</small></button><button class="node" data-k="marcel"><span class="medal">마</span><b>마르셀</b><small>제2황자</small></button></div>
     </div>
+    <div class="tinfo" id="tinfo"></div>
   </div>
 </section>
 
@@ -252,36 +302,15 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 <section id="houses">
   <div class="wrap">
     <div class="sh"><div class="en">Noble Houses</div><h2>귀족 가문</h2><div class="orn"><i></i></div></div>
-    <div class="house" style="--c:#5b6383"><div class="bar"></div><div>
-      <h3>라이너 대공가<small>북부의 방패</small></h3>
-      <div class="crest">서리꽃을 문 은빛 늑대 · 검정과 은</div>
-      <p>대대로 기사단 총사령관을 낸 무가. 북부 요새 빙벽성과 수도의 대공저를 가졌다. 기사단이 황제보다 대공 말을 더 잘 듣는다는 말이 있다.</p>
-    </div></div>
-    <div class="house" style="--c:#a3304d"><div class="bar"></div><div>
-      <h3>에스테르 대공가<small>황금 석류</small></h3>
-      <div class="crest">반으로 갈라진 황금 석류 · 와인과 금</div>
-      <p>남부 세렌 해안의 대공가. 자체 함대와 은행을 가진 사실상의 소왕국. 7년 전 남부 봉기 때 장남 에드먼드를 잃었다.</p>
-    </div></div>
-    <div class="house" style="--c:#466f8f"><div class="bar"></div><div>
-      <h3>발렌 후작가<small>깃펜과 저울</small></h3>
-      <div class="crest">저울을 든 깃펜 · 회청색</div>
-      <p>대대로 재상을 낸 문관 가문. 행정과 세금을 쥐었고, 황궁에 떠도는 소문 절반은 발렌가가 만든다는 말이 있다.</p>
-    </div></div>
-    <div class="house" style="--c:#2f2498"><div class="bar"></div><div>
-      <h3>아스텔 백작가<small>황실 기록관</small></h3>
-      <div class="crest">봉인된 두루마리와 별 하나 · 남색</div>
-      <p>대대로 황실 기록관을 맡아 온 청렴한 중립 가문. 영지는 작지만 황제의 문서와 혈통 기록, 조약을 관리한다.</p>
-    </div></div>
-    <div class="house" style="--c:#8a6a3d"><div class="bar"></div><div>
-      <h3>드 노아 백작가<small>은방패</small></h3>
-      <div class="crest">은빛 방패와 깃털 · 은과 상아</div>
-      <p>수도 사교계의 안주인 가문. 대대로 살롱을 열어 왔고, 누가 누구와 춤췄는지는 이 가문이 가장 먼저 안다.</p>
-    </div></div>
-    <div class="house" style="--c:#b8608c"><div class="bar"></div><div>
-      <h3>몬테 남작가<small>시든 장미</small></h3>
-      <div class="crest">이제 아무도 기억하지 않는 문장 · 연분홍</div>
-      <p>빚더미에 앉아 작위만 남은 몰락 가문. 그런데도 영애의 드레스와 보석은 늘 새것이다.</p>
-    </div></div>
+    <div class="crests">
+      <div class="crestc" style="--c:#4c5578"><div class="in"><div class="f"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M28 30 L36 12 L44 28 L56 28 L64 12 L72 30 L76 52 L64 70 L56 86 L50 80 L44 86 L36 70 L24 52 Z"/><circle cx="41" cy="46" r="2.5" fill="#fff"/><circle cx="59" cy="46" r="2.5" fill="#fff"/><path d="M46 62 L50 66 L54 62"/><path d="M20 82 l6-6 m-6 0 l6 6 M76 82 l6-6 m-6 0 l6 6" stroke-width="1.5"/></svg><b>라이너 대공가</b><small>북부의 방패</small></div><div class="b"><b>라이너 대공가</b><div class="cr">서리꽃을 문 은빛 늑대 · 검정과 은</div><p>대대로 기사단 총사령관을 낸 무가. 북부 요새 빙벽성과 수도의 대공저를 가졌다. 기사단이 황제보다 대공 말을 더 잘 듣는다는 말이 있다.</p></div></div></div>
+      <div class="crestc" style="--c:#9a2c48"><div class="in"><div class="f"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 22 C28 22 18 44 22 62 C26 80 42 88 50 88 C58 88 74 80 78 62 C82 44 72 22 50 22 Z"/><path d="M42 22 L46 12 L50 20 L54 12 L58 22"/><path d="M50 30 L50 86" stroke-dasharray="3 4"/><circle cx="40" cy="50" r="3"/><circle cx="36" cy="64" r="3"/><circle cx="44" cy="72" r="3"/><circle cx="60" cy="50" r="3"/><circle cx="64" cy="64" r="3"/><circle cx="56" cy="72" r="3"/></svg><b>에스테르 대공가</b><small>황금 석류</small></div><div class="b"><b>에스테르 대공가</b><div class="cr">반으로 갈라진 황금 석류 · 와인과 금</div><p>남부 세렌 해안의 대공가. 자체 함대와 은행을 가진 사실상의 소왕국. 7년 전 남부 봉기 때 장남 에드먼드를 잃었다.</p></div></div></div>
+      <div class="crestc" style="--c:#3f6684"><div class="in"><div class="f"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 14 L50 86"/><path d="M22 34 L78 34"/><path d="M22 34 L12 58 L32 58 Z"/><path d="M78 34 L68 58 L88 58 Z"/><path d="M50 14 C66 18 74 28 70 40 C62 36 54 34 50 40"/><path d="M38 86 L62 86"/></svg><b>발렌 후작가</b><small>깃펜과 저울</small></div><div class="b"><b>발렌 후작가</b><div class="cr">저울을 든 깃펜 · 회청색</div><p>대대로 재상을 낸 문관 가문. 행정과 세금을 쥐었고, 황궁에 떠도는 소문 절반은 발렌가가 만든다는 말이 있다.</p></div></div></div>
+      <div class="crestc" style="--c:#2f2498"><div class="in"><div class="f"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 30 L74 30 L74 76 L26 76 Z"/><path d="M20 30 a6 6 0 0 1 12 0 M68 76 a6 6 0 0 0 12 0"/><circle cx="50" cy="62" r="7"/><path d="M50 18 L53 25 L60 26 L55 31 L56 38 L50 34 L44 38 L45 31 L40 26 L47 25 Z" fill="#fff"/><path d="M34 44 L66 44 M34 52 L60 52"/></svg><b>아스텔 백작가</b><small>황실 기록관</small></div><div class="b"><b>아스텔 백작가</b><div class="cr">봉인된 두루마리와 별 하나 · 남색</div><p>대대로 황실 기록관을 맡아 온 청렴한 중립 가문. 영지는 작지만 황제의 문서와 혈통 기록, 조약을 관리한다.</p></div></div></div>
+      <div class="crestc" style="--c:#8a6a3d"><div class="in"><div class="f"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 14 L80 24 L76 56 C72 72 60 82 50 88 C40 82 28 72 24 56 L20 24 Z"/><path d="M42 72 C52 56 58 42 60 26 C66 38 64 56 42 72 Z"/><path d="M42 72 L56 40"/></svg><b>드 노아 백작가</b><small>은방패</small></div><div class="b"><b>드 노아 백작가</b><div class="cr">은빛 방패와 깃털 · 은과 상아</div><p>수도 사교계의 안주인 가문. 대대로 살롱을 열어 왔고, 누가 누구와 춤췄는지는 이 가문이 가장 먼저 안다.</p></div></div></div>
+      <div class="crestc" style="--c:#b05a84"><div class="in"><div class="f"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 30 C40 30 34 38 36 46 C38 56 46 58 50 58 C56 58 64 54 64 44 C64 36 58 30 50 30 Z"/><path d="M50 38 C46 40 44 44 48 48 C52 50 56 46 54 42"/><path d="M50 58 L52 88"/><path d="M51 70 C42 66 36 70 34 76 C42 78 48 74 51 70 Z"/><path d="M52 78 C60 72 66 74 68 80" stroke-dasharray="2 3"/></svg><b>몬테 남작가</b><small>시든 장미</small></div><div class="b"><b>몬테 남작가</b><div class="cr">이제 아무도 기억하지 않는 문장 · 연분홍</div><p>빚더미에 앉아 작위만 남은 몰락 가문. 그런데도 영애의 드레스와 보석은 늘 새것이다.</p></div></div></div>
+    </div>
+    <p class="hint">문장을 누르면 가문 이야기가 펼쳐져요</p>
   </div>
 </section>
 
@@ -330,14 +359,11 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 
 <section id="season">
   <div class="wrap">
-    <div class="sh"><div class="en">The Social Season</div><h2>연중 행사</h2><div class="orn"><i></i></div></div>
-    <div class="figs">
-      <div class="fig"><div class="tag">1월 1일</div><div><h3>신년 무도회<small>황금궁 황금의 홀</small></h3><p>사교 시즌의 개막. 누가 누구의 팔을 잡고 입장하느냐로 그해의 판도가 정해진다.</p></div></div>
-      <div class="fig"><div class="tag">3월</div><div><h3>데뷔탕트<small>은방패 살롱</small></h3><p>성인이 된 영애와 영식이 처음 사교계에 나서는 날. 첫 춤 상대가 그 사람의 첫 소문이 된다.</p></div></div>
-      <div class="fig"><div class="tag">5월</div><div><h3>황실 사냥 대회<small>황실 사냥터</small></h3><p>귀족 남성들이 무용을 겨룬다. 우승자는 원하는 사람에게 첫 사냥감을 바칠 수 있고, 그건 공개 구애로 받아들여진다.</p></div></div>
-      <div class="fig"><div class="tag">6월 하지</div><div><h3>태양제<small>수도 솔리스 전역</small></h3><p>헬리오스 최대의 축제. 해가 가장 긴 날 밤 가면무도회가 열리고, 가면 아래에선 신분을 묻지 않는다.</p></div></div>
-      <div class="fig"><div class="tag">9월</div><div><h3>수확 연회<small>황금궁</small></h3><p>사교 시즌의 마감. 이날까지 약혼과 파혼, 그해의 스캔들이 모두 정리된다.</p></div></div>
+    <div class="sh"><div class="en">The Social Season</div><h2>태양의 달력</h2><div class="orn"><i></i></div></div>
+    <div class="arc" id="arc">
+      <svg viewBox="0 0 600 300"><path d="M30 290 A270 270 0 0 1 570 290" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="4 6"/><line x1="0" y1="290" x2="600" y2="290" stroke="rgba(255,255,255,.25)"/></svg>
     </div>
+    <div class="ev" id="ev"></div>
   </div>
 </section>
 
@@ -366,7 +392,27 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 </footer>
 
 <script>
-document.querySelectorAll('section .sh, section .wrap>p, .powers>div, .note, .house, .rule, .fig, .syms>div, .motto, .work, footer .wrap>*').forEach(el=>el.classList.add('rv'));
+const FAM={aurel:['아우렐 헬리오스 3세','58 · 황제','30년을 재위한 노련한 군주. 신하들을 서로 견제시키는 균형술로 제국을 다스려 왔다. 2년 전부터 잦아진 기침을 숨기며 공식 석상에 드물게 나온다.'],
+celes:['셀레스틴 황후','54 · 황후','대신전 대사제 가문 출신으로 황태자의 생모. 말수가 적고 늘 흰 옷을 입는다. 대신전이 그녀의 뜻을 거스른 적은 한 번도 없다.'],
+elo:['엘로이즈 후궁','46 · 후궁','재상 발렌 후작의 누이이자 마르셀의 생모. 재상파가 2황자를 미는 가장 단순한 이유다.'],
+clovis:['클로비스 헬리오스','30 · 황태자','황후 소생의 장자. 원칙과 법도를 따지는 원칙주의자. 다음 황좌에 앉으려면 군부의 지지가 필요하다.'],
+marcel:['마르셀 헬리오스','25 · 제2황자','후궁 소생. 사교계의 총아이자 연회의 꽃. 웃음이 헤프지만, 그 웃음 뒤에 재상파의 자금이 있다.']};
+const ti=document.getElementById('tinfo');
+function pick(k){document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.k==k));const f=FAM[k];ti.innerHTML='<div class="fade"><h3>'+f[0]+'<small>'+f[1]+'</small></h3><p>'+f[2]+'</p></div>'}
+document.querySelectorAll('.node').forEach(n=>n.onclick=()=>pick(n.dataset.k));pick('aurel');
+function lines(){const t=document.getElementById('tree'),sv=document.getElementById('tlines'),r=t.getBoundingClientRect();const c=k=>{const m=t.querySelector('[data-k='+k+'] .medal').getBoundingClientRect();return[m.left-r.left+m.width/2,m.top-r.top+m.height/2,m.height/2]};const P=[['aurel','celes'],['aurel','elo'],['celes','clovis'],['elo','marcel']];sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.innerHTML=P.map(([a,b])=>{const A=c(a),B=c(b);const y1=A[1]+A[2]+8,y2=B[1]-B[2]-8,ym=(y1+y2)/2;return '<path d="M'+A[0]+' '+y1+' V'+ym+' H'+B[0]+' V'+y2+'" fill="none" stroke="rgba(232,196,120,.7)" stroke-width="1.2"/>'}).join('')}
+window.addEventListener('resize',lines);setTimeout(lines,100);
+document.querySelectorAll('.crestc').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));
+const EV=[['1월 1일','신년 무도회','황금궁 · 황금의 홀','사교 시즌의 개막. 누가 누구의 팔을 잡고 입장하느냐로 그해의 판도가 정해진다.','linear-gradient(180deg,#1b1540,#3a2a78)'],
+['3월','데뷔탕트','은방패 살롱','성인이 된 영애와 영식이 처음 사교계에 나서는 날. 첫 춤 상대가 그 사람의 첫 소문이 된다.','linear-gradient(180deg,#3a2f8f,#c98fb4)'],
+['5월','황실 사냥 대회','황실 사냥터','귀족 남성들이 무용을 겨룬다. 우승자는 원하는 사람에게 첫 사냥감을 바칠 수 있고, 그건 공개 구애로 받아들여진다.','linear-gradient(180deg,#3f5fa8,#9cc0d8)'],
+['6월 하지','태양제','수도 솔리스 전역','헬리오스 최대의 축제. 해가 가장 긴 날 밤 가면무도회가 열리고, 가면 아래에선 신분을 묻지 않는다.','linear-gradient(180deg,#c9762f,#f1c36a)'],
+['9월','수확 연회','황금궁','사교 시즌의 마감. 이날까지 약혼과 파혼, 그해의 스캔들이 모두 정리된다.','linear-gradient(180deg,#7a2f3d,#d47d4f)']];
+const ang=[172,130,90,52,8],arc=document.getElementById('arc'),ev=document.getElementById('ev'),sec=document.getElementById('season');
+EV.forEach((e,i)=>{const a=ang[i]*Math.PI/180,x=(300+270*Math.cos(a))/6,y=(290-270*Math.sin(a))/3;const b=document.createElement('button');b.className='pt';b.style.left=x+'%';b.style.top=y+'%';b.innerHTML='<i></i><span>'+e[0]+'</span>';b.onclick=()=>sel(i);arc.appendChild(b)});
+function sel(i){document.querySelectorAll('.pt').forEach((p,j)=>p.classList.toggle('on',j==i));const e=EV[i];sec.style.background=e[4];ev.innerHTML='<div class="fade"><small>'+e[0]+'</small><h3>'+e[1]+'</h3><div class="pl">'+e[2]+'</div><p>'+e[3]+'</p></div>'}
+sel(0);
+document.querySelectorAll('section .sh, section .wrap>p, .powers>div, .note, .rule, .fig, .syms>div, .motto, .work, .crestc, footer .wrap>*').forEach(el=>el.classList.add('rv'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
 </script>
