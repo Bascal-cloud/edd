@@ -186,7 +186,7 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 .tree{position:relative;max-width:560px;margin:0 auto}
 .tree svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .trow{display:flex;justify-content:space-around;position:relative;z-index:1}
-.trow+.trow{margin-top:44px}
+.trow+.trow{margin-top:56px}
 .node{background:none;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--sans);width:120px}
 .node .medal{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.5);background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.18),rgba(255,255,255,.02));font-family:var(--serif);font-size:26px;font-weight:800;transition:.3s;position:relative}
 .node .medal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(255,255,255,.25)}
@@ -400,7 +400,7 @@ marcel:['마르셀 헬리오스','25 · 제2황자','후궁 소생. 사교계의
 const ti=document.getElementById('tinfo');
 function pick(k){document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.k==k));const f=FAM[k];ti.innerHTML='<div class="fade"><h3>'+f[0]+'<small>'+f[1]+'</small></h3><p>'+f[2]+'</p></div>'}
 document.querySelectorAll('.node').forEach(n=>n.onclick=()=>pick(n.dataset.k));pick('aurel');
-function lines(){const t=document.getElementById('tree'),sv=document.getElementById('tlines'),r=t.getBoundingClientRect();const c=k=>{const m=t.querySelector('[data-k='+k+'] .medal').getBoundingClientRect();return[m.left-r.left+m.width/2,m.top-r.top+m.height/2,m.height/2]};const P=[['aurel','celes'],['aurel','elo'],['celes','clovis'],['elo','marcel']];sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.innerHTML=P.map(([a,b])=>{const A=c(a),B=c(b);const y1=A[1]+A[2]+8,y2=B[1]-B[2]-8,ym=(y1+y2)/2;return '<path d="M'+A[0]+' '+y1+' V'+ym+' H'+B[0]+' V'+y2+'" fill="none" stroke="rgba(232,196,120,.7)" stroke-width="1.2"/>'}).join('')}
+function lines(){const t=document.getElementById('tree'),sv=document.getElementById('tlines'),r=t.getBoundingClientRect();const c=k=>{const n=t.querySelector('[data-k='+k+']').getBoundingClientRect(),m=t.querySelector('[data-k='+k+'] .medal').getBoundingClientRect();return[m.left-r.left+m.width/2,m.top-r.top-8,n.bottom-r.top+6]};const P=[['aurel','celes'],['aurel','elo'],['celes','clovis'],['elo','marcel']];sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.innerHTML=P.map(([a,b])=>{const A=c(a),B=c(b);const y1=A[2],y2=B[1],ym=(y1+y2)/2;return '<path d="M'+A[0]+' '+y1+' V'+ym+' H'+B[0]+' V'+y2+'" fill="none" stroke="rgba(232,196,120,.7)" stroke-width="1.2"/>'}).join('')}
 window.addEventListener('resize',lines);setTimeout(lines,100);
 document.querySelectorAll('.crestc').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));
 const EV=[['1월 1일','신년 무도회','황금궁 · 황금의 홀','사교 시즌의 개막. 누가 누구의 팔을 잡고 입장하느냐로 그해의 판도가 정해진다.','linear-gradient(180deg,#1b1540,#3a2a78)'],
@@ -408,7 +408,7 @@ const EV=[['1월 1일','신년 무도회','황금궁 · 황금의 홀','사교 �
 ['5월','황실 사냥 대회','황실 사냥터','귀족 남성들이 무용을 겨룬다. 우승자는 원하는 사람에게 첫 사냥감을 바칠 수 있고, 그건 공개 구애로 받아들여진다.','linear-gradient(180deg,#3f5fa8,#9cc0d8)'],
 ['6월 하지','태양제','수도 솔리스 전역','헬리오스 최대의 축제. 해가 가장 긴 날 밤 가면무도회가 열리고, 가면 아래에선 신분을 묻지 않는다.','linear-gradient(180deg,#c9762f,#f1c36a)'],
 ['9월','수확 연회','황금궁','사교 시즌의 마감. 이날까지 약혼과 파혼, 그해의 스캔들이 모두 정리된다.','linear-gradient(180deg,#7a2f3d,#d47d4f)']];
-const ang=[172,130,90,52,8],arc=document.getElementById('arc'),ev=document.getElementById('ev'),sec=document.getElementById('season');
+const ang=[170,132,112,90,12],arc=document.getElementById('arc'),ev=document.getElementById('ev'),sec=document.getElementById('season');
 EV.forEach((e,i)=>{const a=ang[i]*Math.PI/180,x=(300+270*Math.cos(a))/6,y=(290-270*Math.sin(a))/3;const b=document.createElement('button');b.className='pt';b.style.left=x+'%';b.style.top=y+'%';b.innerHTML='<i></i><span>'+e[0]+'</span>';b.onclick=()=>sel(i);arc.appendChild(b)});
 function sel(i){document.querySelectorAll('.pt').forEach((p,j)=>p.classList.toggle('on',j==i));const e=EV[i];sec.style.background=e[4];ev.innerHTML='<div class="fade"><small>'+e[0]+'</small><h3>'+e[1]+'</h3><div class="pl">'+e[2]+'</div><p>'+e[3]+'</p></div>'}
 sel(0);
