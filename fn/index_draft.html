@@ -18,8 +18,10 @@ a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 
 /* hero */
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;
-background:radial-gradient(ellipse at center,rgba(13,10,36,.35) 0%,rgba(13,10,36,.85) 70%,var(--bg) 100%),url(sunmoon.jpg) center/cover no-repeat}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;background:var(--bg)}
+.hero .bgimg{position:absolute;inset:-4% 0 -10% 0;background:url(sunmoon.jpg) center/cover no-repeat;will-change:transform;transform-origin:50% 40%}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(13,10,36,.35) 0%,rgba(13,10,36,.85) 70%,var(--bg) 100%);pointer-events:none}
+.hero .cnt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
 .hero .en{font-family:var(--en);letter-spacing:.42em;font-size:13px;color:var(--gold);opacity:.9}
 .hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(44px,9vw,92px);line-height:1.1;margin:14px 0 18px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .hero h1 b{color:var(--gold)}
@@ -30,7 +32,7 @@ background:radial-gradient(ellipse at center,rgba(13,10,36,.35) 0%,rgba(13,10,36
 
 .hero .orig{font-family:var(--en);font-size:11px;letter-spacing:.5em;color:#fff;opacity:.85;margin-bottom:14px;display:flex;align-items:center;gap:14px}
 .hero .orig::before,.hero .orig::after{content:"";width:36px;height:1px;background:var(--gold);opacity:.7}
-.hero .copy{position:absolute;bottom:22px;left:0;right:0;font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.55);font-family:var(--en)}
+.hero .copy{z-index:2;position:absolute;bottom:22px;left:0;right:0;font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.55);font-family:var(--en)}
 /* section head */
 .sh{text-align:center;margin-bottom:40px}
 .sh .en{font-family:var(--en);font-size:12px;letter-spacing:.38em;color:var(--gold)}
@@ -136,11 +138,14 @@ footer small{display:block;margin-top:12px;font-family:var(--en);letter-spacing:
 <body>
 
 <header class="hero" id="top">
+  <div class="bgimg" id="hbg"></div><div class="shade"></div>
+  <div class="cnt" id="hcnt">
   <div class="orig">A BASCAL ORIGINAL SERIES</div>
   <div class="en">THE CHRONICLE OF ETHERIA</div>
   <h1>에테리아 <b>전기</b></h1>
   <p>해는 동쪽을, 달은 서쪽을 다스린다.<br>그 사이에서 사람들은 사랑하고, 배신하고, 왕관을 다툰다.</p>
   <a class="go" href="#lobby">나라를 선택하세요<i></i></a>
+  </div>
   <div class="copy">© 2026 BASCAL. All rights reserved.</div>
 </header>
 
@@ -234,6 +239,9 @@ pin.innerHTML='<div class="pimg" style="background-image:url('+d.img+')"></div><
 panel.classList.add('open');if(scroll)setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),150)}
 document.querySelectorAll('.land').forEach(b=>b.onclick=()=>pick(b.dataset.k,true));
 document.querySelectorAll('.zone').forEach(b=>{b.addEventListener('touchstart',()=>{document.querySelectorAll('.zone.tap').forEach(x=>x.classList.remove('tap'));b.classList.add('tap')},{passive:true});b.onclick=()=>{pick(b.dataset.k,false);document.getElementById('lobby').scrollIntoView({behavior:'smooth'})}});
+const hbg=document.getElementById('hbg'),hc=document.getElementById('hcnt'),hero=document.getElementById('top');let tick=false;
+function par(){const y=Math.min(window.scrollY,hero.offsetHeight),p=y/hero.offsetHeight;hbg.style.transform='translateY('+(-y*0.35)+'px) scale('+(1+p*0.35)+')';hc.style.transform='translateY('+(-y*0.55)+'px)';hc.style.opacity=Math.max(0,1-p*1.6);tick=false}
+window.addEventListener('scroll',()=>{if(!tick){requestAnimationFrame(par);tick=true}},{passive:true});par();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
