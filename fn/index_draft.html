@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에테리아 전기 — The Chronicle of Etheria</title>
+<meta name="description" content="해는 동쪽을, 달은 서쪽을 다스린다. 바스칼의 판타지 세계관, 에테리아 전기.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0d0a24;--bg2:#15113a;--p:#2f2498;--gold:#e6c27a;--tx:#ecebf7;--sub:#a5a2c8;--line:rgba(255,255,255,.12);
+--sans:'Pretendard',-apple-system,sans-serif;--serif:'Nanum Myeongjo',serif;--en:'Cinzel',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.75;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;
+background:radial-gradient(ellipse at center,rgba(13,10,36,.35) 0%,rgba(13,10,36,.85) 70%,var(--bg) 100%),url(sunmoon.jpg) center/cover no-repeat}
+.hero .en{font-family:var(--en);letter-spacing:.42em;font-size:13px;color:var(--gold);opacity:.9}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(44px,9vw,92px);line-height:1.1;margin:14px 0 18px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero h1 b{color:var(--gold)}
+.hero p{font-size:16px;color:#d9d7f0;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.hero .go{margin-top:44px;font-size:13px;letter-spacing:.3em;color:var(--gold);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero .go i{width:14px;height:14px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(6px) rotate(45deg)}}
+
+/* section head */
+.sh{text-align:center;margin-bottom:40px}
+.sh .en{font-family:var(--en);font-size:12px;letter-spacing:.38em;color:var(--gold)}
+.sh h2{font-family:var(--serif);font-size:clamp(26px,4vw,36px);font-weight:800;margin-top:8px}
+.sh p{color:var(--sub);font-size:15px;margin-top:8px}
+section{padding:90px 0}
+
+/* lobby */
+.lobby{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.land{position:relative;height:460px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:#000;text-align:left;color:#fff;font-family:var(--sans)}
+.land .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.land::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(8,6,24,.92) 100%);transition:.5s}
+.land:hover .img,.land.on .img{transform:scale(1.08)}
+.land .tx{position:absolute;left:0;right:0;bottom:0;padding:26px 22px;z-index:2}
+.land .dir{font-family:var(--en);font-size:12px;letter-spacing:.34em;color:var(--c)}
+.land h3{font-family:var(--serif);font-size:30px;font-weight:800;margin:4px 0 2px}
+.land .ep{font-size:13px;color:#d6d4ec}
+.land .more{margin-top:14px;font-size:12px;letter-spacing:.2em;color:var(--c);display:flex;align-items:center;gap:8px}
+.land .more::after{content:"";width:22px;height:1px;background:var(--c);transition:.4s}
+.land:hover .more::after,.land.on .more::after{width:44px}
+.land.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 40px -10px var(--c)}
+.land:not(.on) .img{filter:saturate(.85)}
+.lobby.picked .land:not(.on) .img{filter:saturate(.4) brightness(.6)}
+
+/* panel */
+.panel{max-height:0;overflow:hidden;transition:max-height .8s cubic-bezier(.2,.7,.2,1)}
+.panel.open{max-height:1400px}
+.pin{margin-top:18px;border:1px solid var(--line);background:var(--bg2);display:grid;grid-template-columns:1fr 1fr}
+.pin .pimg{min-height:360px;background-size:cover;background-position:center}
+.pin .pbody{padding:38px 36px}
+.pin .dir{font-family:var(--en);font-size:12px;letter-spacing:.34em;color:var(--c)}
+.pin h3{font-family:var(--serif);font-size:34px;font-weight:800;margin:4px 0}
+.pin .ep{color:var(--sub);font-size:14px}
+.pin p{font-size:15px;margin-top:18px;color:#dedcf2}
+.facts{margin-top:20px;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts dt{color:var(--c);font-weight:600}
+.facts dd{color:#dedcf2}
+.pin .cta{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:13px 24px;background:var(--c);color:#14102e;font-weight:700;font-size:14px;text-decoration:none;transition:.25s}
+.pin .cta:hover{filter:brightness(1.1)}
+.pin .soon{display:inline-block;margin-top:24px;font-size:13px;letter-spacing:.2em;color:var(--sub)}
+
+/* map */
+.mapbox{position:relative;border:1px solid var(--line)}
+.mapbox img{display:block;width:100%}
+.mapbox .zone{position:absolute;background:none;border:0;cursor:pointer}
+.mapbox .zone span{position:absolute;transform:translate(-50%,-40%);font-family:var(--serif);font-weight:800;font-size:clamp(16px,2.4vw,28px);color:#fff;text-shadow:0 2px 14px rgba(20,12,60,.9);white-space:nowrap;opacity:0;transition:.35s;pointer-events:none}
+.mapbox .zone span small{display:block;font-family:var(--en);font-size:10px;letter-spacing:.25em;color:var(--gold);font-weight:500;text-align:center}
+.mapbox .zone:hover span,.mapbox .zone.tap span{opacity:1;transform:translate(-50%,-50%)}
+.maphint{text-align:center;font-size:12px;color:var(--sub);margin-top:14px}
+
+/* lore tiles */
+.lore{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lore div{border:1px solid var(--line);padding:28px 22px;background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.lore svg{width:40px;height:40px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.lore b{display:block;font-family:var(--serif);font-size:19px;margin:14px 0 8px}
+.lore span{font-size:14px;color:var(--sub);line-height:1.7;display:block}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);position:relative;gap:10px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.tl div{position:relative;padding-top:30px}
+.tl div::before{content:"";position:absolute;top:4px;left:0;width:11px;height:11px;transform:rotate(45deg);background:var(--bg);border:1px solid var(--gold)}
+.tl div:last-child::before{background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.tl small{font-size:12px;color:var(--gold);letter-spacing:.06em}
+.tl b{display:block;font-family:var(--serif);font-size:18px;margin:2px 0 6px}
+.tl span{font-size:13px;color:var(--sub);line-height:1.65;display:block}
+
+/* works */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work{display:block;border:1px solid var(--line);text-decoration:none;background:var(--bg2);transition:.3s}
+.work:hover{border-color:var(--gold);transform:translateY(-4px)}
+.work .cov{aspect-ratio:2/3;background:#1d1848 center/cover no-repeat;display:grid;place-items:center;color:var(--sub);font-size:13px;letter-spacing:.2em}
+.work .wt{padding:16px 18px 20px}
+.work small{font-family:var(--en);font-size:11px;letter-spacing:.25em;color:var(--gold)}
+.work b{display:block;font-family:var(--serif);font-size:17px;margin:4px 0;line-height:1.45}
+.work span{font-size:13px;color:var(--sub)}
+
+footer{text-align:center;padding:60px 0 80px;border-top:1px solid var(--line)}
+footer p{font-family:var(--serif);font-size:20px;font-weight:700}
+footer small{display:block;margin-top:12px;font-family:var(--en);letter-spacing:.3em;font-size:11px;color:var(--sub)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+.rv.on{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .lobby{grid-template-columns:1fr 1fr}
+  .land{height:300px}
+  .land h3{font-size:24px}
+  .pin{grid-template-columns:1fr}
+  .pin .pimg{min-height:200px}
+  .pin .pbody{padding:28px 22px}
+  .lore{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:1fr;gap:0}
+  .tl::before{left:5px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,transparent,var(--gold),transparent)}
+  .tl div{padding:0 0 22px 30px}
+  .tl div::before{top:7px}
+  .works{grid-template-columns:1fr 1fr}
+  section{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="en">THE CHRONICLE OF ETHERIA</div>
+  <h1>에테리아 <b>전기</b></h1>
+  <p>해는 동쪽을, 달은 서쪽을 다스린다.<br>그 사이에서 사람들은 사랑하고, 배신하고, 왕관을 다툰다.</p>
+  <a class="go" href="#lobby">나라를 선택하세요<i></i></a>
+</header>
+
+<section id="lobby">
+  <div class="wrap">
+    <div class="sh rv"><div class="en">CHOOSE YOUR LAND</div><h2>네 개의 땅</h2><p>어느 땅의 이야기로 들어가시겠어요?</p></div>
+    <div class="lobby rv" id="lob">
+      <button class="land" data-k="lunaria" style="--c:#9fb6ff"><div class="img" style="background-image:url(lunaria_city.jpg)"></div><div class="tx"><div class="dir">WEST</div><h3>루나리아</h3><div class="ep">달의 제국 · 서대제국</div><div class="more">VIEW</div></div></button>
+      <button class="land" data-k="helios" style="--c:#e6c27a"><div class="img" style="background-image:url(helios_city.jpg)"></div><div class="tx"><div class="dir">EAST</div><h3>헬리오스</h3><div class="ep">태양의 제국 · 동대제국</div><div class="more">VIEW</div></div></button>
+      <button class="land" data-k="norden" style="--c:#bfe3f0"><div class="img" style="background-image:url(norden_land.jpg)"></div><div class="tx"><div class="dir">NORTH</div><h3>노르덴</h3><div class="ep">얼음 부족 연합</div><div class="more">VIEW</div></div></button>
+      <button class="land" data-k="seren" style="--c:#7fd6c8"><div class="img" style="background-image:url(seren_isles.jpg)"></div><div class="tx"><div class="dir">SOUTH</div><h3>세렌 군도</h3><div class="ep">자유 무역항의 바다</div><div class="more">VIEW</div></div></button>
+    </div>
+    <div class="panel" id="panel"><div class="pin" id="pin"></div></div>
+  </div>
+</section>
+
+<section id="continent" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sh rv"><div class="en">THE CONTINENT</div><h2>대륙 지도</h2><p>하나였던 왕국이 해와 달로 갈라진 땅</p></div>
+    <div class="mapbox rv">
+      <img src="map.jpg" alt="에테리아 대륙 지도">
+      <button class="zone" data-k="lunaria" style="left:6%;top:30%;width:38%;height:45%"><span style="left:30%;top:45%"><small>WEST</small>루나리아</span></button>
+      <button class="zone" data-k="helios" style="left:44%;top:22%;width:48%;height:40%"><span style="left:45%;top:50%"><small>EAST</small>헬리오스</span></button>
+      <button class="zone" data-k="norden" style="left:8%;top:8%;width:84%;height:14%"><span style="left:50%;top:60%"><small>NORTH</small>노르덴</span></button>
+      <button class="zone" data-k="seren" style="left:55%;top:62%;width:40%;height:30%"><span style="left:55%;top:50%"><small>SOUTH</small>세렌 군도</span></button>
+    </div>
+    <p class="maphint">지도 위 땅을 누르면 그 나라로 이동해요</p>
+  </div>
+</section>
+
+<section id="lore">
+  <div class="wrap">
+    <div class="sh rv"><div class="en">ETHER &amp; FAITH</div><h2>이 세계의 법칙</h2></div>
+    <div class="lore rv">
+      <div><svg viewBox="0 0 40 40"><path d="M20 4 C26 14 32 18 20 36 C8 18 14 14 20 4 Z"/><path d="M20 14 C23 19 24 22 20 30"/></svg><b>에테르</b><span>공기와 물과 피 속에 흐르는 힘. 타고난 극소수만 다루고, 그들을 마법사라 부른다.</span></div>
+      <div><svg viewBox="0 0 40 40"><circle cx="15" cy="20" r="9"/><circle cx="27" cy="20" r="9"/></svg><b>마도와 금화</b><span>루나리아는 에테르를 학문으로 다듬었다. 헬리오스는 마법사를 고용할 금화를 믿는다.</span></div>
+      <div><svg viewBox="0 0 40 40"><circle cx="13" cy="20" r="7"/><path d="M13 9v-3M13 34v-3M2 20h3M21 20h3"/><path d="M34 12 a9 9 0 1 0 0 16 a7 7 0 1 1 0-16 Z"/></svg><b>태양과 달의 신전</b><span>결혼과 장례, 맹세와 파혼을 관장한다. 황제조차 신전의 판결은 함부로 뒤집지 못한다.</span></div>
+      <div><svg viewBox="0 0 40 40"><path d="M20 4 L34 9 L32 24 C30 31 25 35 20 37 C15 35 10 31 8 24 L6 9 Z"/><path d="M20 12 L22 18 L28 18 L23 22 L25 28 L20 24 L15 28 L17 22 L12 18 L18 18 Z"/></svg><b>문장과 혈통</b><span>가문마다 고유한 문장과 색이 있다. 문장이 찍힌 문서는 어떤 말보다 무거운 증거다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="history" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sh rv"><div class="en">CHRONICLE</div><h2>연표</h2></div>
+    <div class="tl rv">
+      <div><small>약 500년 전</small><b>분열 전쟁</b><span>옛 왕국이 무너지고 동서에 두 제국이 선다.</span></div>
+      <div><small>약 300년 전</small><b>대륙 협약</b><span>두 제국이 국경을 확정한다. 해와 달은 여전히 서로를 경계한다.</span></div>
+      <div><small>7년 전</small><b>남부 봉기</b><span>헬리오스 남부 상인들이 일어나고, 라이너 기사단이 진압한다.</span></div>
+      <div><small>5년 전</small><b>서리 전쟁</b><span>노르덴의 기습으로 헬리오스 북부 국경이 무너진다.</span></div>
+      <div><small>현재</small><b>후계 다툼</b><span>헬리오스 황제의 기침이 잦아지고, 왕관을 둘러싼 판이 움직인다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="sh rv"><div class="en">STORIES</div><h2>에테리아의 이야기</h2><p>지금 플레이할 수 있는 작품</p></div>
+    <div class="works rv">
+      <a class="work" href="helios.html"><div class="cov" style="background-image:url(helios_cover.webp)"></div><div class="wt"><small>HELIOS · STORY</small><b>결혼 첫날밤, 남편은 첫사랑에게 갔다</b><span>북부대공 루카스 vs 남부대공 로렌초</span></div></a>
+      <div class="work"><div class="cov">COMING SOON</div><div class="wt"><small>LUNARIA</small><b>황실 다섯 부대 시리즈</b><span>은월 · 삭월 · 만월 · 월광 · 월식</span></div></div>
+      <div class="work"><div class="cov">COMING SOON</div><div class="wt"><small>NORDEN · SEREN</small><b>얼음과 바다의 이야기</b><span>아직 쓰이지 않았다</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>해와 달 사이, 당신의 이야기가 시작된다.</p>
+  <small>THE CHRONICLE OF ETHERIA · BASCAL</small>
+</footer>
+
+<script>
+const L={
+lunaria:{img:'lunaria_city.jpg',c:'#9fb6ff',dir:'WEST',name:'루나리아',ep:'달의 제국 · 서대제국',
+ txt:'대륙에서 가장 강한 기사단과 가장 오래된 마도단을 가진 나라. 명예와 맹세를 목숨보다 무겁게 여기고, 보름달이 뜨는 밤마다 황궁에서 기사 서임식이 열린다.',
+ f:[['섬기는 신','달의 여신'],['다스리는 힘','칼과 마도'],['황실 부대','은월 · 삭월 기사단, 만월 친위대, 월광 마도단, 월식대']],link:null},
+helios:{img:'helios_city.jpg',c:'#e6c27a',dir:'EAST',name:'헬리오스',ep:'태양의 제국 · 동대제국',
+ txt:'금과 궁정과 사교계의 나라. 루나리아가 칼로 다스린다면 헬리오스는 금화와 혼인과 소문으로 다스린다. 이곳에선 칼보다 소문이 사람을 더 많이 죽인다.',
+ f:[['섬기는 신','태양신'],['다스리는 힘','금화와 혼인과 소문'],['대가문','라이너 · 에스테르 대공가, 발렌 후작가, 아스텔 백작가']],link:'helios.html'},
+norden:{img:'norden_land.jpg',c:'#bfe3f0',dir:'NORTH',name:'노르덴',ep:'얼음 부족 연합',
+ txt:'왕관 대신 얼음 도끼를 드는 땅. 왕이 없고 부족장들이 모인 서리 회의가 큰일을 정한다. 겨울이 길어 식량이 모자라는 해면 남쪽 국경을 넘는다.',
+ f:[['다스리는 힘','서리 회의'],['최근의 전쟁','5년 전 서리 전쟁']],link:null},
+seren:{img:'seren_isles.jpg',c:'#7fd6c8',dir:'SOUTH',name:'세렌 군도',ep:'자유 무역항의 바다',
+ txt:'대륙의 향신료와 비단, 소문과 밀수품이 모두 이 항구들을 거쳐 간다. 어느 제국에도 완전히 속하지 않고, 항구마다 주인이 따로 있다.',
+ f:[['다스리는 힘','금화'],['연결된 가문','헬리오스 에스테르 대공가의 바닷길']],link:null}};
+const lob=document.getElementById('lob'),panel=document.getElementById('panel'),pin=document.getElementById('pin');
+function pick(k,scroll){const d=L[k];document.querySelectorAll('.land').forEach(b=>b.classList.toggle('on',b.dataset.k==k));lob.classList.add('picked');
+pin.style.setProperty('--c',d.c);
+pin.innerHTML='<div class="pimg" style="background-image:url('+d.img+')"></div><div class="pbody"><div class="dir">'+d.dir+'</div><h3>'+d.name+'</h3><div class="ep">'+d.ep+'</div><p>'+d.txt+'</p><dl class="facts">'+d.f.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')+'</dl>'+(d.link?'<a class="cta" href="'+d.link+'">'+d.name+'로 들어가기 →</a>':'<span class="soon">COMING SOON</span>')+'</div>';
+panel.classList.add('open');if(scroll)setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),150)}
+document.querySelectorAll('.land').forEach(b=>b.onclick=()=>pick(b.dataset.k,true));
+document.querySelectorAll('.zone').forEach(b=>{b.addEventListener('touchstart',()=>{document.querySelectorAll('.zone.tap').forEach(x=>x.classList.remove('tap'));b.classList.add('tap')},{passive:true});b.onclick=()=>{pick(b.dataset.k,false);document.getElementById('lobby').scrollIntoView({behavior:'smooth'})}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
