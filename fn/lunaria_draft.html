@@ -264,8 +264,9 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 .crestc .f.im::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.65))}
 .crestc .f.im b,.crestc .f.im small{position:relative;z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .crestimg{width:260px;max-width:70%;margin:0 auto 36px;box-shadow:0 20px 60px rgba(10,20,60,.25)}
-.crests.five{grid-template-columns:repeat(3,1fr)}
-@media(max-width:600px){.crestc{height:260px}}
+.crests.five{display:flex;flex-wrap:wrap;justify-content:center}
+.crests.five .crestc{width:calc((100% - 28px)/3)}
+@media(max-width:600px){.crests.five .crestc{width:calc((100% - 14px)/2);height:260px}}
 </style>
 </head>
 <body>
