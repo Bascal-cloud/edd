@@ -260,13 +260,21 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 .cov0{width:160px;aspect-ratio:2/3;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:13px;letter-spacing:.1em;background:radial-gradient(circle at 60% 30%,#dfe8ff 0 14%,transparent 15%),linear-gradient(180deg,#0b1226,#2c4a7c);color:rgba(255,255,255,.8)}
 .work+.work{margin-top:16px}
 @media(max-width:600px){.ph .m{width:38px;height:38px}.phases::before{top:19px}.ph span{font-size:10px}.ev h3{font-size:24px}.cov0{width:140px}}
-.crestc .f.im{background:var(--c) center 42%/cover no-repeat;justify-content:flex-end;padding-bottom:16px}
-.crestc .f.im::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.65))}
-.crestc .f.im b,.crestc .f.im small{position:relative;z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.crestimg{width:260px;max-width:70%;margin:0 auto 36px;box-shadow:0 20px 60px rgba(10,20,60,.25)}
-.crests.five{display:flex;flex-wrap:wrap;justify-content:center}
-.crests.five .crestc{width:calc((100% - 28px)/3)}
-@media(max-width:600px){.crests.five .crestc{width:calc((100% - 14px)/2);height:260px}}
+.crestimg{width:200px;max-width:55%;margin:-12px auto 34px;filter:drop-shadow(0 0 24px rgba(160,190,255,.25))}
+section.dark{background:radial-gradient(ellipse at 50% 0%,#1c2c58 0%,#0b1226 70%);color:#fff}
+section.dark .sh .en{color:rgba(255,255,255,.6)}section.dark .sh h2{color:#fff}section.dark .orn{color:#fff}
+.orders{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.ord{background:none;border:0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;width:128px;font-family:var(--sans);opacity:.5;transition:opacity .4s}
+.ord img{width:118px;height:118px;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
+.ord b{font-family:var(--serif);font-size:15px;margin-top:6px}
+.ord small{font-size:11px;opacity:.6;letter-spacing:.06em}
+.ord:hover{opacity:.85}
+.ord.on{opacity:1}.ord.on img{transform:translateY(-6px) scale(1.12);filter:drop-shadow(0 0 18px rgba(190,210,255,.45))}
+.oinfo{margin:36px auto 0;max-width:520px;text-align:center;min-height:150px;border-top:1px solid rgba(255,255,255,.15);padding-top:26px}
+.oinfo h3{font-family:var(--serif);font-size:24px}
+.oinfo .cr{font-size:12px;opacity:.6;margin:4px 0 12px;letter-spacing:.04em}
+.oinfo p{font-size:15px;opacity:.88}
+@media(max-width:600px){.ord{width:31%}.ord img{width:86px;height:86px}.ord b{font-size:14px}}
 </style>
 </head>
 <body>
@@ -314,7 +322,6 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 <section id="symbols">
   <div class="wrap">
     <div class="sh"><div class="en">Symbols</div><h2>제국의 상징</h2><div class="orn"><i></i></div></div>
-    <img class="crestimg" src="lun_crest.jpg" alt="루나리스 황실 문장">
     <div class="syms">
       <div><small>황실 문장</small><b>왕관 아래 은빛 사자</b><span>왕관과 여덟 갈래 별 아래 일어선 은빛 사자, 그 뒤로 교차한 두 자루 검. 사자는 황실을, 별은 달의 여신을, 두 검은 기사단과 마도단을 뜻한다.</span></div>
       <div><small>황실의 색</small><b>은과 한밤의 남청</b><span>은색 망토는 황족과 서임받은 기사만 두를 수 있다. 평민이 은실 자수를 놓으면 벌금을 문다.</span></div>
@@ -330,6 +337,7 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 <section id="imperial" class="alt">
   <div class="wrap">
     <div class="sh"><div class="en">The Imperial Family</div><h2>황실 가계도</h2><div class="orn"><i></i></div></div>
+    <img class="crestimg" src="lun_crest.png" alt="루나리스 황실 문장">
     <div class="tree" id="tree">
       <svg class="lines" id="tlines"></svg>
       <div class="trow"><button class="node big" data-k="emp"><span class="medal">☾</span><b>에드라스</b><small>황제</small></button></div>
@@ -340,17 +348,11 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
   </div>
 </section>
 
-<section id="units">
+<section id="units" class="dark">
   <div class="wrap">
     <div class="sh"><div class="en">Five Imperial Orders</div><h2>황실의 다섯 부대</h2><div class="orn"><i></i></div></div>
-    <div class="crests five">
-      <div class="crestc" style="--c:#26355f"><div class="in"><div class="f im" style="background-image:url(lun_eunwol.jpg)"><b>은월 기사단</b><small>제1기사단</small></div><div class="b"><b>은월 기사단</b><div class="cr">검을 품은 초승달과 월계수 · 은</div><p>제국 최강의 정예. 귀족 가문의 자제만 입단할 수 있고, 단장 자리는 대대로 황족이 맡는다. 명예 단장은 1황자 아스텔.</p></div></div></div>
-      <div class="crestc" style="--c:#181c29"><div class="in"><div class="f im" style="background-image:url(lun_sakwol.jpg)"><b>삭월 기사단</b><small>제2기사단</small></div><div class="b"><b>삭월 기사단</b><div class="cr">서리 낀 방패와 두 자루 검 · 검정</div><p>북쪽 노르덴 국경을 지키는 야전 기사단. 출신을 묻지 않고 실력만 본다. 은월 기사단과는 대대로 사이가 나쁘다.</p></div></div></div>
-      <div class="crestc" style="--c:#52391a"><div class="in"><div class="f im" style="background-image:url(lun_manwol.jpg)"><b>만월 친위대</b><small>황제 근위</small></div><div class="b"><b>만월 친위대</b><div class="cr">왕관 아래 빈 보름달과 두 사자 · 은과 금</div><p>황제 곁을 한 걸음도 떠나지 않는 근위대. 대원은 서임 때 '황제보다 먼저 죽겠다'는 맹세를 한다. 결혼하려면 황제의 허락이 필요하다.</p></div></div></div>
-      <div class="crestc" style="--c:#2d3a82"><div class="in"><div class="f im" style="background-image:url(lun_wolgwang.jpg)"><b>월광 마도단</b><small>황실 마도사</small></div><div class="b"><b>월광 마도단</b><div class="cr">달빛 구슬 지팡이와 룬 고리 · 청은</div><p>대륙에서 가장 오래된 마도단. 마법은 달빛이 강한 밤에 가장 세진다. 단장들은 2황자 리시안의 마력을 탐내지만, 황제는 그의 입단을 허락하지 않았다.</p></div></div></div>
-      <div class="crestc" style="--c:#33020a"><div class="in"><div class="f im" style="background-image:url(lun_wolsik.jpg)"><b>월식대</b><small>존재하지 않는 부대</small></div><div class="b"><b>월식대</b><div class="cr">가려진 달과 가시 장미의 단검 · 핏빛</div><p>암살과 첩보를 맡는다. 공식 기록에는 없는 부대라 대원들은 죽어도 이름이 남지 않는다. 명령은 황제에게서만 받는다.</p></div></div></div>
-    </div>
-    <p class="hint">문장을 누르면 부대 이야기가 펼쳐져요</p>
+    <div class="orders"><button class="ord" data-i="0"><img src="lun_eunwol.png" alt="은월 기사단"><b>은월 기사단</b><small>제1기사단</small></button><button class="ord" data-i="1"><img src="lun_sakwol.png" alt="삭월 기사단"><b>삭월 기사단</b><small>제2기사단</small></button><button class="ord" data-i="2"><img src="lun_manwol.png" alt="만월 친위대"><b>만월 친위대</b><small>황제 근위</small></button><button class="ord" data-i="3"><img src="lun_wolgwang.png" alt="월광 마도단"><b>월광 마도단</b><small>황실 마도사</small></button><button class="ord" data-i="4"><img src="lun_wolsik.png" alt="월식대"><b>월식대</b><small>존재하지 않는 부대</small></button></div>
+    <div class="oinfo" id="oinfo"></div>
   </div>
 </section>
 
@@ -410,7 +412,9 @@ function pick(k){document.querySelectorAll('.node').forEach(n=>n.classList.toggl
 document.querySelectorAll('.node').forEach(n=>n.onclick=()=>pick(n.dataset.k));pick('emp');
 function lines(){const t=document.getElementById('tree'),sv=document.getElementById('tlines'),r=t.getBoundingClientRect();const c=k=>{const n=t.querySelector('[data-k='+k+']').getBoundingClientRect(),m=t.querySelector('[data-k='+k+'] .medal').getBoundingClientRect();return[m.left-r.left+m.width/2,m.top-r.top-8,n.bottom-r.top+6]};const P=[['emp','q1'],['emp','q2'],['q1','pr'],['q1','p1'],['q2','p2']];sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.innerHTML=P.map(([a,b])=>{const A=c(a),B=c(b);const y1=A[2],y2=B[1],ym=(y1+y2)/2;return '<path d="M'+A[0]+' '+y1+' V'+ym+' H'+B[0]+' V'+y2+'" fill="none" stroke="rgba(200,215,245,.7)" stroke-width="1.2"/>'}).join('')}
 window.addEventListener('resize',lines);setTimeout(lines,100);
-document.querySelectorAll('.crestc').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));
+const OD=[["은월 기사단", "제1기사단", "검을 품은 초승달과 월계수 · 은", "제국 최강의 정예. 귀족 가문의 자제만 입단할 수 있고, 단장 자리는 대대로 황족이 맡는다. 명예 단장은 1황자 아스텔."], ["삭월 기사단", "제2기사단", "서리 낀 방패와 두 자루 검 · 검정", "북쪽 노르덴 국경을 지키는 야전 기사단. 출신을 묻지 않고 실력만 본다. 은월 기사단과는 대대로 사이가 나쁘다."], ["만월 친위대", "황제 근위", "왕관 아래 빈 보름달과 두 사자 · 은과 금", "황제 곁을 한 걸음도 떠나지 않는 근위대. 대원은 서임 때 '황제보다 먼저 죽겠다'는 맹세를 한다. 결혼하려면 황제의 허락이 필요하다."], ["월광 마도단", "황실 마도사", "달빛 구슬 지팡이와 룬 고리 · 청은", "대륙에서 가장 오래된 마도단. 마법은 달빛이 강한 밤에 가장 세진다. 단장들은 2황자 리시안의 마력을 탐내지만, 황제는 그의 입단을 허락하지 않았다."], ["월식대", "존재하지 않는 부대", "가려진 달과 가시 장미의 단검 · 핏빛", "암살과 첩보를 맡는다. 공식 기록에는 없는 부대라 대원들은 죽어도 이름이 남지 않는다. 명령은 황제에게서만 받는다."]],oi=document.getElementById('oinfo');
+function osel(i){document.querySelectorAll('.ord').forEach((o,j)=>o.classList.toggle('on',j==i));const d=OD[i];oi.innerHTML='<div class="fade"><h3>'+d[0]+'</h3><div class="cr">'+d[1]+' · '+d[2]+'</div><p>'+d[3]+'</p></div>'}
+document.querySelectorAll('.ord').forEach(o=>o.onclick=()=>osel(+o.dataset.i));osel(0);
 const EV=[['초승달','첫 검의 날','각 기사단 훈련장','견습 기사가 처음으로 진검을 받는 날. 검을 건네는 사람이 그 견습생의 평생 스승이 된다.','inset(0 0 0 78%)','linear-gradient(180deg,#0b1226,#1a2a52)'],
 ['상현달','마도 시험','월광궁 서쪽 탑','월광 마도단 입단 시험. 달이 차오를수록 마력이 세지기 때문에 시험은 늘 상현달 밤에 치른다.','inset(0 0 0 50%)','linear-gradient(180deg,#0f1a3a,#2c3f78)'],
 ['보름달','기사 서임식','월광궁 · 은빛 홀','매달 보름밤 황궁에서 열린다. 새 기사가 황제 앞에서 맹세하고 은반지를 받는다. 귀족 영애들이 가장 많이 모이는 밤이기도 하다.','none','linear-gradient(180deg,#1a2a52,#5a73a8)'],
@@ -422,7 +426,7 @@ const ph=document.getElementById('phases'),ev=document.getElementById('ev'),sec=
 EV.forEach((e,i)=>{const b=document.createElement('button');b.className='ph'+(i==6?' eclipse':'');b.innerHTML='<span class="m" style="--cp:'+e[4]+'"></span><span>'+e[0]+'</span>';b.onclick=()=>sel(i);ph.appendChild(b)});
 function sel(i){document.querySelectorAll('.ph').forEach((p,j)=>p.classList.toggle('on',j==i));const e=EV[i];sec.style.background=e[5];ev.innerHTML='<div class="fade"><small>'+e[0]+'</small><h3>'+e[1]+'</h3><div class="pl">'+e[2]+'</div><p>'+e[3]+'</p></div>'}
 sel(2);
-document.querySelectorAll('section .sh, section .wrap>p, .note, .fig, .syms>div, .motto, .work, .crestc, footer .wrap>*').forEach(el=>el.classList.add('rv'));
+document.querySelectorAll('section .sh, section .wrap>p, .note, .fig, .syms>div, .motto, .work, footer .wrap>*').forEach(el=>el.classList.add('rv'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
 </script>
