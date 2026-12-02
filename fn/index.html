@@ -142,6 +142,36 @@ footer small{display:block;margin-top:12px;font-family:var(--en);letter-spacing:
 .pb.crack i{background:#ff4b3e}.pb.zeta i{background:#7b5cff}
 .pb:hover{background:#fff;color:#1a1440}
 .work .cl{display:block;text-decoration:none}
+
+/* old book */
+.book{position:relative;max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;perspective:2200px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.book .pg{min-height:440px;background:#eadcbc;background-image:radial-gradient(ellipse at 50% 50%,rgba(255,250,235,.55),rgba(160,120,70,.25) 100%),repeating-linear-gradient(0deg,rgba(120,90,50,.035) 0 2px,transparent 2px 5px);color:#3a2918;position:relative}
+.book .pg.l{border-radius:6px 0 0 6px;box-shadow:inset -30px 0 40px -20px rgba(90,60,25,.45)}
+.book .pg.r{border-radius:0 6px 6px 0;box-shadow:inset 30px 0 40px -20px rgba(90,60,25,.45)}
+.book .pg::after{content:"";position:absolute;inset:14px;border:1px solid rgba(120,85,40,.35);pointer-events:none}
+.book .in{padding:48px 46px;height:100%}
+.book .spine{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(90,60,25,.35);transform:translateX(-1px)}
+.bl-art{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bl-art .num{font-family:var(--en);font-size:13px;letter-spacing:.4em;color:#9a6b2c}
+.bl-art svg{width:150px;height:150px;margin:22px 0;stroke:#8a5a1c;fill:none;stroke-width:1.2}
+.bl-art .en2{font-family:var(--en);font-size:15px;letter-spacing:.3em;color:#6d4a22}
+.br-tx h3{font-family:var(--serif);font-size:28px;font-weight:800;color:#3a2918;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(120,85,40,.35)}
+.br-tx p{font-family:var(--serif);font-size:16px;line-height:2;color:#43301c}
+.br-tx p::first-letter{float:left;font-size:54px;line-height:1;font-weight:800;color:#8a2a1c;margin:6px 10px 0 0;font-family:var(--serif)}
+.br-tx .note{margin-top:22px;font-size:13px;color:#7a5a34;font-style:italic;font-family:var(--serif)}
+.book .leaf{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;pointer-events:none;opacity:0}
+.book .leaf .fr,.book .leaf .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#e6d6b2;background-image:radial-gradient(ellipse at 50% 50%,rgba(255,250,235,.5),rgba(160,120,70,.3) 100%)}
+.book .leaf .bk{transform:rotateY(180deg)}
+.book .leaf.go{opacity:1;animation:turn .9s cubic-bezier(.4,.1,.2,1) forwards}
+.book .leaf.back{left:0;right:auto;transform-origin:right center;opacity:1;animation:turnb .9s cubic-bezier(.4,.1,.2,1) forwards}
+@keyframes turn{0%{transform:rotateY(0)}100%{transform:rotateY(-180deg)}}
+@keyframes turnb{0%{transform:rotateY(0)}100%{transform:rotateY(180deg)}}
+.book .in{transition:opacity .35s}
+.book.fade .in{opacity:0}
+.bnav{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:26px;font-family:var(--en);letter-spacing:.2em;color:var(--gold);font-size:13px}
+.bnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:22px;line-height:1;cursor:pointer;transition:.25s}
+.bnav button:hover{background:var(--gold);color:#1a1440}
+@media(max-width:860px){.book{grid-template-columns:1fr}.book .pg.l{border-radius:6px 6px 0 0;min-height:auto;box-shadow:inset 0 -30px 40px -20px rgba(90,60,25,.4)}.book .pg.r{border-radius:0 0 6px 6px;min-height:auto;box-shadow:inset 0 30px 40px -20px rgba(90,60,25,.4)}.book .spine,.book .leaf{display:none}.book .in{padding:30px 26px}.bl-art svg{width:100px;height:100px;margin:12px 0}.br-tx h3{font-size:24px}}
 </style>
 </head>
 <body>
@@ -187,13 +217,14 @@ footer small{display:block;margin-top:12px;font-family:var(--en);letter-spacing:
 
 <section id="lore">
   <div class="wrap">
-    <div class="sh rv"><div class="en">ETHER &amp; FAITH</div><h2>이 세계의 법칙</h2></div>
-    <div class="lore rv">
-      <div><svg viewBox="0 0 40 40"><path d="M20 4 C26 14 32 18 20 36 C8 18 14 14 20 4 Z"/><path d="M20 14 C23 19 24 22 20 30"/></svg><b>에테르</b><span>공기와 물과 피 속에 흐르는 힘. 타고난 극소수만 다루고, 그들을 마법사라 부른다.</span></div>
-      <div><svg viewBox="0 0 40 40"><circle cx="15" cy="20" r="9"/><circle cx="27" cy="20" r="9"/></svg><b>마도와 금화</b><span>루나리아는 에테르를 학문으로 다듬었다. 헬리오스는 마법사를 고용할 금화를 믿는다.</span></div>
-      <div><svg viewBox="0 0 40 40"><circle cx="13" cy="20" r="7"/><path d="M13 9v-3M13 34v-3M2 20h3M21 20h3"/><path d="M34 12 a9 9 0 1 0 0 16 a7 7 0 1 1 0-16 Z"/></svg><b>태양과 달의 신전</b><span>결혼과 장례, 맹세와 파혼을 관장한다. 황제조차 신전의 판결은 함부로 뒤집지 못한다.</span></div>
-      <div><svg viewBox="0 0 40 40"><path d="M20 4 L34 9 L32 24 C30 31 25 35 20 37 C15 35 10 31 8 24 L6 9 Z"/><path d="M20 12 L22 18 L28 18 L23 22 L25 28 L20 24 L15 28 L17 22 L12 18 L18 18 Z"/></svg><b>문장과 혈통</b><span>가문마다 고유한 문장과 색이 있다. 문장이 찍힌 문서는 어떤 말보다 무거운 증거다.</span></div>
+    <div class="sh rv"><div class="en">ETHER &amp; FAITH</div><h2>이 세계의 법칙</h2><p>에테리아 기록관의 고서에서</p></div>
+    <div class="book rv" id="book">
+      <div class="pg l"><div class="in" id="bl"></div></div>
+      <div class="pg r"><div class="in" id="br"></div></div>
+      <div class="leaf" id="leaf"><div class="fr"></div><div class="bk"></div></div>
+      <div class="spine"></div>
     </div>
+    <div class="bnav"><button id="bprev" aria-label="이전 장">‹</button><span id="bno">I / IV</span><button id="bnext" aria-label="다음 장">›</button></div>
   </div>
 </section>
 
@@ -256,6 +287,17 @@ document.querySelectorAll('.zone').forEach(b=>{b.addEventListener('touchstart',(
 const hbg=document.getElementById('hbg'),hc=document.getElementById('hcnt'),hero=document.getElementById('top');let tick=false;
 function par(){const y=Math.min(window.scrollY,hero.offsetHeight),p=y/hero.offsetHeight;hbg.style.transform='translateY('+(-y*0.35)+'px) scale('+(1+p*0.35)+')';hc.style.transform='translateY('+(-y*0.55)+'px)';hc.style.opacity=Math.max(0,1-p*1.6);tick=false}
 window.addEventListener('scroll',()=>{if(!tick){requestAnimationFrame(par);tick=true}},{passive:true});par();
+const LORE=[
+['I','ETHER','<path d="M75 15 C95 50 120 70 75 135 C30 70 55 50 75 15 Z"/><path d="M75 50 C85 70 88 85 75 110"/><circle cx="75" cy="75" r="62" stroke-dasharray="2 6"/>','에테르','공기와 물과 피 속에는 보이지 않는 힘이 흐른다. 이를 에테르라 부른다. 대륙의 이름도 여기서 왔다. 에테르를 느끼는 사람은 많지만, 다룰 수 있는 사람은 극소수다. 사람들은 그 극소수를 마법사라 부른다.','— 「에테리아 기록관 연대기」 제1권'],
+['II','MAGIC &amp; GOLD','<circle cx="58" cy="75" r="36"/><circle cx="92" cy="75" r="36"/><path d="M58 52 l6 14 15 1 -11 10 4 15 -14 -8 -14 8 4 -15 -11 -10 15 -1 Z"/><path d="M92 60 v30 M84 66 h14 M84 84 h14"/>','마도와 금화','달의 제국 루나리아는 에테르를 학문으로 다듬어 마도단을 세웠다. 태양의 제국 헬리오스는 마법사를 믿지 않는다. 대신 마법사를 고용할 금화를 믿는다. 서쪽에선 주문이, 동쪽에선 계약서가 사람을 움직인다.','— 서쪽과 동쪽의 오래된 농담'],
+['III','SUN &amp; MOON','<circle cx="55" cy="75" r="26"/><path d="M55 35v-12M55 127v-12M15 75h12M83 75h12M27 47l8 8M75 95l8 8M27 103l8-8M75 55l8-8"/><path d="M118 45 a32 32 0 1 0 0 60 a26 26 0 1 1 0-60 Z"/>','태양과 달의 신전','두 제국은 각자의 신을 섬긴다. 동쪽은 태양신을, 서쪽은 달의 여신을. 신전은 결혼과 장례, 맹세와 파혼을 관장한다. 황제조차 신전의 판결은 함부로 뒤집지 못한다.','— 대신전 계율서 서문'],
+['IV','CREST &amp; BLOOD','<path d="M75 15 L125 32 L119 88 C113 110 95 126 75 136 C55 126 37 110 31 88 L25 32 Z"/><path d="M75 45 L82 65 L103 65 L86 78 L92 99 L75 86 L58 99 L64 78 L47 65 L68 65 Z"/>','문장과 혈통','귀족 가문마다 고유한 문장과 가문색이 있다. 문장이 찍힌 문서는 어떤 말보다 무거운 증거가 되고, 문장을 위조한 자는 혀를 잃는다. 이름은 잊혀도 문장은 남는다.','— 황실 문장원 규칙 제7조']];
+let bi=0;const bl=document.getElementById('bl'),br=document.getElementById('br'),bno=document.getElementById('bno'),book=document.getElementById('book'),leaf=document.getElementById('leaf');
+function bset(i){const d=LORE[i];bl.innerHTML='<div class="bl-art"><div class="num">CHAPTER '+d[0]+'</div><svg viewBox="0 0 150 150">'+d[2]+'</svg><div class="en2">'+d[1]+'</div></div>';br.innerHTML='<div class="br-tx"><h3>'+d[3]+'</h3><p>'+d[4]+'</p><div class="note">'+d[5]+'</div></div>';bno.textContent=d[0]+' / IV'}
+function bturn(dir){const n=(bi+dir+LORE.length)%LORE.length;leaf.className='leaf';void leaf.offsetWidth;leaf.className='leaf '+(dir>0?'go':'back');book.classList.add('fade');setTimeout(()=>{bi=n;bset(bi);book.classList.remove('fade')},420);setTimeout(()=>leaf.className='leaf',950)}
+document.getElementById('bnext').onclick=()=>bturn(1);document.getElementById('bprev').onclick=()=>bturn(-1);
+let tx=null;book.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});book.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)bturn(d<0?1:-1);tx=null});
+bset(0);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
