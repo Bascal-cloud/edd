@@ -291,6 +291,10 @@ background:radial-gradient(circle var(--r) at var(--x) var(--y),rgba(190,210,255
 .fullmoon.on span{background:#eef3ff;box-shadow:0 0 12px 3px rgba(200,220,255,.7)}
 .fullmoon:hover{background:rgba(255,255,255,.08)}
 @media(max-width:600px){.mgrid{grid-template-columns:1fr;gap:34px}.shade{--r:120px}}
+.fig.pf{grid-template-columns:112px 1fr;gap:24px;align-items:start}
+.fig.pf .pt0{width:112px;height:112px;object-fit:cover;filter:saturate(.9)}
+.fig.pf .tag{padding-top:0;margin-bottom:2px}
+@media(max-width:600px){.fig.pf{grid-template-columns:84px 1fr;gap:16px}.fig.pf .pt0{width:84px;height:84px}}
 </style>
 </head>
 <body>
@@ -376,10 +380,10 @@ background:radial-gradient(circle var(--r) at var(--x) var(--y),rgba(190,210,255
   <div class="wrap">
     <div class="sh"><div class="en">The Court</div><h2>궁정의 인물들</h2><div class="orn"><i></i></div></div>
     <div class="figs">
-      <div class="fig"><div class="tag">황후의 오라버니</div><div><h3>베른하르트 모르간 공작<small>55</small></h3><p>대대로 월광 마도단장을 낸 마법 명가의 가주이자 황후 이자벨라의 오라버니. 조카 아스텔을 황태자로 세우는 일에 가문의 모든 것을 걸었다.</p></div></div>
-      <div class="fig"><div class="tag">북부 변경백</div><div><h3>지크프리트 발트하임<small>47</small></h3><p>삭월 기사단을 이끄는 노르덴 국경의 주인. 어린 아스텔에게 검을 가르친 스승이라, 마력이 평범한 1황자가 버틸 수 있었던 이유 중 하나다. 황궁 연회보다 전장을 편해한다.</p></div></div>
-      <div class="fig"><div class="tag">달의 신전</div><div><h3>대사제 마리엘<small>62</small></h3><p>기사 서임과 황실의 맹세를 증명하는 신전의 수장. 2황자가 태어난 날 밤 월식이 있었다는 사실을 아는 몇 안 되는 사람이다.</p></div></div>
-      <div class="fig"><div class="tag">마법 의료원</div><div><h3>노엘 하트<small>34</small></h3><p>셀레네가 후원하는 황실 마법 의료원의 원장. 리시안을 어릴 때부터 돌봐 왔다. 황자의 몸을 버티게 할 방법을 찾고 있지만 아직 답이 없다.</p></div></div>
+      <div class="fig pf"><img class="pt0" src="lun_p_berhard.jpg" alt="베른하르트 모르간 공작"><div><div class="tag">황후의 오라버니</div><h3>베른하르트 모르간 공작<small>55</small></h3><p>대대로 월광 마도단장을 낸 마법 명가의 가주이자 황후 이자벨라의 오라버니. 조카 아스텔을 황태자로 세우는 일에 가문의 모든 것을 걸었다.</p></div></div>
+      <div class="fig pf"><img class="pt0" src="lun_p_sieg.jpg" alt="지크프리트 발트하임"><div><div class="tag">북부 변경백</div><h3>지크프리트 발트하임<small>47</small></h3><p>삭월 기사단을 이끄는 노르덴 국경의 주인. 어린 아스텔에게 검을 가르친 스승이라, 마력이 평범한 1황자가 버틸 수 있었던 이유 중 하나다. 황궁 연회보다 전장을 편해한다.</p></div></div>
+      <div class="fig pf"><img class="pt0" src="lun_p_mariel.jpg" alt="대사제 마리엘"><div><div class="tag">달의 신전</div><h3>대사제 마리엘<small>62</small></h3><p>기사 서임과 황실의 맹세를 증명하는 신전의 수장. 2황자가 태어난 날 밤 월식이 있었다는 사실을 아는 몇 안 되는 사람이다.</p></div></div>
+      <div class="fig pf"><img class="pt0" src="lun_p_noel.jpg" alt="노엘 하트"><div><div class="tag">마법 의료원</div><h3>노엘 하트<small>34</small></h3><p>셀레네가 후원하는 황실 마법 의료원의 원장. 리시안을 어릴 때부터 돌봐 왔다. 황자의 몸을 버티게 할 방법을 찾고 있지만 아직 답이 없다.</p></div></div>
     </div>
     <p class="note">황태자 자리는 아직 비어 있다.<br>황후와 모르간가는 아스텔을 밀고, 황제는 리시안의 마력을 조용히 지켜본다.</p>
   </div>
