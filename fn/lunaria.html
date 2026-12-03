@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>루나리아 제국 — 에테리아 전기</title>
+<meta name="description" content="달의 여신을 섬기는 기사와 마도의 나라, 루나리아 제국.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --p:#16223f; --p2:#2c4a7c; --pl:#eef2f9; --ink:#141b2e; --sub:#66708a; --line:#dde3ee; --w:#fff;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  --serif:'Nanum Myeongjo',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--w);line-height:1.75;font-size:16px;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif)}
+em{font-style:normal;font-family:var(--serif);font-weight:800;color:var(--p)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:14px;padding-bottom:14px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{font-size:13px;color:var(--sub);text-decoration:none;white-space:nowrap;letter-spacing:.02em}
+nav a:hover{color:var(--p)}
+
+/* hero */
+.hero{min-height:440px;background:linear-gradient(90deg,rgba(10,7,28,.82) 0%,rgba(10,7,28,.55) 45%,rgba(10,7,28,.1) 80%),linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(8,6,20,.85) 100%),url(lunaria_city.jpg) 62% 30%/cover no-repeat;color:#fff;display:flex;align-items:flex-end;padding:0 0 44px}
+.hero .wrap{width:100%}
+.hero .en{font-size:11px;letter-spacing:.38em;opacity:.75}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:34px;margin:6px 0 12px;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.hero p{font-size:15px;line-height:1.8;max-width:520px;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.hero p em{color:#fff}
+.play{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;background:#fff;color:var(--p);font-weight:700;font-size:15px;text-decoration:none;border-radius:2px;transition:.25s}
+.play:hover{background:var(--p);color:#fff}
+.play[aria-disabled=true]{opacity:.85}
+@media(max-width:600px){.hero{min-height:420px}.hero h1{font-size:28px}}
+
+/* divider */
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0}
+.orn::before,.orn::after{content:"";height:1px;width:72px;background:currentColor;opacity:.35}
+.orn i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor;display:block}
+
+/* sections */
+section{padding:88px 0}
+section.alt{background:var(--p);color:var(--w)}
+section.soft{background:var(--pl)}
+.sh{text-align:center;margin-bottom:48px}
+.sh .en{font-size:11px;letter-spacing:.38em;color:var(--sub);text-transform:uppercase}
+.sh h2{font-family:var(--serif);font-weight:800;font-size:30px;margin-top:8px;color:var(--p)}
+section.alt .sh .en{color:rgba(255,255,255,.6)}
+section.alt .sh h2{color:var(--w)}
+section.alt .orn{color:var(--w)}
+.sh .orn{color:var(--p)}
+.lead{font-size:16px;color:var(--sub);text-align:center;max-width:560px;margin:0 auto}
+section.alt .lead{color:rgba(255,255,255,.78)}
+p+p{margin-top:14px}
+
+/* powers */
+.powers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);margin-top:40px}
+.powers div{background:var(--p);padding:28px 14px;text-align:center}
+.powers small{display:block;font-size:11px;letter-spacing:.2em;opacity:.6}
+.powers b{display:block;font-family:var(--serif);font-size:18px;margin:8px 0 12px}
+.powers span{font-size:13px;opacity:.8;line-height:1.7}
+.note{margin-top:36px;font-size:15px;color:rgba(255,255,255,.82);text-align:center}
+
+/* houses */
+.house{display:grid;grid-template-columns:4px 1fr;gap:22px;padding:28px 0;border-top:1px solid var(--line)}
+.house:last-child{border-bottom:1px solid var(--line)}
+.house .bar{background:var(--c)}
+.house h3{font-family:var(--serif);font-size:22px;font-weight:800}
+.house h3 small{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--c);margin-left:10px;letter-spacing:.04em}
+.house .crest{font-size:13px;color:var(--sub);margin:4px 0 10px}
+.house p{font-size:15px}
+
+/* rules */
+.rule{border:1px solid rgba(255,255,255,.2);padding:30px 28px;margin-top:20px}
+.rule h3{font-family:var(--serif);font-size:20px;margin-bottom:12px}
+.rule p,.rule li{font-size:15px;color:rgba(255,255,255,.86)}
+.rule ol{list-style:none;counter-reset:n;margin-top:12px}
+.rule ol li{counter-increment:n;padding-left:34px;position:relative;margin-top:10px}
+.rule ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:22px;height:22px;border:1px solid rgba(255,255,255,.5);border-radius:50%;font-size:12px;display:grid;place-items:center}
+.rule.hi{background:var(--w);color:var(--ink);border-color:var(--w)}
+.rule.hi h3{color:var(--p)}
+.rule.hi p{color:var(--ink)}
+.fan{display:grid;grid-template-columns:1fr auto;gap:8px 20px;margin-top:6px}
+.fan dt{font-size:15px;color:rgba(255,255,255,.86)}
+.fan dd{font-family:var(--serif);font-weight:700;font-size:15px;text-align:right}
+.cal{margin-top:4px}
+.cal div{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+.cal div:first-child{border-top:0}
+.cal time{font-size:13px;opacity:.6;padding-top:3px}
+.cal b{font-family:var(--serif);font-size:17px;display:block}
+.cal span{font-size:14px;opacity:.75}
+
+/* characters */
+.chars{display:grid;gap:56px}
+.char{display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:center}
+.char img{width:180px;height:180px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 0 0 7px var(--w),0 0 0 8px var(--c)}
+.char .role{font-size:12px;letter-spacing:.08em;color:var(--c);font-weight:600}
+.char h3{font-family:var(--serif);font-size:26px;font-weight:800;margin:2px 0 10px}
+.char p{font-size:15px}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:72px;padding-top:48px;border-top:1px solid var(--line);text-align:center}
+.subs img{width:96px;height:96px;object-fit:cover;border-radius:50%;margin:0 auto 12px;box-shadow:0 0 0 1px var(--line)}
+.subs b{font-family:var(--serif);font-size:17px;display:block}
+.subs span{font-size:13px;color:var(--sub)}
+
+/* play */
+.starts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.start{border:1px solid rgba(255,255,255,.22);padding:26px 24px}
+.start small{font-size:11px;letter-spacing:.3em;opacity:.6}
+.start h3{font-family:var(--serif);font-size:20px;margin:6px 0 10px}
+.start p{font-size:14px;opacity:.82}
+.status{background:var(--w);color:var(--ink);padding:24px 26px;margin-top:16px;font-size:15px;line-height:2}
+.status small{display:block;font-size:12px;color:var(--sub);letter-spacing:.06em;margin-bottom:6px}
+.cmds{margin-top:16px;border:1px solid rgba(255,255,255,.22);padding:26px 28px}
+.cmds h3{font-family:var(--serif);font-size:20px;margin-bottom:10px}
+.cmds dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+.cmds dt{font-weight:600;font-size:15px}
+.cmds dd{font-size:15px;opacity:.82}
+.mode{margin-top:16px;background:var(--w);color:var(--ink);padding:22px 26px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mode small{font-size:12px;color:var(--sub);width:100%}
+.mode b{font-family:var(--serif);font-size:24px;color:var(--p)}
+.mode span{font-size:14px;color:var(--sub)}
+
+footer{background:var(--p);color:var(--w);text-align:center;padding:24px 0 80px}
+footer .end{font-family:var(--serif);font-size:22px;font-weight:700}
+footer p{font-size:13px;opacity:.65;margin-top:10px}
+
+@media(max-width:600px){
+  body{font-size:15px}
+  section{padding:68px 0}
+  .sh h2{font-size:26px}
+  .powers{grid-template-columns:1fr}
+  .char{grid-template-columns:1fr;text-align:center;gap:20px}
+  .char img{margin:0 auto;width:150px;height:150px}
+  .starts{grid-template-columns:1fr}
+  .subs img{width:80px;height:80px}
+}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s ease}
+.rv.on{opacity:1;transform:none}
+.hero .wrap>*{opacity:0;transform:translateY(24px);animation:up 1s ease forwards}
+.hero .wrap>*:nth-child(2){animation-delay:.12s}.hero .wrap>*:nth-child(3){animation-delay:.24s}.hero .wrap>*:nth-child(4){animation-delay:.36s}.hero .wrap>*:nth-child(5){animation-delay:.48s}
+@keyframes up{to{opacity:1;transform:none}}
+.hero{background-size:110%;animation:zoom 14s ease-out forwards}
+@keyframes zoom{from{background-size:auto,auto,118%}to{background-size:auto,auto,104%}}
+@media(max-width:600px){.hero{animation:none;background-size:cover}}
+
+/* figures */
+.figs{display:grid;gap:0}
+.fig{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:26px 0;border-top:1px solid var(--line)}
+.fig:last-child{border-bottom:1px solid var(--line)}
+.fig .tag{font-size:12px;color:var(--c,var(--p));font-weight:600;letter-spacing:.04em;padding-top:6px}
+.fig h3{font-family:var(--serif);font-size:21px;font-weight:800}
+.fig h3 small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--sub);margin-left:8px}
+.fig p{font-size:15px;margin-top:6px}
+section.alt .fig{border-color:rgba(255,255,255,.16)}
+section.alt .fig .tag{color:rgba(255,255,255,.6)}
+section.alt .fig h3 small{color:rgba(255,255,255,.6)}
+section.alt .fig p{color:rgba(255,255,255,.86)}
+/* symbols */
+.syms{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.syms div{background:var(--w);padding:26px 22px}
+.syms small{font-size:11px;letter-spacing:.24em;color:var(--sub)}
+.syms b{display:block;font-family:var(--serif);font-size:19px;color:var(--p);margin:6px 0 8px}
+.syms span{font-size:14px;color:var(--ink);line-height:1.7;display:block}
+.motto{margin-top:36px;text-align:center;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--p)}
+.motto small{display:block;font-family:var(--sans);font-size:12px;color:var(--sub);font-weight:400;margin-top:6px;letter-spacing:.04em}
+/* works */
+.work{display:grid;grid-template-columns:160px 1fr;gap:26px;align-items:center;border:1px solid rgba(255,255,255,.22);padding:24px}
+.work img{width:160px;aspect-ratio:2/3;object-fit:cover}
+.work small{font-size:11px;letter-spacing:.3em;opacity:.6}
+.work h3{font-family:var(--serif);font-size:21px;margin:6px 0 10px}
+.work p{font-size:14px;opacity:.85}
+.work .who{margin-top:12px;font-size:13px;opacity:.7}
+.work a{display:inline-block;margin-top:16px;color:#fff;font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+@media(max-width:600px){.syms{grid-template-columns:1fr}.fig{grid-template-columns:1fr;gap:4px}.work{grid-template-columns:1fr}.work img{width:140px}}
+
+/* family tree */
+.tree{position:relative;max-width:560px;margin:0 auto}
+.tree svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.trow{display:flex;justify-content:space-around;position:relative;z-index:1}
+.trow+.trow{margin-top:56px}
+.node{background:none;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--sans);width:120px}
+.node .medal{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.5);background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.18),rgba(255,255,255,.02));font-family:var(--serif);font-size:26px;font-weight:800;transition:.3s;position:relative}
+.node .medal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(255,255,255,.25)}
+.node.big .medal{width:96px;height:96px;font-size:32px;border-color:#cfdcf5;color:#cfdcf5}
+.node b{font-family:var(--serif);font-size:15px;line-height:1.3}
+.node small{font-size:11px;opacity:.65;letter-spacing:.08em}
+.node.on .medal,.node:hover .medal{background:#fff;color:var(--p);transform:scale(1.06)}
+.tinfo{margin-top:40px;border-top:1px solid rgba(255,255,255,.2);padding-top:26px;min-height:130px;text-align:center}
+.tinfo h3{font-family:var(--serif);font-size:22px}
+.tinfo h3 small{font-family:var(--sans);font-size:12px;opacity:.6;margin-left:8px;font-weight:500}
+.tinfo p{font-size:15px;opacity:.86;max-width:520px;margin:10px auto 0}
+.tinfo .fade{animation:fi .5s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* crest cards */
+.crests{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.crestc{perspective:900px;height:250px;cursor:pointer}
+.crestc .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.crestc:hover .in,.crestc.flip .in{transform:rotateY(180deg)}
+.crestc .f,.crestc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.crestc .f{background:var(--c);color:#fff}
+.crestc .f::before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.35)}
+.crestc .f svg{width:84px;height:84px;margin-bottom:14px}
+.crestc .f b{font-family:var(--serif);font-size:18px}
+.crestc .f small{font-size:11px;opacity:.75;margin-top:4px;letter-spacing:.06em}
+.crestc .b{background:var(--w);border:1px solid var(--c);transform:rotateY(180deg);color:var(--ink)}
+.crestc .b b{font-family:var(--serif);font-size:16px;color:var(--c)}
+.crestc .b .cr{font-size:11px;color:var(--sub);margin:4px 0 10px}
+.crestc .b p{font-size:13px;line-height:1.65}
+.hint{text-align:center;font-size:12px;color:var(--sub);margin-top:18px}
+/* sun timeline */
+#season{transition:background 1s ease;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+#season .sh .en{color:rgba(255,255,255,.7)}#season .sh h2{color:#fff}#season .orn{color:#fff}
+.arc{position:relative;max-width:620px;margin:0 auto;aspect-ratio:2/1}
+.arc svg{position:absolute;inset:0;width:100%;height:100%}
+.pt{position:absolute;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--sans)}
+.pt i{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.2);transition:.3s;display:block}
+.pt span{font-size:12px;opacity:.95;white-space:nowrap;font-weight:600}
+.pt.on i{width:30px;height:30px;background:#eef4ff;box-shadow:0 0 30px 12px rgba(190,215,255,.7)}
+.ev{text-align:center;margin-top:10px;min-height:150px}
+.ev small{font-size:12px;letter-spacing:.2em;opacity:.7}
+.ev h3{font-family:var(--serif);font-size:28px;margin:6px 0 4px}
+.ev .pl{font-size:13px;opacity:.85}
+.ev p{font-size:15px;max-width:480px;margin:12px auto 0}
+@media(max-width:600px){.crests{grid-template-columns:repeat(2,1fr)}.crestc{height:230px}.node{width:96px}.node .medal{width:62px;height:62px;font-size:21px}.node.big .medal{width:80px;height:80px}.pt span{font-size:10px}.ev h3{font-size:24px}}
+
+.plays{margin-top:18px;display:grid;gap:14px}
+.pg small{display:block;font-size:11px;letter-spacing:.14em;opacity:.7;margin:0 0 8px}
+.pg .row{display:flex;flex-wrap:wrap;gap:8px}
+.work a.pb,.pb{display:inline-flex;align-items:center;gap:8px;margin:0;padding:9px 16px 9px 10px;font-size:13px;line-height:1;font-weight:700;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.35);transition:.25s}
+.pb i{font-style:normal;font-size:10px;line-height:1;letter-spacing:.12em;padding:4px 6px;color:#fff;display:inline-block}
+.pb.crack i{background:#ff4b3e}.pb.zeta i{background:#7b5cff}
+.pb:hover{background:#fff;color:#1a1440}
+
+/* moon calendar */
+#season{transition:background 1s ease;color:#fff;background:linear-gradient(180deg,#0b1226,#1a2a52)}
+#season .sh .en{color:rgba(255,255,255,.7)}#season .sh h2{color:#fff}#season .orn{color:#fff}
+.phases{display:flex;justify-content:space-between;max-width:620px;margin:0 auto;position:relative}
+.phases::before{content:"";position:absolute;left:4%;right:4%;top:28px;border-top:1px dashed rgba(255,255,255,.3)}
+.ph{background:none;border:0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--sans);position:relative;z-index:1}
+.ph .m{width:56px;height:56px;border-radius:50%;background:#0d1530;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:.4s}
+.ph .m::after{content:"";position:absolute;inset:0;border-radius:50%;background:#e9eefb;clip-path:var(--cp)}
+.ph span{font-size:12px;font-weight:600;opacity:.85;white-space:nowrap}
+.ph.on .m{transform:scale(1.2);box-shadow:0 0 0 1px #fff,0 0 34px 10px rgba(190,215,255,.55)}
+.ph.eclipse .m::after{background:#8a2b2b}
+.ev{text-align:center;margin-top:44px;min-height:160px}
+.ev small{font-size:12px;letter-spacing:.2em;opacity:.7}
+.ev h3{font-family:var(--serif);font-size:28px;margin:6px 0 4px}
+.ev .pl{font-size:13px;opacity:.85}
+.ev p{font-size:15px;max-width:480px;margin:12px auto 0}
+.crests.five{grid-template-columns:repeat(3,1fr)}
+.cov0{width:160px;aspect-ratio:2/3;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:13px;letter-spacing:.1em;background:radial-gradient(circle at 60% 30%,#dfe8ff 0 14%,transparent 15%),linear-gradient(180deg,#0b1226,#2c4a7c);color:rgba(255,255,255,.8)}
+.work+.work{margin-top:16px}
+@media(max-width:600px){.ph .m{width:38px;height:38px}.phases::before{top:19px}.ph span{font-size:10px}.ev h3{font-size:24px}.cov0{width:140px}}
+.crestimg{width:200px;max-width:55%;margin:-12px auto 34px;filter:drop-shadow(0 0 24px rgba(160,190,255,.25))}
+section.dark{background:radial-gradient(ellipse at 50% 0%,#1c2c58 0%,#0b1226 70%);color:#fff}
+section.dark .sh .en{color:rgba(255,255,255,.6)}section.dark .sh h2{color:#fff}section.dark .orn{color:#fff}
+.orders{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.ord{background:none;border:0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;width:128px;font-family:var(--sans);opacity:.5;transition:opacity .4s}
+.ord img{width:118px;height:118px;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
+.ord b{font-family:var(--serif);font-size:15px;margin-top:6px}
+.ord small{font-size:11px;opacity:.6;letter-spacing:.06em}
+.ord:hover{opacity:.85}
+.ord.on{opacity:1}.ord.on img{transform:translateY(-6px) scale(1.12);filter:drop-shadow(0 0 18px rgba(190,210,255,.45))}
+.oinfo{margin:36px auto 0;max-width:520px;text-align:center;min-height:150px;border-top:1px solid rgba(255,255,255,.15);padding-top:26px}
+.oinfo h3{font-family:var(--serif);font-size:24px}
+.oinfo .cr{font-size:12px;opacity:.6;margin:4px 0 12px;letter-spacing:.04em}
+.oinfo p{font-size:15px;opacity:.88}
+@media(max-width:600px){.ord{width:31%}.ord img{width:86px;height:86px}.ord b{font-size:14px}}
+#manners{background:#080c1c}
+.mhint{text-align:center;font-size:13px;opacity:.6;margin:-24px 0 26px;letter-spacing:.04em}
+.moonlit{position:relative;cursor:none;touch-action:pan-y;user-select:none}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px 40px;padding:20px 6px}
+.mi small{font-size:11px;letter-spacing:.3em;color:#9fb6ff}
+.mi b{display:block;font-family:var(--serif);font-size:21px;margin:6px 0 10px;color:#f1f4ff}
+.mi p{font-size:14.5px;line-height:1.8;color:rgba(235,240,255,.85)}
+.shade{position:absolute;inset:-30px;pointer-events:none;--x:50%;--y:30%;--r:150px;
+background:radial-gradient(circle var(--r) at var(--x) var(--y),rgba(190,210,255,.07) 0,rgba(8,12,28,.15) 55%,rgba(8,12,28,.97) 100%);transition:opacity 1.2s ease}
+.moonlit.full .shade{opacity:0}
+.moonlit.full{cursor:default}
+.fullmoon{display:block;margin:34px auto 0;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;padding:10px 20px;font-size:13px;font-family:var(--sans);cursor:pointer;letter-spacing:.04em;transition:.3s}
+.fullmoon span{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #fff;font-size:0;vertical-align:-1px;margin-right:6px;transition:.4s}
+.fullmoon.on span{background:#eef3ff;box-shadow:0 0 12px 3px rgba(200,220,255,.7)}
+.fullmoon:hover{background:rgba(255,255,255,.08)}
+@media(max-width:600px){.mgrid{grid-template-columns:1fr;gap:34px}.shade{--r:120px}}
+.fig.pf{grid-template-columns:112px 1fr;gap:24px;align-items:start}
+.fig.pf .pt0{width:112px;height:112px;object-fit:cover;filter:saturate(.9)}
+.fig.pf .tag{padding-top:0;margin-bottom:2px}
+@media(max-width:600px){.fig.pf{grid-template-columns:84px 1fr;gap:16px}.fig.pf .pt0{width:84px;height:84px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="./" style="color:#2c4a7c;font-weight:600">← 에테리아</a>  <a href="#works">이야기</a><a href="#symbols">상징</a><a href="#imperial">황실</a><a href="#units">다섯 부대</a><a href="#court">궁정</a><a href="#manners">예절</a><a href="#season">달력</a>
+</div></nav>
+
+<header class="hero" id="empire">
+  <div class="wrap">
+    <div class="en">THE EMPIRE OF THE MOON</div>
+    <h1>루나리아 제국</h1>
+    <p>달의 여신을 섬기는 대륙 서쪽의 제국. <em>마력이 곧 지위</em>인 나라. 대륙에서 가장 오래된 마도단과 가장 강한 기사단을 가졌고, 이곳 사람들은 맹세를 목숨보다 무겁게 여긴다.</p>
+    <p>대륙 최강급 마법사인 황제 아래, 밤새 수련해 실력을 만든 1황자와 몸이 버티지 못할 만큼 큰 마력을 타고난 2황자가 같은 황궁에서 자란다.</p>
+    <a class="play" href="#works">플레이하러 가기 ↓</a>
+  </div>
+</header>
+
+<section id="works" class="alt">
+  <div class="wrap">
+    <div class="sh"><div class="en">Stories of Lunaria</div><h2>루나리아의 이야기</h2><div class="orn"><i></i></div></div>
+    <div class="work">
+      <div class="cov0">STORY 01</div>
+      <div>
+        <small>STORY 01</small>
+        <h3>병약한 2황자님은 나를 너무 좋아한다</h3>
+        <p>루나리아 역사상 손꼽히는 마력을 타고났지만 몸이 그 힘을 버티지 못하는 2황자 리시안. 1황녀 셀레네의 부탁으로 그의 별궁에 간 당신. "그 애를 웃게 해 줘." 그날부터 병약한 2황자님은 당신을 너무 좋아한다.</p>
+        <div class="who">리시안 · 아스텔 · 셀레네 · 이자벨라 · 에드라스</div>
+        <div class="plays">
+          <div class="pg"><small>CHARACTER CHAT</small><div class="row"><a class="pb zeta" href="https://zeta-ai.io/ko/plots/b9549717-f0d9-4132-804b-a0739c5a0661/profile" target="_blank" rel="noopener"><i>ZETA</i>캐릭터 챗</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <div class="cov0">COMING<br>SOON</div>
+      <div>
+        <small>SERIES</small>
+        <h3>황실 다섯 부대 시리즈</h3>
+        <p>은월 · 삭월 · 만월 · 월광 · 월식. 루나리아 황실의 다섯 부대마다 한 편씩 이야기가 열린다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="symbols">
+  <div class="wrap">
+    <div class="sh"><div class="en">Symbols</div><h2>제국의 상징</h2><div class="orn"><i></i></div></div>
+    <div class="syms">
+      <div><small>황실 문장</small><b>왕관 아래 은빛 사자</b><span>왕관과 여덟 갈래 별 아래 일어선 은빛 사자, 그 뒤로 교차한 두 자루 검. 사자는 황실을, 별은 달의 여신을, 두 검은 기사단과 마도단을 뜻한다.</span></div>
+      <div><small>황실의 색</small><b>은과 한밤의 남청</b><span>은색 망토는 황족과 서임받은 기사만 두를 수 있다. 평민이 은실 자수를 놓으면 벌금을 문다.</span></div>
+      <div><small>수도</small><b>실바누아</b><span>호수 위에 세운 하얀 도시. 보름달이 뜨면 호수에 비친 황궁 '월광궁'이 두 개로 보인다.</span></div>
+      <div><small>국교</small><b>달의 여신 신전</b><span>기사의 서임과 맹세를 증명하는 곳. 맹세를 깬 기사의 이름은 이곳 명부에서 지워진다.</span></div>
+      <div><small>국시</small><b>마력이 곧 지위</b><span>귀족의 서열도, 황위 계승도 마력의 크기를 먼저 본다. 그래서 "재능만 있고 그릇이 못 된다"는 말이 이 나라에선 가장 잔인한 말이다.</span></div>
+      <div><small>황궁</small><b>월광궁과 별궁</b><span>황족은 월광궁 본궁에 산다. 궁 가장 안쪽, 햇빛이 잘 들지 않는 별궁에는 2황자 리시안 혼자 산다.</span></div>
+    </div>
+    <p class="motto">달은 기울어도 사라지지 않는다<small>루나리아 황실의 표어 — 한 번 한 맹세는 무슨 일이 있어도 지킨다는 뜻</small></p>
+  </div>
+</section>
+
+<section id="imperial" class="alt">
+  <div class="wrap">
+    <div class="sh"><div class="en">The Imperial Family</div><h2>황실 가계도</h2><div class="orn"><i></i></div></div>
+    <img class="crestimg" src="lun_crest.png" alt="루나리스 황실 문장">
+    <div class="tree" id="tree">
+      <svg class="lines" id="tlines"></svg>
+      <div class="trow"><button class="node big" data-k="emp"><span class="medal">☾</span><b>에드라스</b><small>황제</small></button></div>
+      <div class="trow"><button class="node" data-k="q1"><span class="medal">이</span><b>이자벨라</b><small>황후</small></button><button class="node" data-k="q2"><span class="medal">✧</span><b>황비</b><small>故</small></button></div>
+      <div class="trow"><button class="node" data-k="pr"><span class="medal">셀</span><b>셀레네</b><small>제1황녀</small></button><button class="node" data-k="p1"><span class="medal">아</span><b>아스텔</b><small>제1황자</small></button><button class="node" data-k="p2"><span class="medal">리</span><b>리시안</b><small>제2황자</small></button></div>
+    </div>
+    <div class="tinfo" id="tinfo"></div>
+  </div>
+</section>
+
+<section id="units" class="dark">
+  <div class="wrap">
+    <div class="sh"><div class="en">Five Imperial Orders</div><h2>황실의 다섯 부대</h2><div class="orn"><i></i></div></div>
+    <div class="orders"><button class="ord" data-i="0"><img src="lun_eunwol.png" alt="은월 기사단"><b>은월 기사단</b><small>제1기사단</small></button><button class="ord" data-i="1"><img src="lun_sakwol.png" alt="삭월 기사단"><b>삭월 기사단</b><small>제2기사단</small></button><button class="ord" data-i="2"><img src="lun_manwol.png" alt="만월 친위대"><b>만월 친위대</b><small>황제 근위</small></button><button class="ord" data-i="3"><img src="lun_wolgwang.png" alt="월광 마도단"><b>월광 마도단</b><small>황실 마도사</small></button><button class="ord" data-i="4"><img src="lun_wolsik.png" alt="월식대"><b>월식대</b><small>존재하지 않는 부대</small></button></div>
+    <div class="oinfo" id="oinfo"></div>
+  </div>
+</section>
+
+<section id="court" class="alt">
+  <div class="wrap">
+    <div class="sh"><div class="en">The Court</div><h2>궁정의 인물들</h2><div class="orn"><i></i></div></div>
+    <div class="figs">
+      <div class="fig pf"><img class="pt0" src="lun_p_berhard.jpg" alt="베른하르트 모르간 공작"><div><div class="tag">황후의 오라버니</div><h3>베른하르트 모르간 공작<small>55</small></h3><p>대대로 월광 마도단장을 낸 마법 명가의 가주이자 황후 이자벨라의 오라버니. 조카 아스텔을 황태자로 세우는 일에 가문의 모든 것을 걸었다.</p></div></div>
+      <div class="fig pf"><img class="pt0" src="lun_p_sieg.jpg" alt="지크프리트 발트하임"><div><div class="tag">북부 변경백</div><h3>지크프리트 발트하임<small>47</small></h3><p>삭월 기사단을 이끄는 노르덴 국경의 주인. 어린 아스텔에게 검을 가르친 스승이라, 마력이 평범한 1황자가 버틸 수 있었던 이유 중 하나다. 황궁 연회보다 전장을 편해한다.</p></div></div>
+      <div class="fig pf"><img class="pt0" src="lun_p_mariel.jpg" alt="대사제 마리엘"><div><div class="tag">달의 신전</div><h3>대사제 마리엘<small>62</small></h3><p>기사 서임과 황실의 맹세를 증명하는 신전의 수장. 2황자가 태어난 날 밤 월식이 있었다는 사실을 아는 몇 안 되는 사람이다.</p></div></div>
+      <div class="fig pf"><img class="pt0" src="lun_p_noel.jpg" alt="노엘 하트"><div><div class="tag">마법 의료원</div><h3>노엘 하트<small>34</small></h3><p>셀레네가 후원하는 황실 마법 의료원의 원장. 리시안을 어릴 때부터 돌봐 왔다. 황자의 몸을 버티게 할 방법을 찾고 있지만 아직 답이 없다.</p></div></div>
+    </div>
+    <p class="note">황태자 자리는 아직 비어 있다.<br>황후와 모르간가는 아스텔을 밀고, 황제는 리시안의 마력을 조용히 지켜본다.</p>
+  </div>
+</section>
+
+<section id="manners" class="dark">
+  <div class="wrap">
+    <div class="sh"><div class="en">Manners & Customs</div><h2>예절과 문화</h2><div class="orn"><i></i></div></div>
+    <p class="mhint">어둠 속을 달빛으로 비춰 보세요</p>
+    <div class="moonlit" id="moonlit">
+      <div class="mgrid"><div class="mi"><small>맹세</small><b>달 아래의 맹세</b><p>보름달 아래서 한 맹세는 신전이 증인이 된다. 맹세를 깬 기사는 은반지를 빼앗기고, 신전 명부에서 이름이 지워진다.</p></div><div class="mi"><small>인사</small><b>검의 예</b><p>칼자루를 상대 쪽으로 내밀면 '내 목숨을 맡긴다'는 충성의 뜻이다. 칼끝을 바닥에 대고 고개를 숙이면 경의, 칼을 등 뒤로 감추면 적의가 없다는 뜻이다.</p></div><div class="mi"><small>사랑</small><b>은반지</b><p>기사는 서임 때 은반지를 하나 받는다. 그 반지를 누군가에게 건네는 건 '내 검을 당신에게 바친다'는 뜻으로, 사실상의 청혼이다.</p></div><div class="mi"><small>명예</small><b>결투의 권리</b><p>귀족 사이의 명예 다툼은 결투로 끝낸다. 검을 쥘 수 없는 사람은 대리 기사를 세울 수 있다. 2황자 리시안의 대리 기사는 아직 한 번도 정해진 적이 없다.</p></div><div class="mi"><small>금기</small><b>황족의 몸</b><p>허락 없이 황족의 몸에 손을 대면 중죄다. 단, 전담 시종과 전담 기사, 주치의는 예외다. 그래서 황족 곁 전담 자리는 궁정에서 가장 탐나는 자리다.</p></div><div class="mi"><small>금기</small><b>삭월의 밤</b><p>달이 뜨지 않는 그믐밤엔 칼을 뽑지 않는다. 그날 흘린 피는 여신이 보지 못한다고 믿는다. 월식대가 움직이는 건 대개 이런 밤이다.</p></div></div>
+      <div class="shade" id="shade"></div>
+    </div>
+    <button class="fullmoon" id="fullmoon"><span>○</span> 보름달 띄우기</button>
+  </div>
+</section>
+
+<section id="season">
+  <div class="wrap">
+    <div class="sh"><div class="en">The Lunar Calendar</div><h2>달의 달력</h2><div class="orn"><i></i></div></div>
+    <div class="phases" id="phases"></div>
+    <div class="ev" id="ev"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="orn"><i></i></div>
+    <p class="end" style="opacity:1;margin-top:22px">달은 기울어도 사라지지 않는다.</p>
+    <p>A BASCAL ORIGINAL SERIES · 에테리아 전기 · 루나리아</p>
+    <p>© 2026 BASCAL. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const FAM={emp:['에드라스 루나리스','54 · 황제','대륙 최강급 마법사 중 하나. 과묵하고 제국의 이익을 무엇보다 앞에 둔다. 진심으로 사랑했던 황비를 닮은 리시안을 볼 때마다 그녀가 떠올라 오히려 거리를 둔다.'],
+q1:['이자벨라 루나리스','50 · 황후','명문 마법 가문 출신. 우아한 미소 뒤에 계산이 깔려 있다. 아스텔을 황제로 만드는 것이 인생의 전부이고, 황비를 꼭 닮은 리시안을 노골적으로 싫어한다.'],
+q2:['황비','故 · 황제의 사랑을 받은 비','황제가 진심으로 사랑한 사람. 몸이 마력을 버티지 못하는 체질이었고, 리시안을 낳고 일찍 세상을 떠났다. 황제는 지금도 그녀 이야기가 나오면 말이 끊긴다.'],
+pr:['셀레네 루나리스','28 · 제1황녀','황후의 딸이자 세 남매의 맏이. 시원시원하고 직설적이다. 갓난아기 리시안을 처음 품에 안은 사람으로, 그때부터 동생을 자기 아이처럼 챙긴다. 황실 마법 의료원의 후원자.'],
+p1:['아스텔 루나리스','26 · 제1황자','황후의 아들, 유력한 황태자 후보. 마력은 평범했지만 밤새 수련해 지금의 실력을 만들었고, 손끝의 마법 화상이 그 흔적이다. 배다른 동생에게 유독 차갑지만, 동생이 쓰러지면 말없이 별궁 앞까지 왔다 돌아간다.'],
+p2:['리시안 루나리스','22 · 제2황자','황비의 아들. 루나리아 역사상 손꼽히는 마력을 타고났지만 몸이 버티지 못한다. 바보 같을 만큼 착하고 순진해서, 자기를 피하는 형도 "형님" 하고 따른다. 마력이 차오르면 눈동자에 별빛 문양이 떠오른다.']};
+const ti=document.getElementById('tinfo');
+function pick(k){document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.k==k));const f=FAM[k];ti.innerHTML='<div class="fade"><h3>'+f[0]+'<small>'+f[1]+'</small></h3><p>'+f[2]+'</p></div>'}
+document.querySelectorAll('.node').forEach(n=>n.onclick=()=>pick(n.dataset.k));pick('emp');
+function lines(){const t=document.getElementById('tree'),sv=document.getElementById('tlines'),r=t.getBoundingClientRect();const c=k=>{const n=t.querySelector('[data-k='+k+']').getBoundingClientRect(),m=t.querySelector('[data-k='+k+'] .medal').getBoundingClientRect();return[m.left-r.left+m.width/2,m.top-r.top-8,n.bottom-r.top+6]};const P=[['emp','q1'],['emp','q2'],['q1','pr'],['q1','p1'],['q2','p2']];sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.innerHTML=P.map(([a,b])=>{const A=c(a),B=c(b);const y1=A[2],y2=B[1],ym=(y1+y2)/2;return '<path d="M'+A[0]+' '+y1+' V'+ym+' H'+B[0]+' V'+y2+'" fill="none" stroke="rgba(200,215,245,.7)" stroke-width="1.2"/>'}).join('')}
+window.addEventListener('resize',lines);setTimeout(lines,100);
+const OD=[["은월 기사단", "제1기사단", "검을 품은 초승달과 월계수 · 은", "제국 최강의 정예. 귀족 가문의 자제만 입단할 수 있고, 단장 자리는 대대로 황족이 맡는다. 명예 단장은 1황자 아스텔."], ["삭월 기사단", "제2기사단", "서리 낀 방패와 두 자루 검 · 검정", "북쪽 노르덴 국경을 지키는 야전 기사단. 출신을 묻지 않고 실력만 본다. 은월 기사단과는 대대로 사이가 나쁘다."], ["만월 친위대", "황제 근위", "왕관 아래 빈 보름달과 두 사자 · 은과 금", "황제 곁을 한 걸음도 떠나지 않는 근위대. 대원은 서임 때 '황제보다 먼저 죽겠다'는 맹세를 한다. 결혼하려면 황제의 허락이 필요하다."], ["월광 마도단", "황실 마도사", "달빛 구슬 지팡이와 룬 고리 · 청은", "대륙에서 가장 오래된 마도단. 마법은 달빛이 강한 밤에 가장 세진다. 단장들은 2황자 리시안의 마력을 탐내지만, 황제는 그의 입단을 허락하지 않았다."], ["월식대", "존재하지 않는 부대", "가려진 달과 가시 장미의 단검 · 핏빛", "암살과 첩보를 맡는다. 공식 기록에는 없는 부대라 대원들은 죽어도 이름이 남지 않는다. 명령은 황제에게서만 받는다."]],oi=document.getElementById('oinfo');
+function osel(i){document.querySelectorAll('.ord').forEach((o,j)=>o.classList.toggle('on',j==i));const d=OD[i];oi.innerHTML='<div class="fade"><h3>'+d[0]+'</h3><div class="cr">'+d[1]+' · '+d[2]+'</div><p>'+d[3]+'</p></div>'}
+document.querySelectorAll('.ord').forEach(o=>o.onclick=()=>osel(+o.dataset.i));osel(0);
+const EV=[['초승달','첫 검의 날','각 기사단 훈련장','견습 기사가 처음으로 진검을 받는 날. 검을 건네는 사람이 그 견습생의 평생 스승이 된다.','inset(0 0 0 78%)','linear-gradient(180deg,#0b1226,#1a2a52)'],
+['상현달','마도 시험','월광궁 서쪽 탑','월광 마도단 입단 시험. 달이 차오를수록 마력이 세지기 때문에 시험은 늘 상현달 밤에 치른다.','inset(0 0 0 50%)','linear-gradient(180deg,#0f1a3a,#2c3f78)'],
+['보름달','기사 서임식','월광궁 · 은빛 홀','매달 보름밤 황궁에서 열린다. 새 기사가 황제 앞에서 맹세하고 은반지를 받는다. 귀족 영애들이 가장 많이 모이는 밤이기도 하다.','none','linear-gradient(180deg,#1a2a52,#5a73a8)'],
+['가을 만월','은월제','수도 실바누아 전역','한 해 가장 큰 보름달이 뜨는 날의 최대 축제. 다섯 부대가 겨루는 황실 무예 대회가 열리고, 우승한 기사는 원하는 사람에게 은반지를 건넬 수 있다.','none','linear-gradient(180deg,#24305a,#8a7a4a)'],
+['하현달','추모의 밤','달의 신전','지난 달에 죽은 기사들의 이름을 부르는 밤. 신전 앞 호수에 은빛 등을 띄운다.','inset(0 50% 0 0)','linear-gradient(180deg,#0f1a3a,#33406a)'],
+['그믐','삭월의 밤','제국 전역','달이 없는 밤. 칼을 뽑지 않고 일찍 잠든다. 그날 흘린 피는 여신이 보지 못한다고 믿기 때문이다.','inset(0 0 0 100%)','linear-gradient(180deg,#05070f,#141a2c)'],
+['월식','붉은 달','—','수십 년에 한 번. 황위가 흔들릴 징조라 여겨 기록조차 꺼린다. 22년 전 마지막 월식이 있던 밤, 2황자 리시안이 태어났다. 그날 황비가 세상을 떠났다.','none','linear-gradient(180deg,#1a0a10,#5a1f2a)']];
+const ph=document.getElementById('phases'),ev=document.getElementById('ev'),sec=document.getElementById('season');
+EV.forEach((e,i)=>{const b=document.createElement('button');b.className='ph'+(i==6?' eclipse':'');b.innerHTML='<span class="m" style="--cp:'+e[4]+'"></span><span>'+e[0]+'</span>';b.onclick=()=>sel(i);ph.appendChild(b)});
+function sel(i){document.querySelectorAll('.ph').forEach((p,j)=>p.classList.toggle('on',j==i));const e=EV[i];sec.style.background=e[5];ev.innerHTML='<div class="fade"><small>'+e[0]+'</small><h3>'+e[1]+'</h3><div class="pl">'+e[2]+'</div><p>'+e[3]+'</p></div>'}
+sel(2);
+document.querySelectorAll('section .sh, section .wrap>p, .note, .fig, .syms>div, .motto, .work, .moonlit, footer .wrap>*').forEach(el=>el.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
+
+(()=>{const ml=document.getElementById('moonlit'),sh=document.getElementById('shade'),fb=document.getElementById('fullmoon');let user=false,t=0;
+function put(x,y){const r=sh.getBoundingClientRect();sh.style.setProperty('--x',(x-r.left)+'px');sh.style.setProperty('--y',(y-r.top)+'px')}
+ml.addEventListener('pointermove',e=>{user=true;put(e.clientX,e.clientY)});
+ml.addEventListener('pointerdown',e=>{user=true;put(e.clientX,e.clientY)});
+ml.addEventListener('touchmove',e=>{user=true;const p=e.touches[0];put(p.clientX,p.clientY)},{passive:true});
+(function drift(){if(!user&&!ml.classList.contains('full')){t+=0.006;const r=sh.getBoundingClientRect();put(r.left+r.width*(0.5+0.32*Math.cos(t)),r.top+r.height*(0.5+0.3*Math.sin(t*1.3)))}requestAnimationFrame(drift)})();
+fb.onclick=()=>{const on=ml.classList.toggle('full');fb.classList.toggle('on',on);fb.lastChild.textContent=on?' 달 가리기':' 보름달 띄우기'};})();
+</script>
+</body>
+</html>
