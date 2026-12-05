@@ -296,7 +296,7 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
       <svg class="lines" id="tlines"></svg>
       <div class="trow"><button class="node big" data-k="aurel"><span class="medal">☀</span><b>아우렐 3세</b><small>황제</small></button></div>
       <div class="trow"><button class="node" data-k="celes"><span class="medal">셀</span><b>셀레스틴</b><small>황후</small></button><button class="node" data-k="elo"><span class="medal">엘</span><b>엘로이즈</b><small>후궁</small></button></div>
-      <div class="trow"><button class="node" data-k="clovis"><span class="medal">클</span><b>클로비스</b><small>황태자</small></button><button class="node" data-k="marcel"><span class="medal">마</span><b>마르셀</b><small>제2황자</small></button></div>
+      <div class="trow"><button class="node" data-k="clovis"><span class="medal">클</span><b>클로비스</b><small>황태자</small></button><button class="node" data-k="bastien"><span class="medal">바</span><b>바스티앙</b><small>제3황자</small></button><button class="node" data-k="marcel"><span class="medal">마</span><b>마르셀</b><small>제2황자</small></button></div>
     </div>
     <div class="tinfo" id="tinfo"></div>
   </div>
@@ -408,11 +408,12 @@ const FAM={aurel:['아우렐 헬리오스 3세','58 · 황제','30년을 재위�
 celes:['셀레스틴 황후','54 · 황후','대신전 대사제 가문 출신으로 황태자의 생모. 말수가 적고 늘 흰 옷을 입는다. 대신전이 그녀의 뜻을 거스른 적은 한 번도 없다.'],
 elo:['엘로이즈 후궁','46 · 후궁','재상 발렌 후작의 누이이자 마르셀의 생모. 재상파가 2황자를 미는 가장 단순한 이유다.'],
 clovis:['클로비스 헬리오스','30 · 황태자','황후 소생의 장자. 원칙과 법도를 따지는 원칙주의자. 다음 황좌에 앉으려면 군부의 지지가 필요하다.'],
-marcel:['마르셀 헬리오스','25 · 제2황자','후궁 소생. 사교계의 총아이자 연회의 꽃. 웃음이 헤프지만, 그 웃음 뒤에 재상파의 자금이 있다.']};
+marcel:['마르셀 헬리오스','25 · 제2황자','후궁 소생. 사교계의 총아이자 연회의 꽃. 무도회마다 다른 귀부인과 춤을 추고, 스캔들이 끊이지 않는다. 재상파가 맺어 준 2황자비가 있지만, 두 사람이 함께 웃는 모습을 본 사람은 없다. 웃음이 헤프지만, 그 웃음 뒤에 재상파의 자금이 있다.'],
+bastien:['바스티앙 헬리오스','22 · 제3황자','황후 소생, 황태자 클로비스의 친동생. 조용하고 예의 바른 막내 황자. 2황자의 스캔들로 무도회장에 홀로 남겨진 2황자비에게 꼭 한 곡씩 춤을 청하는 일이 잦아, 사교계에 새 소문이 돌기 시작했다.']};
 const ti=document.getElementById('tinfo');
 function pick(k){document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.k==k));const f=FAM[k];ti.innerHTML='<div class="fade"><h3>'+f[0]+'<small>'+f[1]+'</small></h3><p>'+f[2]+'</p></div>'}
 document.querySelectorAll('.node').forEach(n=>n.onclick=()=>pick(n.dataset.k));pick('aurel');
-function lines(){const t=document.getElementById('tree'),sv=document.getElementById('tlines'),r=t.getBoundingClientRect();const c=k=>{const n=t.querySelector('[data-k='+k+']').getBoundingClientRect(),m=t.querySelector('[data-k='+k+'] .medal').getBoundingClientRect();return[m.left-r.left+m.width/2,m.top-r.top-8,n.bottom-r.top+6]};const P=[['aurel','celes'],['aurel','elo'],['celes','clovis'],['elo','marcel']];sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.innerHTML=P.map(([a,b])=>{const A=c(a),B=c(b);const y1=A[2],y2=B[1],ym=(y1+y2)/2;return '<path d="M'+A[0]+' '+y1+' V'+ym+' H'+B[0]+' V'+y2+'" fill="none" stroke="rgba(232,196,120,.7)" stroke-width="1.2"/>'}).join('')}
+function lines(){const t=document.getElementById('tree'),sv=document.getElementById('tlines'),r=t.getBoundingClientRect();const c=k=>{const n=t.querySelector('[data-k='+k+']').getBoundingClientRect(),m=t.querySelector('[data-k='+k+'] .medal').getBoundingClientRect();return[m.left-r.left+m.width/2,m.top-r.top-8,n.bottom-r.top+6]};const P=[['aurel','celes'],['aurel','elo'],['celes','clovis'],['celes','bastien'],['elo','marcel']];sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.innerHTML=P.map(([a,b])=>{const A=c(a),B=c(b);const y1=A[2],y2=B[1],ym=(y1+y2)/2;return '<path d="M'+A[0]+' '+y1+' V'+ym+' H'+B[0]+' V'+y2+'" fill="none" stroke="rgba(232,196,120,.7)" stroke-width="1.2"/>'}).join('')}
 window.addEventListener('resize',lines);setTimeout(lines,100);
 document.querySelectorAll('.crestc').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));
 const EV=[['1월 1일','신년 무도회','황금궁 · 황금의 홀','사교 시즌의 개막. 누가 누구의 팔을 잡고 입장하느냐로 그해의 판도가 정해진다.','linear-gradient(180deg,#1b1540,#3a2a78)'],
