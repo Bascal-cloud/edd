@@ -239,6 +239,27 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 .pb i{font-style:normal;font-size:10px;line-height:1;letter-spacing:.12em;padding:4px 6px;color:#fff;display:inline-block}
 .pb.crack i{background:#ff4b3e}.pb.zeta i{background:#7b5cff}
 .pb:hover{background:#fff;color:#1a1440}
+
+/* tree v2: zones */
+.tree{max-width:780px}
+.tree .zone{position:relative;border-radius:22px;padding:46px 14px 26px;border:1px solid var(--zc);background:linear-gradient(180deg,var(--zb),rgba(255,255,255,.02))}
+.tree .z-sun{--zc:rgba(232,196,120,.75);--zb:rgba(232,196,120,.16);--za:#e8c478;max-width:320px;margin:0 auto}
+.tree .z-queen{--zc:rgba(143,211,255,.7);--zb:rgba(143,211,255,.14);--za:#8fd3ff}
+.tree .z-cons{--zc:rgba(255,143,177,.7);--zb:rgba(255,143,177,.14);--za:#ff8fb1}
+.tree .zones2{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:40px}
+.tree .zl{position:absolute;top:14px;left:0;right:0;text-align:center;font-family:var(--sans)}
+.tree .zl b{color:var(--za);font-size:14px;letter-spacing:.12em;margin-right:8px}
+.tree .zl span{color:rgba(255,255,255,.75);font-size:12px}
+.tree .trow+.trow{margin-top:40px}
+.tree .node .medal{border:2px solid var(--za,#fff);color:var(--za,#fff);background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.16),rgba(0,0,0,.12))}
+.tree .zone .node{--za:inherit}
+.tree .z-sun .node{--za:#e8c478}.tree .z-queen .node{--za:#8fd3ff}.tree .z-cons .node{--za:#ff8fb1}
+.tree .node b{font-size:16px}
+.tree .node small{font-size:12px;opacity:.85}
+.tree .node.on .medal,.tree .node:hover .medal{background:var(--za);color:#1d1660;border-color:var(--za)}
+.tinfo .fade{border:1px solid var(--ic,rgba(255,255,255,.3));border-left:5px solid var(--ic,#fff);background:rgba(255,255,255,.07);border-radius:16px;padding:24px 26px;text-align:left;max-width:640px;margin:0 auto}
+.tinfo .fade .zn{display:block;color:var(--ic);font-size:12px;letter-spacing:.12em;margin-bottom:6px;font-family:var(--sans)}
+@media(max-width:600px){.tree .zones2{gap:10px;margin-top:28px}.tree .zone{padding:60px 4px 20px}.tree .zl span{display:block;font-size:10.5px;margin-top:2px}.tree .zl b{margin:0;font-size:13px}.tree .zone .node{width:88px}.tree .zone .zl{top:10px}}
 </style>
 </head>
 <body>
@@ -294,9 +315,19 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
     <div class="sh"><div class="en">The Imperial Family</div><h2>황실 가계도</h2><div class="orn"><i></i></div></div>
     <div class="tree" id="tree">
       <svg class="lines" id="tlines"></svg>
-      <div class="trow"><button class="node big" data-k="aurel"><span class="medal">☀</span><b>아우렐 3세</b><small>황제</small></button></div>
-      <div class="trow"><button class="node" data-k="celes"><span class="medal">셀</span><b>셀레스틴</b><small>황후</small></button><button class="node" data-k="elo"><span class="medal">엘</span><b>엘로이즈</b><small>후궁</small></button></div>
-      <div class="trow"><button class="node" data-k="clovis"><span class="medal">클</span><b>클로비스</b><small>황태자</small></button><button class="node" data-k="bastien"><span class="medal">바</span><b>바스티앙</b><small>제3황자</small></button><button class="node" data-k="marcel"><span class="medal">마</span><b>마르셀</b><small>제2황자</small></button></div>
+      <div class="zone z-sun"><div class="zl"><b>태양궁</b></div>
+        <div class="trow"><button class="node big" data-k="aurel" data-z="sun"><span class="medal">☀</span><b>아우렐 3세</b><small>황제</small></button></div>
+      </div>
+      <div class="zones2">
+        <div class="zone z-queen"><div class="zl"><b>황후궁</b><span>황후 소생 · 황태자파</span></div>
+          <div class="trow"><button class="node" data-k="celes" data-z="queen"><span class="medal">셀</span><b>셀레스틴</b><small>황후</small></button></div>
+          <div class="trow"><button class="node" data-k="clovis" data-z="queen"><span class="medal">클</span><b>클로비스</b><small>황태자</small></button><button class="node" data-k="bastien" data-z="queen"><span class="medal">바</span><b>바스티앙</b><small>제3황자</small></button></div>
+        </div>
+        <div class="zone z-cons"><div class="zl"><b>후궁전</b><span>후궁 소생 · 2황자파</span></div>
+          <div class="trow"><button class="node" data-k="elo" data-z="cons"><span class="medal">엘</span><b>엘로이즈</b><small>후궁</small></button></div>
+          <div class="trow"><button class="node" data-k="marcel" data-z="cons"><span class="medal">마</span><b>마르셀</b><small>제2황자</small></button></div>
+        </div>
+      </div>
     </div>
     <div class="tinfo" id="tinfo"></div>
   </div>
@@ -411,9 +442,10 @@ clovis:['클로비스 헬리오스','30 · 황태자','황후 소생의 장자. 
 marcel:['마르셀 헬리오스','25 · 제2황자','후궁 소생. 사교계의 총아이자 연회의 꽃. 무도회마다 다른 귀부인과 춤을 추고, 스캔들이 끊이지 않는다. 재상파가 맺어 준 2황자비가 있지만, 두 사람이 함께 웃는 모습을 본 사람은 없다. 웃음이 헤프지만, 그 웃음 뒤에 재상파의 자금이 있다.'],
 bastien:['바스티앙 헬리오스','22 · 제3황자','황후 소생, 황태자 클로비스의 친동생. 조용하고 예의 바른 막내 황자. 2황자의 스캔들로 무도회장에 홀로 남겨진 2황자비에게 꼭 한 곡씩 춤을 청하는 일이 잦아, 사교계에 새 소문이 돌기 시작했다.']};
 const ti=document.getElementById('tinfo');
-function pick(k){document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.k==k));const f=FAM[k];ti.innerHTML='<div class="fade"><h3>'+f[0]+'<small>'+f[1]+'</small></h3><p>'+f[2]+'</p></div>'}
+const ZN={sun:['태양궁','#e8c478'],queen:['황후궁 · 황태자파','#8fd3ff'],cons:['후궁전 · 2황자파','#ff8fb1']};
+function pick(k){let z='sun';document.querySelectorAll('.node').forEach(n=>{const on=n.dataset.k==k;n.classList.toggle('on',on);if(on)z=n.dataset.z});const f=FAM[k],Z=ZN[z];ti.innerHTML='<div class="fade" style="--ic:'+Z[1]+'"><span class="zn">'+Z[0]+'</span><h3>'+f[0]+'<small>'+f[1]+'</small></h3><p>'+f[2]+'</p></div>'}
 document.querySelectorAll('.node').forEach(n=>n.onclick=()=>pick(n.dataset.k));pick('aurel');
-function lines(){const t=document.getElementById('tree'),sv=document.getElementById('tlines'),r=t.getBoundingClientRect();const c=k=>{const n=t.querySelector('[data-k='+k+']').getBoundingClientRect(),m=t.querySelector('[data-k='+k+'] .medal').getBoundingClientRect();return[m.left-r.left+m.width/2,m.top-r.top-8,n.bottom-r.top+6]};const P=[['aurel','celes'],['aurel','elo'],['celes','clovis'],['celes','bastien'],['elo','marcel']];sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.innerHTML=P.map(([a,b])=>{const A=c(a),B=c(b);const y1=A[2],y2=B[1],ym=(y1+y2)/2;return '<path d="M'+A[0]+' '+y1+' V'+ym+' H'+B[0]+' V'+y2+'" fill="none" stroke="rgba(232,196,120,.7)" stroke-width="1.2"/>'}).join('')}
+function lines(){const t=document.getElementById('tree'),sv=document.getElementById('tlines'),r=t.getBoundingClientRect();const c=k=>{const n=t.querySelector('[data-k='+k+']').getBoundingClientRect(),m=t.querySelector('[data-k='+k+'] .medal').getBoundingClientRect();return[m.left-r.left+m.width/2,m.top-r.top-8,n.bottom-r.top+6]};const P=[['aurel','celes'],['aurel','elo'],['celes','clovis'],['celes','bastien'],['elo','marcel']];const zt=k=>{const z=t.querySelector('[data-k='+k+']').closest('.zone');return [z,z.getBoundingClientRect().top-r.top]};sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.innerHTML=P.map(([a,b])=>{const A=c(a),B=c(b);const za=zt(a),zb=zt(b);if(za[0]!==zb[0])B[1]=zb[1];const y1=A[2],y2=B[1],ym=(y1+y2)/2;return '<path d="M'+A[0]+' '+y1+' V'+ym+' H'+B[0]+' V'+y2+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>'}).join('')}
 window.addEventListener('resize',lines);setTimeout(lines,100);
 document.querySelectorAll('.crestc').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));
 const EV=[['1월 1일','신년 무도회','황금궁 · 황금의 홀','사교 시즌의 개막. 누가 누구의 팔을 잡고 입장하느냐로 그해의 판도가 정해진다.','linear-gradient(180deg,#1b1540,#3a2a78)'],
