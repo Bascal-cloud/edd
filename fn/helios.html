@@ -260,6 +260,16 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
 .tinfo .fade{border:1px solid var(--ic,rgba(255,255,255,.3));border-left:5px solid var(--ic,#fff);background:rgba(255,255,255,.07);border-radius:16px;padding:24px 26px;text-align:left;max-width:640px;margin:0 auto}
 .tinfo .fade .zn{display:block;color:var(--ic);font-size:12px;letter-spacing:.12em;margin-bottom:6px;font-family:var(--sans)}
 @media(max-width:600px){.tree .zones2{gap:10px;margin-top:28px}.tree .zone{padding:60px 4px 20px}.tree .zl span{display:block;font-size:10.5px;margin-top:2px}.tree .zl b{margin:0;font-size:13px}.tree .zone .node{width:88px}.tree .zone .zl{top:10px}}
+
+/* court v2: colored spaces */
+#court .figs{grid-template-columns:1fr 1fr;gap:18px}
+#court .fig{display:block;border:0;border-left:6px solid var(--c);border-radius:18px;padding:26px 26px 24px;background:color-mix(in srgb,var(--c) 13%,#fff);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 30%,transparent) inset}
+#court .fig:last-child{border-bottom:0}
+#court .fig .tag{padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--c) 35%,transparent);color:var(--c);font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+#court .fig .tag em{color:var(--c);font-style:normal;font-size:15px;letter-spacing:.06em}
+#court .fig h3{font-size:22px;color:color-mix(in srgb,var(--c) 70%,#111)}
+#court .fig p{font-size:15px;line-height:1.75;color:#2a2a35}
+@media(max-width:700px){#court .figs{grid-template-columns:1fr}#court .fig{padding:22px 20px}}
 </style>
 </head>
 <body>
@@ -337,10 +347,10 @@ section.alt .fig p{color:rgba(255,255,255,.86)}
   <div class="wrap">
     <div class="sh"><div class="en">The Court</div><h2>궁정의 인물들</h2><div class="orn"><i></i></div></div>
     <div class="figs">
-      <div class="fig" style="--c:#466f8f"><div class="tag">재상</div><div><h3>오르반 발렌 후작<small>52</small></h3><p>행정과 세금, 사교계 여론을 쥔 문관의 수장. 늘 온화하게 웃고, 절대 직접 손을 더럽히지 않는다.</p></div></div>
-      <div class="fig" style="--c:#5b6383"><div class="tag">북부대공</div><div><h3>루카스 폰 라이너<small>29</small></h3><p>라이너 대공가의 가주이자 제국 기사단 총사령관. 전장의 천재. 황태자파와 2황자파 모두 그를 원하지만, 아직 어느 쪽에도 서지 않았다.</p></div></div>
-      <div class="fig" style="--c:#a3304d"><div class="tag">남부대공</div><div><h3>로렌초 에스테르<small>27</small></h3><p>남부의 바닷길과 은행을 쥔 젊은 대공. 사교계의 한량으로 통하지만, 7년 동안 남부의 돈줄을 하나로 묶어 왔다. 2황자 마르셀의 술친구.</p></div></div>
-      <div class="fig" style="--c:#8a6a3d"><div class="tag">살롱 여주인</div><div><h3>이졸데 드 노아 백작 부인<small>38</small></h3><p>수도 최고의 살롱 '은방패'의 주인. 그녀의 살롱에 초대받지 못한 영애는 그해 사교계에 없는 사람이 된다.</p></div></div>
+      <div class="fig" style="--c:#2f6f9f"><div class="tag"><em>재상파 · 문관</em>재상</div><div><h3>오르반 발렌 후작<small>52</small></h3><p>행정과 세금, 사교계 여론을 쥔 문관의 수장. 늘 온화하게 웃고, 절대 직접 손을 더럽히지 않는다.</p></div></div>
+      <div class="fig" style="--c:#3e4356"><div class="tag"><em>군부 · 북부</em>북부대공</div><div><h3>루카스 폰 라이너<small>29</small></h3><p>라이너 대공가의 가주이자 제국 기사단 총사령관. 전장의 천재. 황태자파와 2황자파 모두 그를 원하지만, 아직 어느 쪽에도 서지 않았다.</p></div></div>
+      <div class="fig" style="--c:#a3304d"><div class="tag"><em>남부 자본</em>남부대공</div><div><h3>로렌초 에스테르<small>27</small></h3><p>남부의 바닷길과 은행을 쥔 젊은 대공. 사교계의 한량으로 통하지만, 7년 동안 남부의 돈줄을 하나로 묶어 왔다. 2황자 마르셀의 술친구.</p></div></div>
+      <div class="fig" style="--c:#8a6a3d"><div class="tag"><em>사교계</em>살롱 여주인</div><div><h3>이졸데 드 노아 백작 부인<small>38</small></h3><p>수도 최고의 살롱 '은방패'의 주인. 그녀의 살롱에 초대받지 못한 영애는 그해 사교계에 없는 사람이 된다.</p></div></div>
     </div>
   </div>
 </section>
