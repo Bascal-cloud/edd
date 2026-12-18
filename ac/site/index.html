@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피폐소설 아카데미의 조교로 빙의했다 · 벨루아 황립 아카데미</title>
+<meta name="description" content="피폐 소설 『꽃은 피로 진다』 속 아카데미 조교가 되어, 졸업 후 망가질 원작 남주 다섯을 맡는 크랙 스토리. by 바스칼">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0608; --panel:#140c10; --ink:#efe6dc; --sub:#b5a89c; --dim:#7d7068;
+  --gold:#e8d6b4; --gold2:#a8926c; --red:#c8283e;
+  --kas:#eb2832; --ian:#7fb3ff; --noa:#2fbf71; --ren:#6e78eb; --mik:#ff5ac8;
+  --cut:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,system-ui,sans-serif;line-height:1.75;font-size:16px;word-break:keep-all}
+img{display:block;max-width:100%}
+a{color:inherit}
+.en{font-family:'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,6,8,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,214,180,.18)}
+nav .in{max-width:1080px;margin:auto;display:flex;align-items:center;gap:22px;padding:12px 20px;overflow-x:auto;white-space:nowrap}
+nav .brand{font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.2em;color:var(--gold);font-size:14px;margin-right:auto}
+nav a{text-decoration:none;font-size:14px;color:var(--sub)}
+nav a:hover{color:var(--gold)}
+
+/* frame panel: octagon with double gold line */
+.frame{position:relative;clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));background:var(--gold2);padding:1px}
+.frame>.fi{clip-path:inherit;background:var(--panel);height:100%;position:relative}
+.frame>.fi::after{content:"";position:absolute;inset:7px;border:1px solid rgba(232,214,180,.22);pointer-events:none;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+
+/* hero */
+header.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+header.hero .bgimg{position:absolute;inset:0;background:url(img/gate.webp) center/cover;filter:brightness(.42) saturate(1.05)}
+header.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(11,6,8,.9) 85%),linear-gradient(transparent 60%,var(--bg))}
+.hero .c{position:relative;z-index:2;padding:80px 20px;max-width:720px}
+.hero .kicker{color:var(--gold);font-size:13px}
+.hero .novel{color:var(--sub);font-size:15px;margin-top:6px}
+.hero .logo{width:min(560px,86vw);margin:26px auto 18px;filter:drop-shadow(0 0 22px rgba(255,150,180,.35))}
+.hero .slogan{font-size:20px;font-weight:600;color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.tags span{font-size:13px;padding:5px 14px;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:rgba(20,8,14,.6)}
+.tags span.r{background:var(--red);border-color:#ffb0bf}
+.cta{display:inline-block;margin-top:30px;padding:13px 34px;background:var(--gold);color:#1a0d12;font-weight:700;text-decoration:none;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.cta:hover{background:#fff}
+
+/* sections */
+section{max-width:1080px;margin:auto;padding:110px 20px 20px}
+.sh{text-align:center;margin-bottom:44px}
+.sh .en{color:var(--gold2);font-size:14px}
+.sh h2{font-size:30px;font-weight:800;margin-top:4px}
+.sh h2::after{content:"";display:block;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);margin:14px auto 0}
+.sh p{color:var(--sub);margin-top:14px}
+
+/* world */
+.world{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:stretch}
+.world .pic{min-height:360px;background:center/cover}
+.world .txt{padding:34px 32px}
+.world h3{color:var(--gold);font-size:18px;margin-bottom:10px}
+.world ul{list-style:none}
+.world li{padding:8px 0;border-bottom:1px solid rgba(232,214,180,.1);color:var(--sub)}
+.world li b{color:var(--ink);font-weight:600;margin-right:6px}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.grades .fi{padding:24px 22px}
+.grades .y{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold);line-height:1}
+.grades h4{margin:8px 0 6px;font-size:16px}
+.grades p{color:var(--sub);font-size:14px}
+
+/* roster */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{all:unset;cursor:pointer;padding:9px 18px;font-size:14px;color:var(--sub);border:1px solid rgba(232,214,180,.25);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.tabs button[aria-selected=true]{color:#fff;background:var(--c);border-color:var(--c)}
+.char{display:none}
+.char.on{display:block}
+.char .fi{display:grid;grid-template-columns:1fr 1.05fr;min-height:560px;overflow:hidden}
+.char .art{position:relative;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%)}
+.char .art img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;max-width:none;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c) 45%,transparent));-webkit-mask-image:linear-gradient(#000 80%,transparent)}
+.char .no{position:absolute;top:22px;left:26px;font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--c);opacity:.5;line-height:1}
+.char .info{padding:40px 38px}
+.char .rank{font-size:13px;color:var(--c);font-weight:700;letter-spacing:.06em}
+.char h3{font-size:30px;font-weight:800;line-height:1.3}
+.char .ename{color:var(--dim);font-size:13px}
+.char .quote{margin:22px 0;padding-left:16px;border-left:3px solid var(--c);font-size:18px;color:var(--gold)}
+.char dl{display:grid;grid-template-columns:92px 1fr;gap:10px 14px;font-size:15px}
+.char dt{color:var(--dim)}
+.char dd{color:var(--ink)}
+.char .end{margin-top:22px;padding:14px 16px;background:rgba(200,40,62,.1);border:1px solid rgba(200,40,62,.4);font-size:14px}
+.char .end b{color:#ff8a9a}
+
+/* places */
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.places figure{position:relative;aspect-ratio:1;overflow:hidden;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+.places img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.places figure:hover img{transform:scale(1.06)}
+.places figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;font-weight:600}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:0;position:relative}
+.cal::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.cal div{text-align:center;padding:0 6px}
+.cal .d{width:14px;height:14px;background:var(--bg);border:1px solid var(--gold);transform:rotate(45deg);margin:20px auto 18px}
+.cal .ev .d{background:var(--gold)}
+.cal .t{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:20px}
+.cal .s{font-size:13px;color:var(--sub);margin-top:4px}
+.cal .e{font-size:14px;font-weight:600;margin-top:8px}
+.note{text-align:center;color:var(--dim);font-size:14px;margin-top:34px}
+.note b{color:#ff8a9a;font-weight:600}
+
+/* rules + guide */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two .fi{padding:32px 30px}
+.two h3{font-size:18px;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.two h3::before{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+ol.rules{list-style:none;counter-reset:r}
+ol.rules li{counter-increment:r;padding:8px 0 8px 40px;position:relative;color:var(--sub);font-size:15px}
+ol.rules li::before{content:counter(r,upper-roman);position:absolute;left:0;font-family:'Cormorant Garamond',serif;color:var(--gold);font-weight:700}
+.stat{display:flex;gap:4px;margin:10px 0 16px}
+.stat span{flex:1;padding:8px 4px;text-align:center;font-size:13px;font-weight:600}
+.guide p,.guide li{color:var(--sub);font-size:15px}
+.guide ul{list-style:none}
+.guide li{padding:5px 0}
+.guide li b{color:var(--ink)}
+.mode{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.mode div{border:1px solid rgba(232,214,180,.2);padding:12px;text-align:center}
+.mode small{display:block;color:var(--dim);font-size:12px}
+.mode b{color:var(--gold);font-size:15px}
+
+footer{text-align:center;padding:110px 20px 70px;color:var(--dim);font-size:14px}
+footer .sig{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold);letter-spacing:.3em}
+footer .links{display:flex;gap:12px;justify-content:center;margin:22px 0}
+footer .links a{padding:10px 22px;border:1px solid var(--gold2);text-decoration:none;color:var(--gold)}
+footer .links a:hover{background:var(--gold);color:#1a0d12}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:820px){
+  .world,.two{grid-template-columns:1fr}
+  .grades{grid-template-columns:1fr}
+  .char .fi{grid-template-columns:1fr}
+  .char .art{height:420px}
+  .places{grid-template-columns:repeat(2,1fr)}
+  .cal{grid-template-columns:1fr;gap:6px}
+  .cal::before{left:27px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(transparent,var(--gold2),transparent)}
+  .cal div{display:grid;grid-template-columns:54px 110px 1fr;align-items:center;text-align:left}
+  .cal .d{margin:16px auto}
+  .cal .s{margin:0}
+  .cal .e{margin:0}
+  .char .info{padding:30px 24px}
+  section{padding-top:80px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <span class="brand">BELLUA ACADEMY</span>
+  <a href="#world">세계관</a><a href="#roster">학적부</a><a href="#places">교정</a><a href="#calendar">학사 일정</a><a href="#guide">플레이 가이드</a>
+</div></nav>
+
+<header class="hero">
+  <div class="bgimg"></div>
+  <div class="c">
+    <div class="kicker en">Bellua Imperial Academy · Class 1-1</div>
+    <div class="novel">피폐 소설 『꽃은 피로 진다』</div>
+    <img class="logo" src="img/logo.webp" alt="피폐 소설속 아카데미 조교로 빙의했다">
+    <div class="slogan">원작의 남주를 구해야 내가 산다.</div>
+    <div class="tags"><span class="r">#빙의</span><span>#아카데미</span><span>#로판</span><span class="r">#피폐</span><span>#역하렘</span><span>#원작남주</span><span>#흑화</span><span>#구원</span></div>
+    <a class="cta" href="https://crack.wrtn.ai/detail/6b23c09bb7450a1e16886272" target="_blank" rel="noopener">크랙에서 플레이하기</a>
+  </div>
+</header>
+
+<section id="world" class="reveal">
+  <div class="sh"><div class="en">The World</div><h2>벨루아 황립 아카데미</h2>
+    <p>눈을 뜨니 피폐 소설 속이었다. 이름 한 줄 나오지 않는, 1학년 1반 담당 조교의 몸으로.</p></div>
+  <div class="world">
+    <div class="frame"><div class="fi pic" style="background-image:url(img/class.webp)"></div></div>
+    <div class="frame"><div class="fi txt">
+      <h3>제국 최고의 귀족 학원</h3>
+      <ul>
+        <li><b>벨루아 제국</b>황족 › 공작 › 후작 › 백작 › 자작 › 남작</li>
+        <li><b>학생</b>스무 살이 넘은 귀족 자제, 전원 기숙사 생활</li>
+        <li><b>하루</b>오전 이론 수업, 오후 대련과 마법 실습, 저녁 자습</li>
+        <li><b>평가</b>학기말 필기시험과 실기 대련 순위, 석차는 중앙 게시판에</li>
+        <li><b>당신</b>1학년 1반 조교. 출석, 과제, 실기 감독, 벌점까지 당신 손에 있다</li>
+      </ul>
+    </div></div>
+  </div>
+  <div class="grades">
+    <div class="frame"><div class="fi"><div class="y">I</div><h4>1학년 · 공통 과정</h4><p>검술, 마법 기초, 제국사, 예법을 다 같이 배운다. 다섯 남주는 모두 1반이다.</p></div></div>
+    <div class="frame"><div class="fi"><div class="y">II</div><h4>2학년 · 전공 과정</h4><p>기사과, 마법과, 정무과로 갈라진다. 학생회 선거와 축제가 학원을 뒤흔든다.</p></div></div>
+    <div class="frame"><div class="fi"><div class="y">III</div><h4>3학년 · 실무 실습</h4><p>기사단, 궁정, 영지로 나간다. 졸업 심사를 넘기면 모두 사회로.</p></div></div>
+  </div>
+</section>
+
+<section id="roster" class="reveal">
+  <div class="sh"><div class="en">Register of Students</div><h2>1학년 1반 학적부</h2>
+    <p>출석부 첫 장의 다섯 이름. 전부 원작에서 졸업 후 비참하게 끝난다.</p></div>
+  <div class="tabs" role="tablist"></div>
+  <div id="chars"></div>
+</section>
+
+<section id="places" class="reveal">
+  <div class="sh"><div class="en">The Grounds</div><h2>교정 둘러보기</h2></div>
+  <div class="places">
+    <figure><img src="img/gate.webp" alt="" loading="lazy"><figcaption>정문</figcaption></figure>
+    <figure><img src="img/class.webp" alt="" loading="lazy"><figcaption>1학년 1반 강의실</figcaption></figure>
+    <figure><img src="img/arena.webp" alt="" loading="lazy"><figcaption>대련장</figcaption></figure>
+    <figure><img src="img/library.webp" alt="" loading="lazy"><figcaption>도서관</figcaption></figure>
+    <figure><img src="img/office.webp" alt="" loading="lazy"><figcaption>조교실</figcaption></figure>
+    <figure><img src="img/dorm.webp" alt="" loading="lazy"><figcaption>기숙사 복도</figcaption></figure>
+    <figure><img src="img/festival.webp" alt="" loading="lazy"><figcaption>별빛 축제</figcaption></figure>
+    <figure><img src="img/grad.webp" alt="" loading="lazy"><figcaption>졸업식</figcaption></figure>
+  </div>
+</section>
+
+<section id="calendar" class="reveal">
+  <div class="sh"><div class="en">Academic Calendar</div><h2>학사 일정</h2>
+    <p>스탯 '학기'는 이 순서대로 1부터 7까지 흘러간다.</p></div>
+  <div class="cal">
+    <div class="ev"><span class="t">I</span><i class="d"></i><span class="s">1학년 봄</span><span class="e">첫 실기 시험</span></div>
+    <div><span class="t">II</span><i class="d"></i><span class="s">1학년 가을</span><span class="e">별빛 축제</span></div>
+    <div class="ev"><span class="t">III</span><i class="d"></i><span class="s">2학년 봄</span><span class="e">학생회 선거</span></div>
+    <div class="ev"><span class="t">IV</span><i class="d"></i><span class="s">2학년 가을</span><span class="e">별빛 축제</span></div>
+    <div><span class="t">V</span><i class="d"></i><span class="s">3학년 봄</span><span class="e">실무 실습</span></div>
+    <div class="ev"><span class="t">VI</span><i class="d"></i><span class="s">3학년 겨울</span><span class="e">졸업 심사</span></div>
+    <div class="ev"><span class="t">VII</span><i class="d"></i><span class="s">졸업 후</span><span class="e">사회로</span></div>
+  </div>
+  <p class="note">원작에는 남주들을 망가뜨리는 <b>여섯 개의 계기</b>가 숨어 있다. 언제, 어디서인지는 직접 찾아야 한다.</p>
+</section>
+
+<section id="guide" class="reveal">
+  <div class="sh"><div class="en">How to Play</div><h2>플레이 가이드</h2></div>
+  <div class="two">
+    <div class="frame"><div class="fi guide">
+      <h3>마음 수치 읽는 법</h3>
+      <p>남주마다 흑화와 호감을 합친 '마음'이 있다. 오르면 당신에게 넘어오고, 떨어지면 원작 결말로 기운다.</p>
+      <div class="stat"><span style="background:#3a0d16">0~29 흑화</span><span style="background:#3b2a12">30~69 흔들림</span><span style="background:#14361f">70~ 넘어옴</span></div>
+      <ul>
+        <li><b>원작 진행도</b> 막지 못한 계기 수 (0~6)</li>
+        <li><b>학기</b> 1 = 1학년 봄 … 7 = 졸업 후 사회</li>
+        <li><b>계기가 터지면</b> 그 남주의 마음이 크게 떨어진다</li>
+        <li><b>졸업해도</b> 이야기는 끝나지 않는다. 되감기는 없다</li>
+      </ul>
+      <h3 style="margin-top:24px">추천 채팅 모드</h3>
+      <div class="mode"><div><small>깊게 몰입</small><b>하이퍼챗 4.0</b></div><div><small>감정선 진하게</small><b>하이퍼챗 2.0</b></div><div><small>가볍게</small><b>슈퍼챗 3.0</b></div></div>
+    </div></div>
+    <div class="frame"><div class="fi guide">
+      <h3>교칙</h3>
+      <ol class="rules">
+        <li>수업과 실기 중에는 조교의 지시가 작위보다 우선한다.</li>
+        <li>허가 없는 결투와 실전 무기는 금지. 대련엔 감독자가 입회한다.</li>
+        <li>밤 10시 이후 기숙사 밖 외출 금지.</li>
+        <li>벌점 10점 근신, 20점 퇴학 심의.</li>
+        <li>학생회장은 징계와 퇴학을 건의할 수 있다.</li>
+        <li>교직원과 학생의 사적인 관계는 금지. 들키면 해임.</li>
+      </ol>
+      <h3 style="margin-top:24px">시작 설정</h3>
+      <ul>
+        <li><b>1학년 1반 첫날</b> 개강 첫 주 아침, 출석부를 들고 강의실 앞에서</li>
+        <li><b>자유 시작</b> 언제, 어디서, 누구와 있는지 첫 메시지에 직접 적기</li>
+        <li><b>유저노트</b> 조교의 이름, 외모, 빙의 전 직업을 적어 두면 남주들이 기억한다</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="sig">BASCAL</div>
+  <div class="links">
+    <a href="https://crack.wrtn.ai/detail/6b23c09bb7450a1e16886272" target="_blank" rel="noopener">크랙에서 플레이</a>
+  </div>
+  <div>© 바스칼 · 모든 이미지와 설정의 무단 사용을 금합니다.</div>
+</footer>
+
+<script>
+const C=[
+ {k:'kas',c:'var(--kas)',no:'I',rank:'황태자',name:'카시안 드 벨루아',en:'Cassian de Bellua',q:'거기, 조교. 이리 와.',
+  look:'흑발, 짙은 핏빛 적안',pers:'오만하고 지배적. 세상이 자기 뜻대로 움직이는 게 당연하다.',you:'손짓 한 번이면 오는 아랫사람',key:'명령에 굴복하지 말 것. 그래도 곁에 남을 것.',end:'즉위 후 폭군이 된다'},
+ {k:'ian',c:'var(--ian)',no:'II',rank:'발렌시아 공작가 공자',name:'이안 발렌시아',en:'Ian Valencia',q:'용건만 하시죠.',
+  look:'은백발, 푸른 눈',pers:'무심하다. 무엇에도 관심을 두지 않고, 감정이 얼굴에 드러나지 않는다.',you:'이름도 외우지 않는 사람',key:'무심함을 무심함으로 받지 말 것. 그가 혼자 지는 무게를 먼저 알아볼 것.',end:'가문을 지키려다 반역자로 몰린다'},
+ {k:'noa',c:'var(--noa)',no:'III',rank:'에버렛 백작가 자제',name:'노아 에버렛',en:'Noah Everett',q:'첫날이라 힘드시죠? 제가 정리해 드릴게요.',
+  look:'짙은 갈색 머리, 녹안, 안경',pers:'반 인기 1위의 완벽한 모범생. 다정함이 곧 사람을 움직이는 도구다.',you:'제일 먼저 손 내밀어 주는 척할 상대',key:'다정함이 가면인 걸 알고도 떠나지 말 것.',end:'궁정에서 계산하다 자기 사람을 잃는다'},
+ {k:'ren',c:'var(--ren)',no:'IV',rank:'그레이브 자작가 자제',name:'렌 그레이브',en:'Ren Grave',q:'어차피 뭐… 그럴 건데요.',
+  look:'눈을 덮는 남색 머리, 회색 눈',pers:'검술은 학년 최고, 마음은 체념한 염세주의자. 기대하지 않으면 실망도 없다.',you:'어차피 금방 지칠 사람',key:'그가 포기한 결과를 실제로 바꿔 보여 줄 것.',end:'누군가의 그림자 칼로 살다 버려진다'},
+ {k:'mik',c:'var(--mik)',no:'V',rank:'로웰 남작가 자제',name:'미카 로웰',en:'Mika Lowell',q:'조교님~ 저 오늘 칭찬받을 일 했어요!',
+  look:'분홍빛 갈색 곱슬머리, 루비빛 눈',pers:'귀엽게 웃는 막내. 그런데 가끔, 웃으면서 다른 얼굴이 된다.',you:'첫날부터 졸졸 따라다닐 조교님',key:'두 얼굴 모두 앞에서 도망치지 말 것.',end:'전장에서 다른 인격에 먹힌다'}
+];
+const tabs=document.querySelector('.tabs'),box=document.getElementById('chars');
+C.forEach((x,i)=>{
+  const b=document.createElement('button');b.role='tab';b.textContent=x.name.split(' ')[0];b.style.setProperty('--c',x.c);
+  b.onclick=()=>show(i);tabs.appendChild(b);
+  const d=document.createElement('div');d.className='char';d.style.setProperty('--c',x.c);
+  d.innerHTML=`<div class="frame"><div class="fi">
+   <div class="art"><span class="no">${x.no}</span><img src="img/${x.k}.webp" alt="${x.name}" loading="lazy"></div>
+   <div class="info"><div class="rank">${x.rank}</div><h3>${x.name}</h3><div class="ename en">${x.en}</div>
+   <div class="quote">${x.q}</div>
+   <dl><dt>외모</dt><dd>${x.look}</dd><dt>성격</dt><dd>${x.pers}</dd><dt>조교란</dt><dd>${x.you}</dd><dt>공략</dt><dd>${x.key}</dd></dl>
+   <div class="end"><b>원작 결말</b> · ${x.end}</div></div></div></div>`;
+  box.appendChild(d);
+});
+function show(i){[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));[...box.children].forEach((d,j)=>d.classList.toggle('on',i===j))}
+show(0);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
