@@ -1,9 +1,16 @@
 (() => {
-  const id = () => (location.pathname.match(/\/characters\/([a-f0-9]+)/) || [])[1];
-  const data = () => (window.RF_TERMS || {})[id()];
-  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  function wrap(root, d) {
-    const keys = Object.keys(d.terms).sort((a, b) => b.length - a.length);
+  const REMOTE = 'https://raw.githubusercontent.com/Bascal-cloud/edd/main/rofan/works.json';
+  let DATA = window.RF_DATA || { works: [] };
+  fetch(REMOTE, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.works) { DATA = j; run(true); } }).catch(() => {});
+
+  const current = () => {
+    const ids = location.pathname.match(/[a-f0-9]{24}/g) || [];
+    return DATA.works.find(w => w.ids.some(id => ids.includes(id)));
+  };
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function wrap(root, terms) {
+    const keys = Object.keys(terms).sort((a, b) => b.length - a.length);
     if (!keys.length) return;
     const re = new RegExp(keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -15,26 +22,30 @@
       const frag = document.createDocumentFragment(); let last = 0, m;
       while ((m = re.exec(t))) {
         frag.append(t.slice(last, m.index));
-        const s = document.createElement('span'); s.className = 'rf-tip';
-        s.textContent = m[0];
+        const s = document.createElement('span'); s.className = 'rf-tip'; s.textContent = m[0];
         const c = document.createElement('span'); c.className = 'rf-card';
-        c.innerHTML = '<b>' + esc(m[0]) + '</b>' + esc(d.terms[m[0]]).replace(/\n/g, '<br>');
-        s.append(c); s.addEventListener('click', e => { e.stopPropagation(); s.classList.toggle('on'); });
+        c.innerHTML = '<b>' + esc(m[0]) + '</b>' + esc(terms[m[0]]).replace(/\n/g, '<br>');
+        s.append(c);
+        s.addEventListener('click', e => { e.stopPropagation(); s.classList.toggle('on'); });
         frag.append(s); last = re.lastIndex;
       }
       frag.append(t.slice(last)); n.replaceWith(frag);
     });
   }
-  function run() {
-    const d = data();
-    document.documentElement.classList.toggle('rf-on', !!d);
-    if (!d) return;
+
+  function run(force) {
+    const w = current();
+    document.documentElement.classList.toggle('rf-on', !!w);
+    if (!w) return;
     document.querySelectorAll('[data-message-group-id] .wrtn-markdown').forEach(el => {
-      if (el.dataset.rfDone === el.textContent.length + '') return;
-      wrap(el, d); el.dataset.rfDone = el.textContent.length + '';
+      const key = el.textContent.length + '';
+      if (!force && el.dataset.rfDone === key) return;
+      wrap(el, w.terms || {}); el.dataset.rfDone = el.textContent.length + '';
     });
   }
-  let timer; new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(run, 300); })
+
+  let timer;
+  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(() => run(false), 300); })
     .observe(document.body, { childList: true, subtree: true, characterData: true });
-  run();
+  run(false);
 })();
