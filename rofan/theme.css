@@ -1,47 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cinzel:wght@500;700&display=swap');
-:root{--bg:#0e0b11;--bg2:#17121b;--card:rgba(28,22,32,.92);--ink:#e9dfcd;--ink2:#b9ab95;--gold:#c9a45c;--gold2:rgba(201,164,92,.38);--wine:#4a1726;--wine2:#6b2236}
-/* page */
-html.rf-on [class*="bg-bg_screen"], html.rf-on .css-i7pf4z, html.rf-on .css-3kgv66{background:
- linear-gradient(180deg,rgba(14,11,17,.0),rgba(14,11,17,.0)),
- repeating-linear-gradient(60deg,rgba(201,164,92,.035) 0 1px,transparent 1px 46px),
- repeating-linear-gradient(-60deg,rgba(201,164,92,.035) 0 1px,transparent 1px 46px),
- radial-gradient(120% 80% at 50% 0%,#221a28 0%,var(--bg) 60%)!important;color:var(--ink)}
-html.rf-on .css-3kgv66{background:#0b090d!important;border-bottom:1px solid var(--gold2)}
-html.rf-on .css-3kgv66 *, html.rf-on [class*="h-[48px]"] *{color:var(--ink)!important}
-html.rf-on [class*="h-[48px]"]{background:rgba(11,9,13,.92)!important;border-bottom:1px solid var(--gold2);backdrop-filter:blur(6px)}
-html.rf-on [class*="h-[48px]"] span, html.rf-on [class*="h-[48px]"] p{font-family:'Gowun Batang',serif!important;letter-spacing:.06em}
-/* text */
-html.rf-on [data-message-group-id] .wrtn-markdown, html.rf-on [data-message-group-id] .wrtn-markdown p{font-family:'Gowun Batang',serif!important}
-html.rf-on [data-message-group-id] .text-line-gray-2 .wrtn-markdown p{color:var(--ink2)!important;font-size:15.5px;line-height:2}
-html.rf-on [class*="text-line-gray"]{color:var(--ink2)!important}
-/* character card */
-html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"]{position:relative;background:var(--card)!important;border:1px solid var(--gold2)!important;border-radius:0!important;padding:14px 20px!important;box-shadow:0 14px 30px -18px #000}
-html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"]::before, html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"]::after{content:'';position:absolute;width:12px;height:12px;pointer-events:none}
-html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"]::before{top:-4px;left:-4px;border-top:2px solid var(--gold);border-left:2px solid var(--gold)}
-html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"]::after{bottom:-4px;right:-4px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold)}
-html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"] .wrtn-markdown p{color:var(--ink)!important;font-size:16px;line-height:1.85}
-html.rf-on [data-message-group-id] button svg, html.rf-on [data-message-group-id] button{color:var(--ink2)!important;border-color:var(--gold2)!important;background:transparent!important}
-/* name */
-html.rf-on [data-message-group-id] .mb-2 > span.truncate{font-family:'Gowun Batang',serif!important;font-weight:700!important;color:var(--gold)!important;letter-spacing:.18em;font-size:13px!important;display:flex;align-items:center;gap:8px;overflow:visible}
-html.rf-on [data-message-group-id] .mb-2 > span.truncate::after{content:'';display:inline-block;width:46px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
-html.rf-on [data-message-group-id] img[class*="rounded-full"]{border:1px solid var(--gold);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold2)}
-/* user */
-html.rf-on [data-message-group-id] [class*="justify-end"] [class*="rounded-[20px"]{background:linear-gradient(160deg,var(--wine2),var(--wine))!important;border:1px solid rgba(214,150,140,.45)!important;border-radius:0!important}
-html.rf-on [data-message-group-id] [class*="justify-end"] [class*="rounded-[20px"] *{color:#f3e3dc!important}
-/* status window */
-html.rf-on [data-message-group-id] pre{position:relative;background:linear-gradient(180deg,rgba(201,164,92,.08),rgba(201,164,92,.02))!important;border:none!important;border-top:1px solid var(--gold)!important;border-bottom:1px solid var(--gold)!important;border-radius:0!important;padding:30px 18px 16px!important;margin:14px 0!important}
-html.rf-on [data-message-group-id] pre::before{content:'STATUS';position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:'Cinzel',serif;font-size:10px;letter-spacing:.5em;color:var(--gold)}
-html.rf-on [data-message-group-id] pre, html.rf-on [data-message-group-id] pre code, html.rf-on [data-message-group-id] pre code *{font-family:'Gowun Batang',serif!important;color:var(--ink)!important;background:transparent!important;white-space:pre-wrap!important;font-size:14px;line-height:1.9}
-/* input */
-html.rf-on [class*="bottom-0"][class*="absolute"]{background:linear-gradient(180deg,transparent,#0b090d 30%)!important}
-html.rf-on [class*="bg-bg-input"]{background:#16111a!important;border:1px solid var(--gold2)!important;border-radius:0!important}
-html.rf-on [class*="bg-bg-input"] textarea{color:var(--ink)!important;font-family:'Gowun Batang',serif!important}
-html.rf-on [class*="bg-bg-input"] textarea::placeholder{color:#7d7064!important}
-html.rf-on [class*="bg-bg-input"] button{border-color:var(--gold2)!important;color:var(--ink2)!important;background:transparent}
-/* play guide box */
-html.rf-on [class*="border-primary"], html.rf-on [class*="bg-bg_brand"]{background:rgba(74,23,38,.35)!important;border-color:rgba(214,150,140,.35)!important}
-html.rf-on [class*="border-primary"] *, html.rf-on [class*="bg-bg_brand"] *{color:var(--ink)!important}
-html.rf-on [class*="bg-sidebar"], html.rf-on [class*="bg-sidebar"] > div{background:#0b090d!important;border-right:1px solid var(--gold2)}
-html.rf-on [class*="border-surface_brand_secondary"]{background:rgba(201,164,92,.05)!important;border:none!important;border-left:2px solid var(--gold)!important;border-radius:0!important}
-html.rf-on [class*="border-surface_brand_secondary"] *{color:var(--ink2)!important;font-family:'Gowun Batang',serif!important}
-html.rf-on [class*="border-surface_brand_secondary"] > :first-child{color:var(--gold)!important;letter-spacing:.2em}
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+html.rf-on{--rf-card:#1f1a22;--rf-line:#6f5a33;--rf-gold:#b8964f;--rf-ink:#efe6d6}
+/* 캐릭터 말풍선 */
+html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"]{background:var(--rf-card)!important;border:1px solid var(--rf-line)!important;border-radius:0!important;padding:12px 16px!important}
+html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"] .wrtn-markdown,
+html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"] .wrtn-markdown *{font-family:'Gowun Batang',serif!important;color:var(--rf-ink)!important}
+html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"] .wrtn-markdown p{font-size:15.5px;line-height:1.8}
+html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"] button{background:transparent!important;border-color:var(--rf-line)!important;color:#b9ab95!important}
+/* 이름 */
+html.rf-on [data-message-group-id] .mb-2 > span.truncate{font-family:'Gowun Batang',serif!important;font-weight:700!important;color:var(--rf-gold)!important;letter-spacing:.15em}
+/* 내레이션 글꼴만 */
+html.rf-on [data-message-group-id] .text-line-gray-2 .wrtn-markdown p{font-family:'Gowun Batang',serif!important;line-height:1.9}
+/* 상태창 */
+html.rf-on [data-message-group-id] pre{background:var(--rf-card)!important;border:1px solid var(--rf-line)!important;border-radius:0!important;padding:14px 16px!important}
+html.rf-on [data-message-group-id] pre, html.rf-on [data-message-group-id] pre code, html.rf-on [data-message-group-id] pre code *{font-family:'Gowun Batang',serif!important;color:var(--rf-ink)!important;background:transparent!important;white-space:pre-wrap!important;font-size:14px;line-height:1.8}
+/* 정보 카드 */
+html.rf-on .rf-tip{position:relative;border-bottom:1px dotted var(--rf-gold);cursor:help}
+html.rf-on .rf-tip .rf-card{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:50;width:220px;background:var(--rf-card);border:1px solid var(--rf-line);padding:10px 12px;font-family:'Gowun Batang',serif!important;font-size:12.5px!important;line-height:1.65!important;color:var(--rf-ink)!important;white-space:normal;font-weight:400}
+html.rf-on .rf-tip .rf-card b{display:block;color:var(--rf-gold)!important;letter-spacing:.12em;margin-bottom:3px}
+html.rf-on .rf-tip:hover .rf-card, html.rf-on .rf-tip.on .rf-card{display:block}
