@@ -45,6 +45,22 @@
       if (!force && el.dataset.rfDone === key) return;
       wrap(el, w.terms || {}); el.dataset.rfDone = el.textContent.length + '';
     });
+    document.querySelectorAll('[data-message-group-id] .mb-2 > span.truncate').forEach(nameEl => {
+      if (nameEl.dataset.rfProfile) return;
+      const name = nameEl.textContent.trim();
+      const info = (w.profiles || {})[name] || (w.terms || {})[name];
+      if (!info) return;
+      const group = nameEl.closest('[data-message-group-id]');
+      const img = group && group.querySelector('img[class*="rounded-full"]');
+      const card = document.createElement('span');
+      card.className = 'rf-pcard';
+      card.innerHTML = (img ? '<img src="' + esc(img.currentSrc || img.src) + '">' : '') +
+        '<span class="rf-pbody"><b>' + esc(name) + '</b>' + esc(info).replace(/\n/g, '<br>') + '</span>';
+      nameEl.classList.add('rf-pname');
+      nameEl.append(card);
+      nameEl.addEventListener('click', e => { e.stopPropagation(); nameEl.classList.toggle('on'); });
+      nameEl.dataset.rfProfile = '1';
+    });
     document.querySelectorAll('[data-message-group-id] pre code').forEach(code => {
       if (code.dataset.rfKeys) return;
       code.innerHTML = code.textContent.split('\n').map(line => {
