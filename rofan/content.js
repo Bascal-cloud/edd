@@ -51,7 +51,7 @@
       const info = (w.profiles || {})[name] || (w.terms || {})[name];
       if (!info) return;
       const group = nameEl.closest('[data-message-group-id]');
-      const img = group && group.querySelector('img[class*="rounded-full"]');
+      const img = group && group.querySelector('[class*="rounded-full"] img');
       const card = document.createElement('span');
       card.className = 'rf-pcard';
       card.innerHTML = (img ? '<img src="' + esc(img.currentSrc || img.src) + '">' : '') +
