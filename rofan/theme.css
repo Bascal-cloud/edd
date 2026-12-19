@@ -38,6 +38,7 @@ html.rf-on .mb-5 > [class*="rounded-xl"][class*="border"]::before{content:'';pos
 html.rf-on .mb-5 > [class*="rounded-xl"][class*="border"]::after{content:'';position:absolute;inset:1px;background:var(--rf-card);clip-path:var(--rf-cut);z-index:-1}
 html.rf-on .mb-5 > [class*="rounded-xl"][class*="border"] *{font-family:'Gowun Batang',serif!important;color:var(--rf-ink)!important}
 html.rf-on .mb-5 > [class*="rounded-xl"][class*="border"] [class*="bg-primary-foreground"]{background:rgba(168,136,74,.08)!important;border-radius:0!important;border-top:1px solid rgba(168,136,74,.35)}
-html.rf-on .mb-5 > [class*="rounded-xl"][class*="border"] [class*="text-line-gray"]{color:var(--rf-gold)!important;letter-spacing:.08em}
+html.rf-on .mb-5 > [class*="rounded-xl"][class*="border"] [class*="text-line-gray"]{color:var(--rf-gold)!important}
+html.rf-on .mb-5 > [class*="rounded-xl"][class*="border"] [class*="w-16"]{white-space:nowrap;width:4.6rem!important}
 html.rf-on .mb-5 > [class*="rounded-xl"][class*="border"] [class*="border-l"]{border-color:var(--rf-line)!important}
 html.rf-on .mb-5 > [class*="rounded-xl"][class*="border"] img{border-radius:50%;outline:1px solid var(--rf-gold)}
