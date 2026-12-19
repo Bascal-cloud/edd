@@ -41,3 +41,7 @@ html.rf-on [class*="bg-bg-input"] button{border-color:var(--gold2)!important;col
 /* play guide box */
 html.rf-on [class*="border-primary"], html.rf-on [class*="bg-bg_brand"]{background:rgba(74,23,38,.35)!important;border-color:rgba(214,150,140,.35)!important}
 html.rf-on [class*="border-primary"] *, html.rf-on [class*="bg-bg_brand"] *{color:var(--ink)!important}
+html.rf-on [class*="bg-sidebar"], html.rf-on [class*="bg-sidebar"] > div{background:#0b090d!important;border-right:1px solid var(--gold2)}
+html.rf-on [class*="border-surface_brand_secondary"]{background:rgba(201,164,92,.05)!important;border:none!important;border-left:2px solid var(--gold)!important;border-radius:0!important}
+html.rf-on [class*="border-surface_brand_secondary"] *{color:var(--ink2)!important;font-family:'Gowun Batang',serif!important}
+html.rf-on [class*="border-surface_brand_secondary"] > :first-child{color:var(--gold)!important;letter-spacing:.2em}
