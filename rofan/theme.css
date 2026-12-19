@@ -52,3 +52,18 @@ html.rf-on .rf-pcard .rf-pbody{font-family:'Gowun Batang',serif!important;font-s
 html.rf-on .rf-pcard .rf-pbody b{display:block;color:var(--rf-gold)!important;letter-spacing:.2em;font-size:13px;margin-bottom:4px}
 html.rf-on [data-message-group-id] .mb-2 > span.truncate.rf-pname{overflow:visible!important}
 html.rf-on [data-message-group-id] .mb-2{overflow:visible!important;position:relative;z-index:5}
+
+/* 장면 전환 */
+html.rf-on [data-message-group-id] .wrtn-markdown p.rf-scene{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;color:var(--rf-gold)!important;letter-spacing:.25em;margin:22px 0!important;font-family:'Gowun Batang',serif!important}
+html.rf-on [data-message-group-id] .wrtn-markdown p.rf-scene::before, html.rf-on [data-message-group-id] .wrtn-markdown p.rf-scene::after, html.rf-on .rf-hr::before{content:'';flex:1;max-width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--rf-gold))}
+html.rf-on [data-message-group-id] .wrtn-markdown p.rf-scene::after{background:linear-gradient(90deg,var(--rf-gold),transparent)}
+html.rf-on .rf-hr{border:none!important;height:14px;margin:18px auto!important;background:none!important;position:relative;width:60%}
+html.rf-on .rf-hr::before{content:'';position:absolute;left:0;right:0;top:50%;max-width:none;background:linear-gradient(90deg,transparent,var(--rf-gold),transparent)}
+html.rf-on .rf-hr::after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);background:var(--rf-card);border:1px solid var(--rf-gold)}
+
+/* 호감도 게이지 */
+html.rf-on .rf-gauge{display:block;margin-top:6px;height:5px;max-width:180px;background:rgba(168,136,74,.18);clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)}
+html.rf-on .rf-gauge i{display:block;height:100%;background:linear-gradient(90deg,#7a6238,#d4b26a)}
+
+/* 이름 앞 문장 아이콘 */
+html.rf-on [data-message-group-id] .mb-2 > span.truncate::before{content:'';display:inline-block;width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--rf-gold);box-shadow:inset 0 0 0 1.5px var(--rf-card),inset 0 0 0 3px var(--rf-gold);flex:none;margin-right:2px}

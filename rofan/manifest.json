@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "바스칼 로판 테마 for 크랙",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "바스칼 작품에서만 채팅 말풍선을 로판 스타일로 꾸미고, 인물·용어에 정보 카드를 띄워줘요.",
   "content_scripts": [
     {
