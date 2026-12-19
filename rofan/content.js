@@ -17,10 +17,13 @@
       acceptNode: n => n.parentElement.closest('.rf-tip, pre, code, textarea') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
     });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    const seen = new Set([...root.querySelectorAll('.rf-tip')].map(t => t.firstChild && t.firstChild.nodeValue));
     nodes.forEach(n => {
       const t = n.nodeValue; re.lastIndex = 0; if (!re.test(t)) return; re.lastIndex = 0;
       const frag = document.createDocumentFragment(); let last = 0, m;
       while ((m = re.exec(t))) {
+        if (seen.has(m[0])) continue;
+        seen.add(m[0]);
         frag.append(t.slice(last, m.index));
         const s = document.createElement('span'); s.className = 'rf-tip'; s.textContent = m[0];
         const c = document.createElement('span'); c.className = 'rf-card';
