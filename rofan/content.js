@@ -42,10 +42,18 @@
       if (!force && el.dataset.rfDone === key) return;
       wrap(el, w.terms || {}); el.dataset.rfDone = el.textContent.length + '';
     });
+    document.querySelectorAll('[data-message-group-id] pre code').forEach(code => {
+      if (code.dataset.rfKeys) return;
+      code.innerHTML = code.textContent.split('\n').map(line => {
+        const m = line.match(/^(\s*)([^\s:：—|｜]{1,8})(\s*[:：—|｜]\s*)(.*)$/);
+        return m ? esc(m[1]) + '<span class="rf-k">' + esc(m[2]) + '</span>' + esc(m[3] + m[4]) : esc(line);
+      }).join('\n');
+      code.dataset.rfKeys = '1';
+    });
   }
 
   let timer;
-  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(() => run(false), 300); })
+  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(() => run(false), 1200); })
     .observe(document.body, { childList: true, subtree: true, characterData: true });
   run(false);
 })();

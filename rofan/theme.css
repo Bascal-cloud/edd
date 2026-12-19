@@ -1,20 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
-html.rf-on{--rf-card:#1f1a22;--rf-line:#6f5a33;--rf-gold:#b8964f;--rf-ink:#efe6d6}
-/* 캐릭터 말풍선 */
-html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"]{background:var(--rf-card)!important;border:1px solid var(--rf-line)!important;border-radius:0!important;padding:12px 16px!important}
+html.rf-on{--rf-card:#1d1820;--rf-line:#7a6238;--rf-gold:#a8884a;--rf-ink:#efe6d6;--rf-cut:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+
+/* 캐릭터 말풍선: 모서리 컷 */
+html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"],
+html.rf-on [data-message-group-id] pre{position:relative;isolation:isolate;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important}
+html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"]{padding:12px 18px!important}
+html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"]::before,
+html.rf-on [data-message-group-id] pre::before{content:'';position:absolute;inset:0;background:var(--rf-line);clip-path:var(--rf-cut);z-index:-1}
+html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"]::after,
+html.rf-on [data-message-group-id] pre::after{content:'';position:absolute;inset:1px;background:var(--rf-card);clip-path:var(--rf-cut);z-index:-1}
 html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"] .wrtn-markdown,
 html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"] .wrtn-markdown *{font-family:'Gowun Batang',serif!important;color:var(--rf-ink)!important}
 html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"] .wrtn-markdown p{font-size:15.5px;line-height:1.8}
-html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"] button{background:transparent!important;border-color:var(--rf-line)!important;color:#b9ab95!important}
-/* 이름 */
-html.rf-on [data-message-group-id] .mb-2 > span.truncate{font-family:'Gowun Batang',serif!important;font-weight:700!important;color:var(--rf-gold)!important;letter-spacing:.15em}
-/* 내레이션 글꼴만 */
+html.rf-on [data-message-group-id] [class*="rounded-[0px_20px_20px_20px]"] button{background:transparent!important;border-color:#4a3d2a!important;color:#9c8f7c!important}
+
+/* 이름 + 금선 */
+html.rf-on [data-message-group-id] .mb-2 > span.truncate{display:inline-flex!important;align-items:center;gap:8px;overflow:visible!important;font-family:'Gowun Batang',serif!important;font-weight:700!important;color:var(--rf-gold)!important;letter-spacing:.2em}
+html.rf-on [data-message-group-id] .mb-2 > span.truncate::after{content:'';display:inline-block;width:40px;height:1px;background:var(--rf-gold)}
+
+/* 내레이션은 글꼴만 */
 html.rf-on [data-message-group-id] .text-line-gray-2 .wrtn-markdown p{font-family:'Gowun Batang',serif!important;line-height:1.9}
+
 /* 상태창 */
-html.rf-on [data-message-group-id] pre{background:var(--rf-card)!important;border:1px solid var(--rf-line)!important;border-radius:0!important;padding:14px 16px!important}
-html.rf-on [data-message-group-id] pre, html.rf-on [data-message-group-id] pre code, html.rf-on [data-message-group-id] pre code *{font-family:'Gowun Batang',serif!important;color:var(--rf-ink)!important;background:transparent!important;white-space:pre-wrap!important;font-size:14px;line-height:1.8}
+html.rf-on [data-message-group-id] pre{padding:14px 18px!important;margin:10px 0!important}
+html.rf-on [data-message-group-id] pre, html.rf-on [data-message-group-id] pre code, html.rf-on [data-message-group-id] pre code *{font-family:'Gowun Batang',serif!important;color:var(--rf-ink)!important;background:transparent!important;white-space:pre-wrap!important;font-size:13.5px;line-height:1.85}
+html.rf-on [data-message-group-id] pre .rf-k{color:var(--rf-gold)!important}
+
 /* 정보 카드 */
 html.rf-on .rf-tip{position:relative;border-bottom:1px dotted var(--rf-gold);cursor:help}
-html.rf-on .rf-tip .rf-card{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:50;width:220px;background:var(--rf-card);border:1px solid var(--rf-line);padding:10px 12px;font-family:'Gowun Batang',serif!important;font-size:12.5px!important;line-height:1.65!important;color:var(--rf-ink)!important;white-space:normal;font-weight:400}
-html.rf-on .rf-tip .rf-card b{display:block;color:var(--rf-gold)!important;letter-spacing:.12em;margin-bottom:3px}
+html.rf-on .rf-tip .rf-card{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:50;width:220px;background:var(--rf-card);outline:1px solid var(--rf-line);clip-path:var(--rf-cut);padding:10px 14px;font-family:'Gowun Batang',serif!important;font-size:12.5px!important;line-height:1.65!important;color:var(--rf-ink)!important;white-space:normal;font-weight:400}
+html.rf-on .rf-tip .rf-card b{display:block;color:var(--rf-gold)!important;letter-spacing:.15em;margin-bottom:3px}
 html.rf-on .rf-tip:hover .rf-card, html.rf-on .rf-tip.on .rf-card{display:block}
