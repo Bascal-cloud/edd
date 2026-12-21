@@ -6,275 +6,194 @@
 <title>황자비는 이름뿐 · 인물 소개</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Song+Myung&family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e0d14; --ink:#eee4d4; --mid:#a39a8e; --gold:#cdaa62;
-  --bastian:#e3b552; --clovis:#7c93d8; --marcel:#cf4a52; --serena:#9cc6dd;
-  --marian:#c4aa82; --aster:#b9c3cf; --aurel:#e0c27a; --eleonore:#b46c94; --violetta:#d65a4e;
+  --bg:#100e14; --ink:#ece4d6; --mid:#9a9289; --dim:#5e5862; --gold:#c9a866; --line:rgba(201,168,102,.22);
+  --bastian:#e0b457; --clovis:#8299d6; --marcel:#cc5a5f; --serena:#a3c6d8;
+  --marian:#bfa785; --leopold:#d9bf80; --eleonore:#b77897;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-body{
-  font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);
-  background:linear-gradient(180deg,#0d0e18 0%,#18101a 45%,#120d16 70%,#0d0e18 100%);
-  line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
-header.top{text-align:center;padding:64px 0 18px}
-header.top .logo{width:min(200px,50vw);display:block;margin:0 auto 10px}
-header.top p{font-family:'Gowun Batang',serif;color:var(--mid);font-size:14px;letter-spacing:.08em}
-nav.tabs{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:26px;padding:14px 0;
-  background:linear-gradient(180deg,rgba(13,14,24,.96),rgba(13,14,24,.82));backdrop-filter:blur(6px);margin:0 -22px}
-nav.tabs a{color:var(--mid);text-decoration:none;font-family:'Gowun Batang',serif;font-size:15px;letter-spacing:.04em}
-nav.tabs a:hover{color:var(--ink)}
-.sec-title{text-align:center;margin:76px 0 40px}
-.sec-title .en{font-family:Cinzel,serif;color:var(--gold);font-size:13px;letter-spacing:.42em}
-.sec-title h2{font-family:'Song Myung',serif;font-weight:400;font-size:32px;letter-spacing:.12em;margin-top:4px}
-.sec-title i{display:block;width:44px;height:1px;background:var(--gold);margin:14px auto 0}
+body{font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px 80px}
+.serif{font-family:'Song Myung',serif;font-weight:400}
+.en{font-family:Cinzel,serif;letter-spacing:.32em;font-size:11px;color:var(--gold)}
 
-/* profiles */
-.prof{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center;margin:0 0 70px}
-.prof.r{grid-template-columns:1fr 300px}
-.prof.r .ph{order:2}
-.ph{position:relative;aspect-ratio:3/3.8}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 25%);
-  clip-path:polygon(14% 0,100% 0,86% 100%,0 100%)}
-.prof.r .ph img{clip-path:polygon(0 0,86% 0,100% 100%,14% 100%)}
-.ph::after{content:"";position:absolute;inset:0;pointer-events:none;
-  clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);
-  background:linear-gradient(180deg,transparent 52%,rgba(10,9,14,.88) 100%)}
-.prof.r .ph::after{clip-path:polygon(0 0,86% 0,100% 100%,14% 100%)}
-.ph .nm{position:absolute;left:12%;right:6%;bottom:16px;z-index:2}
-.prof.r .ph .nm{left:20%;text-align:right;right:6%}
-.ph .nm .en{font-family:Cinzel,serif;font-size:11px;letter-spacing:.24em;color:var(--c)}
-.ph .nm .ko{font-family:'Song Myung',serif;font-size:27px;line-height:1.25;color:#fff}
-.txt .role{font-family:'Gowun Batang',serif;color:var(--c);font-size:16px;margin-bottom:14px;padding-top:12px;position:relative}
-.txt .role::before{content:"";position:absolute;top:0;left:0;width:34px;height:2px;background:var(--c)}
-.txt p{font-size:15px;color:var(--ink);margin-bottom:10px;word-break:keep-all}
-.txt p.sub{color:var(--mid)}
+header{text-align:center;padding:56px 0 8px}
+header h1{font-family:'Song Myung',serif;font-weight:400;font-size:30px;letter-spacing:.14em;margin-top:6px}
 
-/* court */
-.court{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px}
-.mini{display:flex;gap:16px;align-items:center}
-.hex{flex:0 0 auto;width:104px;aspect-ratio:1/.866;overflow:hidden;
-  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-.hex[data-dead] img{filter:grayscale(1) brightness(.85)}
-.hex img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 25%);transform:scale(1.2)}
-.mini h3{font-family:'Song Myung',serif;font-weight:400;font-size:21px}
-.mini .role{font-family:'Gowun Batang',serif;font-size:13px;color:var(--c)}
-.mini p{font-size:13.5px;color:var(--mid);margin-top:4px;word-break:keep-all;line-height:1.6}
+nav{position:sticky;top:0;z-index:9;background:rgba(16,14,20,.94);backdrop-filter:blur(6px);
+  display:flex;justify-content:center;gap:8px;padding:16px 0;margin:22px -24px 0;border-bottom:1px solid var(--line)}
+nav button{all:unset;cursor:pointer;font-family:'Gowun Batang',serif;font-size:15px;color:var(--mid);padding:6px 18px;letter-spacing:.06em;position:relative}
+nav button.on{color:var(--ink)}
+nav button.on::after{content:"";position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);width:28px;height:2px;background:var(--gold)}
 
-/* svg charts */
+.panel{display:none;padding-top:56px}
+.panel.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h2{font-family:'Song Myung',serif;font-weight:400;font-size:22px;letter-spacing:.1em;text-align:center;margin-bottom:6px}
+.lead{text-align:center;color:var(--mid);font-size:14px;margin-bottom:40px;word-break:keep-all}
+.gap{height:72px}
+
+/* main cards */
+.mains{display:grid;grid-template-columns:1fr 1fr;gap:44px 36px}
+.card .img{aspect-ratio:4/5;border-radius:200px 200px 4px 4px;overflow:hidden;border:1px solid var(--line);position:relative}
+.card .img img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 20%)}
+.card .head{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 2px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.card .head .serif{font-size:23px}
+.card .head .tag{font-size:12px;color:var(--c);font-family:'Gowun Batang',serif}
+.card p{font-size:14px;color:var(--ink);margin-top:10px;word-break:keep-all}
+.card p.sub{color:var(--mid)}
+
+/* court list */
+.court{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px}
+.person{display:flex;gap:16px;align-items:center}
+.av{flex:0 0 auto;width:64px;height:64px;border-radius:50%;overflow:hidden;border:1px solid var(--line)}
+.av img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 20%)}
+.av.dead img{filter:grayscale(1) brightness(.8)}
+.person b{font-family:'Song Myung',serif;font-weight:400;font-size:18px}
+.person .tag{font-size:12px;color:var(--c);font-family:'Gowun Batang',serif;margin-left:6px}
+.person p{font-size:13px;color:var(--mid);line-height:1.6;word-break:keep-all}
+
+/* tree */
 .chart{width:100%;height:auto;display:block}
-.chart text{font-family:Pretendard,sans-serif}
-.chart .nm{font-family:'Song Myung',serif;font-size:22px;fill:#eee4d4}
-.chart .rl{font-size:13px}
-.house-h{text-align:center;font-family:'Gowun Batang',serif;color:var(--gold);letter-spacing:.2em;font-size:17px;margin:10px 0 18px}
-.house-note{font-size:14.5px;color:var(--mid);text-align:center;max-width:600px;margin:0 auto 18px;word-break:keep-all}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:20px;font-size:13px;color:var(--mid)}
-.legend b{font-weight:500}
-footer{text-align:center;color:#5d5866;font-size:12px;margin-top:80px;font-family:Cinzel,serif;letter-spacing:.3em}
+.note{font-size:14px;color:var(--mid);text-align:center;max-width:560px;margin:18px auto 0;word-break:keep-all}
 
-/* politics */
-.throne{text-align:center;margin:-10px 0 34px}
-.throne .crown{font-family:Cinzel,serif;color:var(--gold);font-size:12px;letter-spacing:.4em}
-.throne h3{font-family:'Song Myung',serif;font-weight:400;font-size:24px;margin-top:2px}
-.throne p{font-size:14px;color:var(--mid);max-width:560px;margin:8px auto 0;word-break:keep-all}
-.factions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.fc{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid rgba(205,170,98,.22);border-top:3px solid var(--c);padding:22px 16px 18px;text-align:center}
-.fc .hex{width:92px;margin:0 auto 10px}
-.fc .tag{font-family:Cinzel,serif;font-size:10.5px;letter-spacing:.28em;color:var(--c)}
-.fc h4{font-family:'Song Myung',serif;font-weight:400;font-size:21px;margin:2px 0 12px}
-.fc dl{text-align:left;font-size:13px;line-height:1.6}
-.fc dt{font-family:'Gowun Batang',serif;color:var(--c);font-size:12px;margin-top:9px}
-.fc dd{color:var(--ink);word-break:keep-all}
-.fc dd.weak{color:var(--mid)}
-.key{margin:30px auto 0;max-width:700px;border:1px solid rgba(205,170,98,.35);padding:20px 24px;position:relative;background:rgba(205,170,98,.05)}
-.key::before{content:"KEY";position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#160f17;padding:0 12px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.4em;color:var(--gold)}
-.key p{font-size:14.5px;word-break:keep-all;margin:4px 0}
-.key b{color:var(--gold);font-weight:500}
-.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;font-family:'Gowun Batang',serif;font-size:14px}
-.flow span{border:1px solid rgba(255,255,255,.15);padding:5px 12px}
-.flow em{font-style:normal;color:var(--gold)}
-.rulers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
-.rl-card{border-left:3px solid var(--c);padding:4px 10px 4px 18px}
-.rl-head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.rl-head .hex{width:78px}
-.rl-head h4{font-family:'Song Myung',serif;font-weight:400;font-size:22px;line-height:1.2}
-.rl-head .role{font-family:'Gowun Batang',serif;font-size:12.5px;color:var(--c)}
-.row{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:13.5px;margin:7px 0;word-break:keep-all}
-.row .k{font-family:'Gowun Batang',serif;color:var(--c);font-size:12.5px;padding-top:1px}
-.meter{display:flex;align-items:center;gap:8px;margin:6px 0}
-.meter .lb{font-size:12px;color:var(--mid);width:62px;font-family:'Gowun Batang',serif}
-.meter .pips{display:flex;gap:4px}
-.meter .pips i{width:20px;height:7px;background:rgba(255,255,255,.1);transform:skewX(-20deg)}
-.meter .pips i.on{background:var(--c)}
-details.spoil{margin-top:12px;border:1px dashed rgba(255,255,255,.18);padding:8px 12px}
-details.spoil summary{cursor:pointer;font-size:12.5px;color:var(--mid);font-family:'Gowun Batang',serif;list-style:none}
-details.spoil summary::before{content:"🔒 ";}
-details.spoil[open] summary::before{content:"🔓 ";}
-details.spoil p{font-size:13.5px;margin-top:8px;word-break:keep-all;color:var(--ink)}
-.others{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
-.ot{text-align:center;font-size:13px;word-break:keep-all}
-.ot .hex{width:64px;margin:0 auto 6px}
-.ot b{display:block;font-family:'Song Myung',serif;font-weight:400;font-size:17px;color:var(--c)}
-.ot span{color:var(--mid);line-height:1.55;display:block;margin-top:4px}
-@media (max-width:640px){
-  .factions,.rulers{grid-template-columns:1fr}
-  .others{grid-template-columns:1fr 1fr}
-}
+/* factions */
+.factions{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fc{padding:22px 18px;border-right:1px solid var(--line)}
+.fc:last-child{border-right:0}
+.fc .who{font-family:'Song Myung',serif;font-size:20px;color:var(--c)}
+.fc .what{font-size:12px;color:var(--mid);font-family:'Gowun Batang',serif;margin-bottom:10px}
+.fc dl{font-size:13px;line-height:1.6}
+.fc dt{color:var(--dim);font-size:11.5px;margin-top:8px}
+.fc dd{word-break:keep-all}
+.flow{text-align:center;margin:28px 0 0;font-size:14px;word-break:keep-all}
+.flow .steps{font-family:'Gowun Batang',serif;color:var(--gold);margin-bottom:6px}
+.flow p{color:var(--mid)}
+
+.rulers{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:56px}
+.ru .top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ru .top b{font-family:'Song Myung',serif;font-weight:400;font-size:20px;display:block;line-height:1.2}
+.ru .top span{font-size:12px;color:var(--c);font-family:'Gowun Batang',serif}
+.ru p{font-size:13.5px;word-break:keep-all;margin-top:6px}
+.ru p em{font-style:normal;color:var(--c)}
+.dots{font-size:12px;color:var(--mid);margin-top:10px;letter-spacing:.04em}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dim);margin-left:4px;vertical-align:1px}
+.dots i.on{background:var(--c)}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details summary{cursor:pointer;font-size:12.5px;color:var(--mid);list-style:none;font-family:'Gowun Batang',serif}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋ "}
+details[open] summary::before{content:"－ "}
+details p{color:var(--ink)}
+
+/* relations */
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:14px;font-size:12.5px;color:var(--mid)}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:4px;margin-right:6px}
+
+footer{text-align:center;color:var(--dim);font-size:11px;margin-top:90px;font-family:Cinzel,serif;letter-spacing:.32em}
 
 @media (max-width:640px){
-  .prof,.prof.r{grid-template-columns:1fr;gap:18px}
-  .prof.r .ph{order:0}
-  .ph{width:78%;margin:0 auto}
-  .prof .txt{padding:0 4px}
-  .court{grid-template-columns:1fr}
-  .sec-title h2{font-size:27px}
-  nav.tabs{gap:18px}
+  .mains,.court,.rulers{grid-template-columns:1fr}
+  .mains{gap:40px}
+  .card .img{width:82%;margin:0 auto}
+  .factions{grid-template-columns:1fr}
+  .fc{border-right:0;border-bottom:1px solid var(--line)}
+  .fc:last-child{border-bottom:0}
+  nav button{padding:6px 12px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-<div style="height:24px"></div>
-<nav class="tabs"><a href="#profile">인물 프로필</a><a href="#houses">가문</a><a href="#politics">세력</a><a href="#relations">관계도</a></nav>
+<header><div class="en">THE NAME OF A PRINCESS</div><h1>황자비는 이름뿐</h1></header>
+<nav><button class="on" data-p="people">인물</button><button data-p="power">가문과 세력</button><button data-p="rel">관계도</button></nav>
 
-<section id="profile">
-<div class="sec-title"><div class="en">CHARACTERS</div><h2>인물 프로필</h2><i></i></div>
-
-<article class="prof" style="--c:var(--bastian)">
-  <div class="ph" style="--pos:55% 20%"><img src="ch/bastian.jpg" alt=""><div class="nm"><div class="en">BASTIAN SOLARIS</div><div class="ko">바스티앙 솔라리스</div></div></div>
-  <div class="txt"><div class="role">3황자 · 22세 · 황후 소생</div>
+<!-- 인물 -->
+<section class="panel on" id="people">
+<div class="mains">
+  <div class="card" style="--c:var(--bastian)"><div class="img" style="--pos:55% 20%"><img src="ch/bastian.jpg" alt=""></div>
+    <div class="head"><span class="serif">바스티앙 솔라리스</span><span class="tag">3황자 · 22세</span></div>
     <p>금발에 장난기 어린 푸른 눈. 다정하고 능글맞은 바람둥이로 소문났다.</p>
     <p>황후가 밀어붙인 정략결혼으로 팔린 인생. 아내는 별궁에 버려두고, 당신을 궁에서 가장 좋은 방에 들였다.</p>
     <p class="sub">당신을 조금도 의심하지 않는다. 배신만큼은 결코 용서하지 않는다.</p></div>
-</article>
-
-<article class="prof r" style="--c:var(--clovis)">
-  <div class="ph" style="--pos:50% 15%"><img src="ch/clovis.jpg" alt=""><div class="nm"><div class="en">CLOVIS SOLARIS</div><div class="ko">클로비스 솔라리스</div></div></div>
-  <div class="txt"><div class="role">황태자 · 30세 · 황후 소생</div>
+  <div class="card" style="--c:var(--clovis)"><div class="img" style="--pos:50% 15%"><img src="ch/clovis.jpg" alt=""></div>
+    <div class="head"><span class="serif">클로비스 솔라리스</span><span class="tag">황태자 · 30세</span></div>
     <p>단정한 흑발에 차가운 금안. 황실의 체면을 무엇보다 중히 여기는 원칙주의자.</p>
     <p>처형 전날 밤, 지하 감옥에서 당신을 빼내 3황자 곁에 심었다. 당신의 목숨줄을 쥔 사람.</p>
     <p class="sub">사람들 앞에서는 동생의 정부를 내쫓으려는 척한다.</p></div>
-</article>
-
-<article class="prof" style="--c:var(--marcel)">
-  <div class="ph" style="--pos:45% 20%"><img src="ch/marcel.jpg" alt=""><div class="nm"><div class="en">MARCEL SOLARIS</div><div class="ko">마르셀 솔라리스</div></div></div>
-  <div class="txt"><div class="role">2황자 · 25세 · 후궁 비올레타 소생</div>
+  <div class="card" style="--c:var(--marcel)"><div class="img" style="--pos:45% 20%"><img src="ch/marcel.jpg" alt=""></div>
+    <div class="head"><span class="serif">마르셀 솔라리스</span><span class="tag">2황자 · 25세</span></div>
     <p>붉은 머리에 웃음기 어린 붉은 눈. 형제 중 혼자 어머니를 닮았다.</p>
     <p>사교계의 총아이자 바람둥이. 동생이 아끼는 정부가 궁금하다며 일부러 다가온다.</p>
     <p class="sub">형제 중 눈치가 가장 빠르다. 당신이 감추는 것을 가장 먼저 수상하게 여긴다.</p></div>
-</article>
-
-<article class="prof r" style="--c:var(--serena)">
-  <div class="ph" style="--pos:55% 25%"><img src="ch/serena.jpg" alt=""><div class="nm"><div class="en">SERENA ASTER</div><div class="ko">세레나 아스테르</div></div></div>
-  <div class="txt"><div class="role">3황자비 · 아스테르 공작가 외동딸</div>
-    <p>은빛 머리에 차가운 회청색 눈. 완벽한 예법의 공작가 영애.</p>
+  <div class="card" style="--c:var(--serena)"><div class="img" style="--pos:55% 25%"><img src="ch/serena.jpg" alt=""></div>
+    <div class="head"><span class="serif">세레나 아스테르</span><span class="tag">3황자비</span></div>
+    <p>은빛 머리에 차가운 회청색 눈. 완벽한 예법의 아스테르 공작가 외동딸.</p>
     <p>결혼 첫날부터 버림받아 사교계의 동정을 한 몸에 받는다. 그 굴욕을 전부 당신 탓으로 돌린다.</p>
     <p class="sub">사람을 붙여 당신의 뒤를 밟고, 출신을 캐고 있다.</p></div>
-</article>
+</div>
 
-<div class="sec-title" style="margin-top:20px"><h2 style="font-size:24px">궁정의 사람들</h2></div>
+<div class="gap"></div>
+<h2>궁정의 사람들</h2><div class="lead">이야기 곳곳에서 마주칠 얼굴들</div>
 <div class="court">
-  <div class="mini" style="--c:var(--marian)"><div class="hex" style="--pos:50% 25%"><img src="ch/marian.jpg" alt=""></div><div><h3>마리안</h3><div class="role">당신의 전담 시녀</div><p>겉으로는 바스티앙의 눈과 귀. 실은 클로비스의 연락책.</p></div></div>
-  <div class="mini" style="--c:var(--aurel)"><div class="hex" style="--pos:60% 15%"><img src="ch/aurel.jpg" alt=""></div><div><h3>레오폴트 3세</h3><div class="role">황제 · 58세</div><p>병세를 숨긴 채 세 아들의 후계 다툼을 지켜본다.</p></div></div>
-  <div class="mini" style="--c:var(--eleonore)"><div class="hex" style="--pos:40% 20%"><img src="ch/eleonore.jpg" alt=""></div><div><h3>엘레오노르</h3><div class="role">황후</div><p>클로비스와 바스티앙의 어머니. 정부를 황실의 수치로 여긴다.</p></div></div>
-  <div class="mini" style="--c:var(--violetta)"><div class="hex" data-dead="1" style="--pos:50% 20%"><img src="ch/violetta.jpg" alt=""></div><div><h3>비올레타</h3><div class="role">故 후궁</div><p>남부 무희 출신. 마르셀의 어머니. 이미 세상을 떠났다.</p></div></div>
+  <div class="person" style="--c:var(--marian)"><div class="av" style="--pos:50% 25%"><img src="ch/marian.jpg" alt=""></div><div><b>마리안</b><span class="tag">전담 시녀</span><p>겉으로는 바스티앙의 눈과 귀. 실은 클로비스의 연락책.</p></div></div>
+  <div class="person" style="--c:var(--leopold)"><div class="av" style="--pos:60% 15%"><img src="ch/aurel.jpg" alt=""></div><div><b>레오폴트 3세</b><span class="tag">황제 · 58세</span><p>병세를 숨긴 채 세 아들의 후계 다툼을 지켜본다.</p></div></div>
+  <div class="person" style="--c:var(--eleonore)"><div class="av" style="--pos:40% 20%"><img src="ch/eleonore.jpg" alt=""></div><div><b>엘레오노르</b><span class="tag">황후</span><p>클로비스와 바스티앙의 어머니. 정부를 황실의 수치로 여긴다.</p></div></div>
+  <div class="person" style="--c:var(--dim)"><div class="av dead" style="--pos:50% 20%"><img src="ch/violetta.jpg" alt=""></div><div><b>비올레타</b><span class="tag">故 후궁</span><p>남부 무희 출신. 마르셀의 어머니. 이미 세상을 떠났다.</p></div></div>
 </div>
 </section>
 
-<section id="houses">
-<div class="sec-title"><div class="en">HOUSES</div><h2>가문</h2><i></i></div>
-<div class="house-h">솔라리스 황실</div>
-<svg class="chart" viewBox="0 0 860 560" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <clipPath id="hx" clipPathUnits="objectBoundingBox"><polygon points=".25,0 .75,0 1,.5 .75,1 .25,1 0,.5"/></clipPath>
-  </defs>
-  <g stroke="#cdaa62" stroke-width="1.6" fill="none" opacity=".8">
-    <line x1="215" y1="110" x2="375" y2="110"/><line x1="485" y1="110" x2="645" y2="110"/>
-    <polyline points="320,110 320,260 160,260 160,330"/><line x1="320" y1="260" x2="430" y2="260"/><line x1="430" y1="260" x2="430" y2="330"/>
-    <polyline points="540,110 540,260 700,260 700,330"/>
+<!-- 가문과 세력 -->
+<section class="panel" id="power">
+<h2>솔라리스 황실</h2><div class="lead">태양을 섬기는 금과 궁정과 사교계의 제국</div>
+<svg class="chart" viewBox="0 0 820 430" id="tree" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#c9a866" stroke-opacity=".45" stroke-width="1.2" fill="none">
+    <line x1="190" y1="80" x2="360" y2="80"/><line x1="460" y1="80" x2="630" y2="80"/>
+    <polyline points="275,80 275,210 140,210 140,270"/><polyline points="275,210 410,210 410,270"/>
+    <polyline points="545,80 545,210 680,210 680,270"/>
   </g>
-  <g id="fam"></g>
 </svg>
+<p class="note">세레나의 친정 <b style="color:var(--serena);font-weight:500">아스테르 공작가</b>는 북부 은광과 제국 은화 주조권을 쥔, 황실 다음가는 부자 가문이다. 가주는 오스발트 아스테르 공작. 황후가 공작가를 묶어 두려고 3황자와의 혼약을 밀어붙였다.</p>
 
-<div class="house-h" style="margin-top:40px">아스테르 공작가</div>
-<p class="house-note">세레나의 친정. 가주는 오스발트 아스테르 공작. 북부 은광과 제국 은화 주조권을 쥔, 황실 다음가는 부자 가문. 황후가 공작가를 묶어 두려고 3황자와의 혼약을 밀어붙였다. 세레나가 폐위되면 공작가는 황실에 등을 돌린다.</p>
-<svg class="chart" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
-  <g stroke="#cdaa62" stroke-width="1.4"><line x1="335" y1="100" x2="525" y2="100" transform="translate(0,-4)"/><line x1="335" y1="100" x2="525" y2="100" transform="translate(0,4)"/></g>
-  <text x="430" y="80" text-anchor="middle" fill="#cdaa62" font-size="15" style="font-family:'Gowun Batang',serif">정략결혼</text>
-  <g id="mar"></g>
-</svg>
-</section>
-
-<section id="politics">
-<div class="sec-title"><div class="en">FACTIONS</div><h2>황위 다툼</h2><i></i></div>
-<div class="throne"><div class="crown">THE SUN THRONE</div><h3>태양의 옥좌는 하나</h3>
-<p>병든 황제의 유언장에는 아직 이름이 없다. 세 황자 뒤로 세 개의 세력이 줄을 섰다.</p></div>
-
+<div class="gap"></div>
+<h2>황위 다툼</h2><div class="lead">병든 황제의 유언장에는 아직 이름이 없다</div>
 <div class="factions">
-  <div class="fc" style="--c:var(--clovis)"><div class="hex" style="--pos:50% 15%"><img src="ch/clovis.jpg" alt=""></div><div class="tag">CROWN PRINCE</div><h4>황태자파</h4>
-    <dl><dt>중심</dt><dd>클로비스</dd><dt>뒷배</dt><dd>황후 · 정통파 귀족 · 군부 · 법원</dd><dt>약점</dt><dd class="weak">돈줄이 약하다</dd></dl></div>
-  <div class="fc" style="--c:var(--marcel)"><div class="hex" style="--pos:45% 20%"><img src="ch/marcel.jpg" alt=""></div><div class="tag">SECOND PRINCE</div><h4>2황자파</h4>
-    <dl><dt>중심</dt><dd>마르셀</dd><dt>뒷배</dt><dd>남부 상단 · 신흥 귀족 · 사교계</dd><dt>약점</dt><dd class="weak">후궁 소생, 정통성</dd></dl></div>
-  <div class="fc" style="--c:var(--bastian)"><div class="hex" style="--pos:55% 20%"><img src="ch/bastian.jpg" alt=""></div><div class="tag">THIRD PRINCE</div><h4>3황자</h4>
-    <dl><dt>중심</dt><dd>바스티앙 <span style="color:var(--mid)">(본인은 관심 없음)</span></dd><dt>뒷배</dt><dd>아스테르 공작가 · 은광과 은화 주조권</dd><dt>약점</dt><dd class="weak">본인이 판에 들어오지 않는다</dd></dl></div>
+  <div class="fc" style="--c:var(--clovis)"><div class="who">황태자파</div><div class="what">클로비스</div>
+    <dl><dt>뒷배</dt><dd>황후, 정통파 귀족, 군부, 법원</dd><dt>약점</dt><dd>돈줄이 약하다</dd></dl></div>
+  <div class="fc" style="--c:var(--marcel)"><div class="who">2황자파</div><div class="what">마르셀</div>
+    <dl><dt>뒷배</dt><dd>남부 상단, 신흥 귀족, 사교계</dd><dt>약점</dt><dd>후궁 소생, 정통성</dd></dl></div>
+  <div class="fc" style="--c:var(--bastian)"><div class="who">3황자</div><div class="what">바스티앙 · 본인은 관심 없음</div>
+    <dl><dt>뒷배</dt><dd>아스테르 공작가의 은광과 은화</dd><dt>약점</dt><dd>본인이 판에 들어오지 않는다</dd></dl></div>
 </div>
-
-<div class="key">
-  <p>정략결혼으로 <b>아스테르 공작가의 돈</b>이 바스티앙에게 묶였다. 왕좌에 관심 없던 셋째가, 하루아침에 가장 위험한 후보가 됐다.</p>
-  <div class="flow"><span>세레나 폐위</span><em>→</em><span>아스테르가와의 끈이 끊어짐</span><em>→</em><span>바스티앙의 돈줄 차단</span></div>
-  <p>황태자가 당신에게 <b>"황자비의 자리를 빼앗으라"</b>고 명한 이유다.</p>
-</div>
+<div class="flow"><div class="steps">세레나 폐위 → 아스테르가와의 끈이 끊어짐 → 바스티앙의 돈줄 차단</div>
+  <p>황태자가 당신에게 "황자비의 자리를 빼앗으라"고 명한 이유다.</p></div>
 
 <div class="rulers">
-  <div class="rl-card" style="--c:var(--aurel)">
-    <div class="rl-head"><div class="hex" style="--pos:60% 15%"><img src="ch/aurel.jpg" alt=""></div><div><h4>레오폴트 3세</h4><div class="role">황제 · 지켜보는 자</div></div></div>
-    <div class="row"><span class="k">겉</span><span>정통인 황태자를 후계로 둔다. 공개석상에선 침묵하고 웃기만 한다.</span></div>
-    <div class="row"><span class="k">손</span><span>누구의 손도 잡지 않는다. 세 아들이 서로 물어뜯게 두고, 끝까지 살아남는 쪽을 고른다.</span></div>
-    <div class="row"><span class="k">수법</span><span>아들들에게 겹치는 일을 맡겨 시험한다. 정부를 알면서 모른 척하고, 누가 그 정부를 쓰는지 본다.</span></div>
-    <div class="meter"><span class="lb">겉 개입</span><span class="pips"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
-    <div class="meter"><span class="lb">속 개입</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-    <details class="spoil"><summary>황제의 속마음 (스포일러)</summary>
-      <p>속으로 보는 건 바스티앙이다. 자신을 닮았고, 어미의 말을 처음으로 거역한 아들. 클로비스는 원칙만 있고 사람을 품지 못한다고 여긴다.</p>
-      <p>유언장은 이미 써 두었고, 이름 칸만 비어 있다. 병세는 반년을 넘기기 어렵다.</p></details>
-  </div>
-  <div class="rl-card" style="--c:var(--eleonore)">
-    <div class="rl-head"><div class="hex" style="--pos:40% 20%"><img src="ch/eleonore.jpg" alt=""></div><div><h4>엘레오노르</h4><div class="role">황후 · 판을 짜는 자</div></div></div>
-    <div class="row"><span class="k">편</span><span>황태자파의 중심. 목표는 한 아들이 아니라 <b style="color:var(--eleonore);font-weight:500">내 핏줄이 앉는 왕좌</b>. 마르셀만은 절대 안 된다.</span></div>
-    <div class="row"><span class="k">손</span><span>아스테르 공작가. 세레나를 며느리로 들인 것도 황후의 작품이다.</span></div>
-    <div class="row"><span class="k">수법</span><span>궁정 인사와 사교계를 쥐고, 세레나의 뒤를 봐준다. 마르셀 쪽 귀족을 하나씩 끊어 낸다.</span></div>
-    <div class="row"><span class="k">당신</span><span>아스테르와의 동맹을 흔드는 존재. 가장 먼저 치워야 할 대상이다.</span></div>
-    <div class="meter"><span class="lb">개입</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-    <details class="spoil"><summary>어긋난 모자 (스포일러)</summary>
-      <p>황후는 아스테르가를 지키려 하고, 클로비스는 아스테르가를 바스티앙에게서 떼어 내려 한다. 어머니와 아들이 서로 반대로 움직이고 있지만, 황후는 아직 모른다. 당신은 그 틈에 서 있다.</p></details>
-  </div>
-</div>
-
-<div class="others">
-  <div class="ot" style="--c:var(--clovis)"><div class="hex" style="--pos:50% 15%"><img src="ch/clovis.jpg" alt=""></div><b>클로비스</b><span>아버지가 자신을 보지 않는다는 걸 어렴풋이 안다. 그래서 서두른다.</span></div>
-  <div class="ot" style="--c:var(--marcel)"><div class="hex" style="--pos:45% 20%"><img src="ch/marcel.jpg" alt=""></div><b>마르셀</b><span>왕좌엔 관심 없는 척 웃는다. 형제가 서로 무너지길 기다린다.</span></div>
-  <div class="ot" style="--c:var(--bastian)"><div class="hex" style="--pos:55% 20%"><img src="ch/bastian.jpg" alt=""></div><b>바스티앙</b><span>정말로 관심이 없다. 자기가 판 한가운데 있다는 걸 모르는 건 그뿐이다.</span></div>
-  <div class="ot" style="--c:var(--aster)"><div class="hex" style="background:linear-gradient(135deg,#3a3f48,#1b1d24);display:flex;align-items:center;justify-content:center"><span style="font-family:Cinzel,serif;color:#cfd6df;font-size:11px;letter-spacing:.18em;margin:0">ASTER</span></div><b>오스발트 아스테르</b><span>아스테르 공작. 딸이 무시당할수록 흔들린다. 세레나가 폐위되면 마르셀 쪽으로 돌아설 수 있다.</span></div>
+  <div class="ru" style="--c:var(--leopold)"><div class="top"><div class="av" style="--pos:60% 15%"><img src="ch/aurel.jpg" alt=""></div><div><b>레오폴트 3세</b><span>지켜보는 자</span></div></div>
+    <p>겉으로는 황태자를 후계로 두고 침묵한다. 누구의 손도 잡지 않고, 세 아들이 서로 물어뜯게 둔 채 끝까지 살아남는 쪽을 고른다.</p>
+    <p>정부의 존재를 알면서 모른 척한다. 누가 그 정부를 쓰는지 보고 있다.</p>
+    <div class="dots">겉 개입<i class="on"></i><i></i><i></i><i></i><i></i> &nbsp; 속 개입<i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <details><summary>황제의 속마음 (스포일러)</summary><p>속으로 보는 건 바스티앙이다. 자신을 닮았고, 어미의 말을 처음으로 거역한 아들. 유언장의 이름 칸은 아직 비어 있고, 병세는 반년을 넘기기 어렵다.</p></details></div>
+  <div class="ru" style="--c:var(--eleonore)"><div class="top"><div class="av" style="--pos:40% 20%"><img src="ch/eleonore.jpg" alt=""></div><div><b>엘레오노르</b><span>판을 짜는 자</span></div></div>
+    <p>황태자파의 중심. 목표는 한 아들이 아니라 <em>내 핏줄이 앉는 왕좌</em>. 마르셀만은 절대 안 된다.</p>
+    <p>아스테르 공작가와 손잡고 세레나를 며느리로 들였다. 당신은 그 동맹을 흔드는 존재라, 가장 먼저 치워야 할 대상이다.</p>
+    <div class="dots">개입<i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <details><summary>어긋난 모자 (스포일러)</summary><p>황후는 아스테르가를 지키려 하고, 클로비스는 떼어 내려 한다. 어머니와 아들이 반대로 움직이지만 황후는 아직 모른다. 당신은 그 틈에 서 있다.</p></details></div>
 </div>
 </section>
 
-<section id="relations">
-<div class="sec-title"><div class="en">RELATIONS</div><h2>인물 관계도</h2><i></i></div>
-<svg class="chart" viewBox="0 0 860 900" xmlns="http://www.w3.org/2000/svg" id="rel">
-  <defs>
-    <clipPath id="hx2" clipPathUnits="objectBoundingBox"><polygon points=".25,0 .75,0 1,.5 .75,1 .25,1 0,.5"/></clipPath>
-  </defs>
-</svg>
+<!-- 관계도 -->
+<section class="panel" id="rel">
+<h2>인물 관계도</h2><div class="lead">모든 시선이 당신에게 모인다</div>
+<svg class="chart" viewBox="0 0 820 760" id="relsvg" xmlns="http://www.w3.org/2000/svg"></svg>
 <div class="legend">
-  <span><b style="color:var(--clovis)">━</b> 클로비스 → 당신</span>
-  <span><b style="color:var(--bastian)">━</b> 바스티앙 ↔ 당신</span>
-  <span><b style="color:var(--serena)">━</b> 세레나 → 당신</span>
-  <span><b style="color:var(--marcel)">━</b> 마르셀 → 당신</span>
-  <span><b style="color:var(--marian)">━</b> 마리안 ↔ 당신</span>
+  <span><i style="background:var(--clovis)"></i>클로비스</span><span><i style="background:var(--bastian)"></i>바스티앙</span>
+  <span><i style="background:var(--serena)"></i>세레나</span><span><i style="background:var(--marcel)"></i>마르셀</span><span><i style="background:var(--marian)"></i>마리안</span>
 </div>
 </section>
 
@@ -282,54 +201,54 @@ details.spoil p{font-size:13.5px;margin-top:8px;word-break:keep-all;color:var(--
 </div>
 
 <script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
 const NS='http://www.w3.org/2000/svg';
-const C={bastian:'#e3b552',clovis:'#7c93d8',marcel:'#cf4a52',serena:'#9cc6dd',marian:'#c4aa82',aurel:'#e0c27a',eleonore:'#b46c94',violetta:'#d65a4e',mid:'#8f8794'};
+const C={bastian:'#e0b457',clovis:'#8299d6',marcel:'#cc5a5f',serena:'#a3c6d8',marian:'#bfa785',aurel:'#d9bf80',eleonore:'#b77897',violetta:'#6d6670',mid:'#7d7682'};
 const POS={bastian:'55% 20%',clovis:'50% 15%',marcel:'45% 20%',serena:'55% 25%',marian:'50% 25%',aurel:'60% 15%',eleonore:'40% 20%',violetta:'50% 20%'};
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-function face(g,key,cx,cy,r,name,role,clip,dead){
-  const w=r*2,h=r*1.732;
-  const fo=el('foreignObject',{x:cx-w/2,y:cy-h/2,width:w,height:h},g);
-  fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" style="width:${w}px;height:${h}px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);overflow:hidden"><img src="ch/${key}.jpg" style="width:100%;height:100%;object-fit:cover;object-position:${POS[key]};transform:scale(1.2);${dead?'filter:grayscale(1) brightness(.85)':''}"/></div>`;
-  if(name){const t=el('text',{x:cx,y:cy+h/2+28,'text-anchor':'middle',class:'nm'},g);t.textContent=name}
-  if(role){const t=el('text',{x:cx,y:cy+h/2+50,'text-anchor':'middle',class:'rl',fill:C[key]},g);t.textContent=role}
+function face(g,key,cx,cy,r,name,role,dead){
+  el('circle',{cx,cy,r:r+3,fill:'none',stroke:C[key],'stroke-opacity':.7,'stroke-width':1.2},g);
+  const fo=el('foreignObject',{x:cx-r,y:cy-r,width:r*2,height:r*2},g);
+  fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" style="width:${r*2}px;height:${r*2}px;border-radius:50%;overflow:hidden"><img src="ch/${key}.jpg" style="width:100%;height:100%;object-fit:cover;object-position:${POS[key]};${dead?'filter:grayscale(1) brightness(.8)':''}"/></div>`;
+  if(name){const t=el('text',{x:cx,y:cy+r+28,'text-anchor':'middle',fill:'#ece4d6','font-size':19,'font-family':'Song Myung, serif'},g);t.textContent=name}
+  if(role){const t=el('text',{x:cx,y:cy+r+48,'text-anchor':'middle',fill:C[key],'font-size':12,'font-family':'Gowun Batang, serif'},g);t.textContent=role}
 }
-// family
-const fam=document.getElementById('fam');
-face(fam,'eleonore',160,110,56,'엘레오노르','황후');
-face(fam,'aurel',430,110,56,'레오폴트 3세','황제');
-face(fam,'violetta',700,110,56,'비올레타','故 후궁',null,true);
-face(fam,'clovis',160,390,56,'클로비스','황태자');
-face(fam,'bastian',430,390,56,'바스티앙','3황자');
-face(fam,'marcel',700,390,56,'마르셀','2황자');
-const mar=document.getElementById('mar');
-face(mar,'bastian',270,100,56,'바스티앙','3황자');
-face(mar,'serena',590,100,56,'세레나','3황자비 · 외동딸');
+const tree=document.getElementById('tree');
+face(tree,'eleonore',140,80,44,'엘레오노르','황후');
+face(tree,'aurel',410,80,44,'레오폴트 3세','황제');
+face(tree,'violetta',680,80,44,'비올레타','故 후궁',true);
+face(tree,'clovis',140,320,44,'클로비스','황태자');
+face(tree,'bastian',410,320,44,'바스티앙','3황자');
+face(tree,'marcel',680,320,44,'마르셀','2황자');
 
-// relations
-const rel=document.getElementById('rel');
-const P={clovis:[170,130],bastian:[690,130],marcel:[170,620],serena:[690,620],marian:[430,800]},U=[430,380];
-function arrow(a,b,pa,pb,col,label,two,off){
+const rel=document.getElementById('relsvg');
+const P={clovis:[150,120],bastian:[670,120],marcel:[150,560],serena:[670,560],marian:[410,660]},U=[410,340];
+function link(a,b,ra,rb,col,label,two,off){
   const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L;
-  const x0=a[0]+ux*pa,y0=a[1]+uy*pa,x1=b[0]-ux*pb,y1=b[1]-uy*pb;
-  el('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:col,'stroke-width':2},rel);
-  const head=(xa,ya,xb,yb)=>{const an=Math.atan2(yb-ya,xb-xa),l=12;
-    el('polygon',{points:`${xb},${yb} ${xb-l*Math.cos(an-.42)},${yb-l*Math.sin(an-.42)} ${xb-l*Math.cos(an+.42)},${yb-l*Math.sin(an+.42)}`,fill:col},rel)};
+  const x0=a[0]+ux*ra,y0=a[1]+uy*ra,x1=b[0]-ux*rb,y1=b[1]-uy*rb;
+  el('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:col,'stroke-width':1.4,'stroke-opacity':.85},rel);
+  const head=(xa,ya,xb,yb)=>{const an=Math.atan2(yb-ya,xb-xa),l=9;
+    el('polygon',{points:`${xb},${yb} ${xb-l*Math.cos(an-.45)},${yb-l*Math.sin(an-.45)} ${xb-l*Math.cos(an+.45)},${yb-l*Math.sin(an+.45)}`,fill:col},rel)};
   head(x0,y0,x1,y1); if(two)head(x1,y1,x0,y0);
-  const t=el('text',{x:(x0+x1)/2+(off?off[0]:0),y:(y0+y1)/2+(off?off[1]:0),'text-anchor':'middle',fill:col,'font-size':14,'font-weight':500,
-    'paint-order':'stroke',stroke:'#140f18','stroke-width':6},rel);t.textContent=label;
+  const t=el('text',{x:(x0+x1)/2+(off?off[0]:0),y:(y0+y1)/2+(off?off[1]:0),'text-anchor':'middle',fill:col,'font-size':13,
+    'paint-order':'stroke',stroke:'#100e14','stroke-width':7,'font-family':'Gowun Batang, serif'},rel);t.textContent=label;
 }
-arrow(P.clovis,P.bastian,85,85,C.mid,'친형제 · 후계 다툼',true,[0,-12]);
-arrow(P.clovis,U,85,95,C.clovis,'밀명 · 목숨줄',false,[-18,-14]);
-arrow(U,P.bastian,95,85,C.bastian,'정부 · 속이는 사이',true,[18,-14]);
-arrow(P.bastian,P.serena,105,105,C.mid,'정략결혼 · 무시',true,[52,0]);
-arrow(P.serena,U,85,95,C.serena,'증오 · 정체 추적',false,[24,22]);
-arrow(P.marcel,U,85,95,C.marcel,'흥미 · 의심',false,[-24,22]);
-arrow(P.marian,U,80,100,C.marian,'전담 시녀 · 연락책',true,[72,0]);
-for(const k in P)face(rel,k,P[k][0],P[k][1],58,{clovis:'클로비스',bastian:'바스티앙',marcel:'마르셀',serena:'세레나',marian:'마리안'}[k],'');
-const cx=U[0],cy=U[1],r=82,h=r*1.732;
-el('polygon',{points:`${cx-r/2},${cy-h/2} ${cx+r/2},${cy-h/2} ${cx+r},${cy} ${cx+r/2},${cy+h/2} ${cx-r/2},${cy+h/2} ${cx-r},${cy}`,fill:'#221a22',stroke:'#cdaa62','stroke-width':1.6},rel);
-let t=el('text',{x:cx,y:cy-2,'text-anchor':'middle',class:'nm','font-size':30},rel);t.textContent='당신';t.setAttribute('style','font-size:32px');
-t=el('text',{x:cx,y:cy+28,'text-anchor':'middle',fill:'#cdaa62','font-size':13},rel);t.textContent='정부이자 첩자';
+link(P.clovis,P.bastian,60,60,C.mid,'친형제 · 후계 다툼',true,[0,-10]);
+link(P.clovis,U,60,74,C.clovis,'밀명 · 목숨줄',false,[-22,-10]);
+link(U,P.bastian,74,60,C.bastian,'정부 · 속이는 사이',true,[22,-10]);
+link(P.bastian,P.serena,82,82,C.mid,'정략결혼 · 무시',true,[46,0]);
+link(P.serena,U,60,74,C.serena,'증오 · 정체 추적',false,[26,22]);
+link(P.marcel,U,60,74,C.marcel,'흥미 · 의심',false,[-26,22]);
+link(P.marian,U,58,74,C.marian,'전담 시녀 · 연락책',true,[66,10]);
+for(const k in P)face(rel,k,P[k][0],P[k][1],48,{clovis:'클로비스',bastian:'바스티앙',marcel:'마르셀',serena:'세레나',marian:'마리안'}[k],'');
+el('circle',{cx:U[0],cy:U[1],r:70,fill:'#1a1520',stroke:'#c9a866','stroke-width':1.2},rel);
+el('circle',{cx:U[0],cy:U[1],r:76,fill:'none',stroke:'#c9a866','stroke-opacity':.35},rel);
+let t=el('text',{x:U[0],y:U[1]+4,'text-anchor':'middle',fill:'#ece4d6','font-size':28,'font-family':'Song Myung, serif'},rel);t.textContent='당신';
+t=el('text',{x:U[0],y:U[1]+30,'text-anchor':'middle',fill:'#c9a866','font-size':12,'font-family':'Gowun Batang, serif'},rel);t.textContent='정부이자 첩자';
 </script>
 </body>
 </html>
