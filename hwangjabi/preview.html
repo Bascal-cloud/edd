@@ -72,7 +72,7 @@ section{padding:90px 0 40px}
 .sub-h::before{content:"/";font-family:var(--en);font-weight:900;color:var(--red);font-size:26px}
 
 /* carousel cards */
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;margin:0 -22px;padding-left:22px;padding-right:22px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;scroll-padding-left:22px;margin:0 -22px;padding-left:22px;padding-right:22px}
 .rail::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(78vw,330px);scroll-snap-align:start;cursor:pointer}
 .card .pic{border-radius:14px;overflow:hidden;aspect-ratio:3/4;position:relative;background:var(--paper2);border:1px solid var(--line)}
@@ -115,7 +115,7 @@ section{padding:90px 0 40px}
 .grid>*:hover{background:#fff7ef}
 .node h4{font-family:var(--en);font-weight:900;color:var(--red);font-size:20px;line-height:1.1}
 .node .k{font-weight:800;font-size:15px;margin-top:2px}
-.node .rl{font-size:12px;font-weight:700;color:var(--c);margin-top:2px}
+.node .rr{font-size:12px;font-weight:700;color:var(--c);margin-top:2px}
 .node .face{width:86px;height:86px;border-radius:50%;overflow:hidden;margin:18px 0 0 auto;border:2px solid var(--c)}
 .node .face img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 20%);transform:scale(1.15)}
 .node.dead .face img{filter:grayscale(1)}
@@ -186,7 +186,7 @@ footer p{color:var(--mid);font-size:12px;margin-top:14px;font-weight:600}
 @media(max-width:720px){
   .g3{grid-template-columns:1fr 1fr 1fr}
   .grid>*{padding:14px 10px}
-  .node h4{font-size:13px}.node .k{font-size:12.5px}.node .rl{font-size:10.5px}
+  .node h4{font-size:13px}.node .k{font-size:12.5px}.node .rr{font-size:10.5px}
   .node .face{width:58px;height:58px;margin:12px auto 0}
   .fgrid{grid-template-columns:1fr!important}
   .fgrid>*{border-right:0!important;border-bottom:1px solid var(--red)!important;padding:20px!important}
@@ -341,7 +341,7 @@ document.querySelectorAll('.arrows').forEach(a=>{const r=document.getElementById
  b1.onclick=()=>r.scrollBy({left:-r.clientWidth*.8,behavior:'smooth'});b2.onclick=()=>r.scrollBy({left:r.clientWidth*.8,behavior:'smooth'});
  r.addEventListener('scroll',st);st()});
 
-const node=(k,name,rl)=>`<div class="node${D[k].dead?' dead':''}" style="--c:var(${D[k].c})"><h4>${D[k].en}</h4><div class="k">${name}</div><div class="rl">${rl}</div><div class="face">${img(k)}</div></div>`;
+const node=(k,name,rl)=>`<div class="node${D[k].dead?' dead':''}" style="--c:var(${D[k].c})"><h4>${D[k].en}</h4><div class="k">${name}</div><div class="rr">${rl}</div><div class="face">${img(k)}</div></div>`;
 g1.innerHTML=node('eleonore','엘레오노르','황후')+node('aurel','레오폴트 3세','황제')+node('violetta','비올레타','故 후궁');
 g2.innerHTML=node('clovis','클로비스','황태자 · 황후 소생')+node('bastian','바스티앙','3황자 · 황후 소생')+node('marcel','마르셀','2황자 · 후궁 소생');
 wed.innerHTML=`<div class="p" style="--c:var(--bastian)"><div class="face">${img('bastian')}</div><b>바스티앙</b><small>3황자</small></div>
