@@ -106,11 +106,41 @@ footer{text-align:center;color:var(--dim);font-size:11px;margin-top:90px;font-fa
   .fc:last-child{border-bottom:0}
   nav button{padding:6px 12px}
 }
+
+/* ---- richer layer ---- */
+body{background:
+  radial-gradient(900px 520px at 50% -120px,rgba(122,38,52,.38),transparent 70%),
+  radial-gradient(700px 500px at 100% 40%,rgba(201,168,102,.06),transparent 70%),
+  radial-gradient(800px 600px at 0% 75%,rgba(70,60,120,.12),transparent 70%),
+  #100e14;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 4 L36 28 L60 32 L36 36 L32 60 L28 36 L4 32 L28 28Z' fill='none' stroke='%23c9a866' stroke-width='.8'/%3E%3C/svg%3E");background-size:64px}
+.wrap{position:relative;z-index:1}
+header{position:relative}
+header .sun{display:block;width:120px;height:120px;margin:0 auto -78px;opacity:.55}
+header h1{position:relative;text-shadow:0 0 28px rgba(201,168,102,.25)}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px auto 0;color:var(--gold)}
+.orn::before,.orn::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.orn i{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold)}
+h2{color:#f3e9d6}
+h2 + .lead{margin-top:2px}
+.card .img{border:1px solid rgba(201,168,102,.55);box-shadow:0 0 0 6px rgba(16,14,20,1),0 0 0 7px rgba(201,168,102,.25),0 18px 50px -10px color-mix(in srgb,var(--c) 45%,transparent)}
+.card .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(16,14,20,.55));pointer-events:none}
+.card .head{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,var(--c),rgba(201,168,102,.15)) 1}
+.card .head .serif{color:#fff}
+.av{border:1px solid rgba(201,168,102,.6);box-shadow:0 0 0 3px rgba(16,14,20,1),0 0 0 4px color-mix(in srgb,var(--c) 55%,transparent)}
+.factions{border-top:0;border-bottom:0;gap:14px;display:grid}
+.fc{border:1px solid rgba(201,168,102,.18)!important;border-top:2px solid var(--c)!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,transparent),rgba(255,255,255,.01) 70%)}
+.flow .steps{display:inline-block;padding:8px 18px;border:1px solid rgba(201,168,102,.35);background:rgba(201,168,102,.06)}
+.ru{padding:20px 20px 16px;border:1px solid rgba(201,168,102,.15);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,transparent),transparent 60%)}
+nav{background:rgba(16,14,20,.88)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="en">THE NAME OF A PRINCESS</div><h1>황자비는 이름뿐</h1></header>
+<header><svg class="sun" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><g stroke="#c9a866" fill="none"><circle cx="60" cy="60" r="18" stroke-width="1"/><circle cx="60" cy="60" r="24" stroke-width=".5"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(0 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(15 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(30 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(45 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(60 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(75 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(90 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(105 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(120 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(135 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(150 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(165 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(180 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(195 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(210 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(225 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(240 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(255 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(270 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(285 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(300 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(315 60 60)"/><line x1="60" y1="30" x2="60" y2="8" stroke-width="1" transform="rotate(330 60 60)"/><line x1="60" y1="36" x2="60" y2="20" stroke-width="0.6" transform="rotate(345 60 60)"/></g></svg><div class="en">THE NAME OF A PRINCESS</div><h1>황자비는 이름뿐</h1><div class="orn"><i></i></div></header>
 <nav><button class="on" data-p="people">인물</button><button data-p="power">가문과 세력</button><button data-p="rel">관계도</button></nav>
 
 <!-- 인물 -->
@@ -139,7 +169,7 @@ footer{text-align:center;color:var(--dim);font-size:11px;margin-top:90px;font-fa
 </div>
 
 <div class="gap"></div>
-<h2>궁정의 사람들</h2><div class="lead">이야기 곳곳에서 마주칠 얼굴들</div>
+<h2>궁정의 사람들</h2><div class="orn" style="margin:2px auto 8px"><i></i></div><div class="lead">이야기 곳곳에서 마주칠 얼굴들</div>
 <div class="court">
   <div class="person" style="--c:var(--marian)"><div class="av" style="--pos:50% 25%"><img src="ch/marian.jpg" alt=""></div><div><b>마리안</b><span class="tag">전담 시녀</span><p>겉으로는 바스티앙의 눈과 귀. 실은 클로비스의 연락책.</p></div></div>
   <div class="person" style="--c:var(--leopold)"><div class="av" style="--pos:60% 15%"><img src="ch/aurel.jpg" alt=""></div><div><b>레오폴트 3세</b><span class="tag">황제 · 58세</span><p>병세를 숨긴 채 세 아들의 후계 다툼을 지켜본다.</p></div></div>
@@ -150,7 +180,7 @@ footer{text-align:center;color:var(--dim);font-size:11px;margin-top:90px;font-fa
 
 <!-- 가문과 세력 -->
 <section class="panel" id="power">
-<h2>솔라리스 황실</h2><div class="lead">태양을 섬기는 금과 궁정과 사교계의 제국</div>
+<h2>솔라리스 황실</h2><div class="orn" style="margin:2px auto 8px"><i></i></div><div class="lead">태양을 섬기는 금과 궁정과 사교계의 제국</div>
 <svg class="chart" viewBox="0 0 820 430" id="tree" xmlns="http://www.w3.org/2000/svg">
   <g stroke="#c9a866" stroke-opacity=".45" stroke-width="1.2" fill="none">
     <line x1="190" y1="80" x2="360" y2="80"/><line x1="460" y1="80" x2="630" y2="80"/>
@@ -161,7 +191,7 @@ footer{text-align:center;color:var(--dim);font-size:11px;margin-top:90px;font-fa
 <p class="note">세레나의 친정 <b style="color:var(--serena);font-weight:500">아스테르 공작가</b>는 북부 은광과 제국 은화 주조권을 쥔, 황실 다음가는 부자 가문이다. 가주는 오스발트 아스테르 공작. 황후가 공작가를 묶어 두려고 3황자와의 혼약을 밀어붙였다.</p>
 
 <div class="gap"></div>
-<h2>황위 다툼</h2><div class="lead">병든 황제의 유언장에는 아직 이름이 없다</div>
+<h2>황위 다툼</h2><div class="orn" style="margin:2px auto 8px"><i></i></div><div class="lead">병든 황제의 유언장에는 아직 이름이 없다</div>
 <div class="factions">
   <div class="fc" style="--c:var(--clovis)"><div class="who">황태자파</div><div class="what">클로비스</div>
     <dl><dt>뒷배</dt><dd>황후, 정통파 귀족, 군부, 법원</dd><dt>약점</dt><dd>돈줄이 약하다</dd></dl></div>
@@ -189,7 +219,7 @@ footer{text-align:center;color:var(--dim);font-size:11px;margin-top:90px;font-fa
 
 <!-- 관계도 -->
 <section class="panel" id="rel">
-<h2>인물 관계도</h2><div class="lead">모든 시선이 당신에게 모인다</div>
+<h2>인물 관계도</h2><div class="orn" style="margin:2px auto 8px"><i></i></div><div class="lead">모든 시선이 당신에게 모인다</div>
 <svg class="chart" viewBox="0 0 820 760" id="relsvg" xmlns="http://www.w3.org/2000/svg"></svg>
 <div class="legend">
   <span><i style="background:var(--clovis)"></i>클로비스</span><span><i style="background:var(--bastian)"></i>바스티앙</span>
