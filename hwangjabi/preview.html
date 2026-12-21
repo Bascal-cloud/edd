@@ -23,8 +23,10 @@ img{display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
 /* intro curtain */
-#curtain{position:fixed;inset:0;z-index:50;background:var(--red);display:flex;align-items:center;justify-content:center;
+#curtain{position:fixed;inset:0;z-index:50;background:#0d0b0c;display:flex;align-items:center;justify-content:center;
   animation:lift .9s cubic-bezier(.7,0,.2,1) 1.5s forwards}
+#curtain img{width:min(320px,62vw);animation:fadein 1s ease both}
+@keyframes fadein{from{opacity:0;transform:scale(.96)}}
 #curtain b{font-family:'Song Myung',serif;font-weight:400;color:var(--on);font-size:clamp(34px,9vw,76px);letter-spacing:-.02em;position:relative;overflow:hidden;display:inline-block}
 #curtain b span{display:inline-block;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
 #curtain b i{position:absolute;left:-4%;right:-4%;top:52%;height:.09em;background:var(--on);transform:scaleX(0);transform-origin:left;animation:strike .5s ease-out .8s forwards}
@@ -33,9 +35,8 @@ img{display:block}
 @keyframes lift{to{transform:translateY(-100%)}}
 
 /* fixed logo + menu */
-.logo{position:fixed;top:18px;left:18px;z-index:30;width:46px;height:46px;background:var(--red);color:var(--on);
-  display:flex;align-items:center;justify-content:center;font-family:'Song Myung',serif;font-weight:400;font-size:20px;text-decoration:none;letter-spacing:-.04em}
-.logo span{font-family:var(--en);font-weight:700;color:var(--gold);margin-left:1px}
+.logo{position:fixed;top:12px;left:16px;z-index:30;display:block}
+.logo img{height:52px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
 .menu-btn{position:fixed;top:18px;right:18px;z-index:31;width:48px;height:48px;border-radius:50%;background:var(--red);border:0;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .menu-btn i{display:block;width:20px;height:2px;background:var(--on);transition:.3s}
@@ -50,7 +51,9 @@ body.open .overlay{clip-path:circle(150% at calc(100% - 42px) 42px)}
 .overlay a:hover{-webkit-text-stroke:2px var(--on);color:transparent}
 
 /* hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px;position:relative}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 0 80px;position:relative}
+.hero-logo{width:min(560px,82vw);height:auto}
+.hero .tag{margin-top:30px;color:var(--mid);font-family:var(--kr);font-size:16px;max-width:440px}
 .big{font-family:var(--en);font-weight:700;color:var(--red);letter-spacing:.01em;line-height:1;font-size:clamp(40px,9.6vw,118px)}
 .big .o{color:var(--gold);font-weight:500}
 .big .r{display:block;text-align:right}
@@ -61,7 +64,7 @@ body.open .overlay{clip-path:circle(150% at calc(100% - 42px) 42px)}
 .hero .kr h1 em{font-style:normal;position:relative}
 .hero .kr h1 em::after{content:"";position:absolute;left:-2px;right:-2px;top:54%;height:3px;background:var(--red);transform:rotate(-6deg)}
 .hero .kr p{color:var(--mid);font-size:15px;max-width:420px}
-.scroll{position:absolute;bottom:26px;left:0;font-family:var(--en);font-weight:500;font-size:12px;letter-spacing:.3em;color:var(--red)}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--en);font-weight:500;font-size:12px;letter-spacing:.3em;color:var(--red)}
 
 /* section heads */
 section{padding:90px 0 40px}
@@ -179,7 +182,7 @@ details p{font-size:14px;margin-top:8px}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .legend span{font-size:13px;font-weight:700;border-radius:99px;padding:4px 12px;border:1.5px solid currentColor}
 
-footer{padding:90px 0 70px;text-align:center}
+footer{padding:40px 0}
 footer a{display:inline-block;font-family:var(--en);font-weight:700;letter-spacing:.06em;font-size:clamp(26px,5.5vw,42px);color:var(--on);background:var(--red);border-radius:99px;padding:6px 34px 10px;text-decoration:none;letter-spacing:-.01em}
 footer p{color:var(--mid);font-size:12px;margin-top:14px;font-weight:600}
 
@@ -200,8 +203,8 @@ footer p{color:var(--mid);font-size:12px;margin-top:14px;font-weight:600}
 </style>
 </head>
 <body>
-<div id="curtain"><b><span>황자비<i></i></span></b></div>
-<a class="logo" href="#top">황<span>/</span></a>
+<div id="curtain"><img src="logo.png" alt="황자비는 이름뿐"></div>
+<a class="logo" href="#top"><img src="logo.png" alt="황자비는 이름뿐"></a>
 <button class="menu-btn" aria-label="메뉴" onclick="document.body.classList.toggle('open')"><i></i><i></i><i></i></button>
 <nav class="overlay" onclick="if(event.target.closest('a'))document.body.classList.remove('open')">
   <a href="#characters">CHARACTERS <small>인물</small></a>
@@ -213,11 +216,8 @@ footer p{color:var(--mid);font-size:12px;margin-top:14px;font-weight:600}
 <div class="wrap" id="top">
 
 <header class="hero">
-  <div class="big">THE<br><span class="s">PRINCESS</span><span class="r"><span class="o">IN NAME</span></span><span class="r">ONLY</span></div>
-  <div class="kr">
-    <h1><em>황자비</em>는 이름뿐</h1>
-    <p>솔라리스 제국, 3황자궁. 황자비의 자리를 빼앗은 정부, 그리고 아무도 모르는 첩자. 그게 당신이다.</p>
-  </div>
+  <img class="hero-logo" src="logo.png" alt="황자비는 이름뿐">
+  <p class="tag">솔라리스 제국, 3황자궁. 황자비의 자리를 빼앗은 정부, 그리고 아무도 모르는 첩자. 그게 당신이다.</p>
   <div class="scroll">SCROLL ↓</div>
 </header>
 
@@ -297,7 +297,7 @@ footer p{color:var(--mid);font-size:12px;margin-top:14px;font-weight:600}
   <div class="legend" id="legend"></div>
 </section>
 
-<footer><a href="#top">BASCAL</a><p>황자비는 이름뿐 · 솔라리스 제국</p></footer>
+<footer></footer>
 </div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="sheet" id="sheet"></div></div>
