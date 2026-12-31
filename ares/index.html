@@ -40,6 +40,25 @@ footer{margin-top:90px;padding:0 24px 60px;text-align:center;color:var(--sub);fo
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .big>a:nth-child(5) .en{font-size:clamp(40px,7.2vw,76px)}
 @media(max-width:700px){.big>a:nth-child(5) .en{font-size:min(13vw,60px)}}
+
+.two{gap:0 60px}.two li{padding:0 0 20px}
+.pill{display:table;padding:5px 17px 6px;border-radius:99px;font-weight:700;font-size:17px;line-height:1.5;margin-bottom:7px;background:var(--red);color:#fff}
+section+section .pill{background:#f3e3da;color:#5e100a}
+.ar{position:fixed;z-index:6;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;background:#1d1110e6;border:1px solid #7a2a22;display:grid;place-items:center;transition:background .2s}
+.ar:hover{background:var(--red)}.ar svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ar.l{left:max(18px,calc(50% - 606px))}.ar.r{right:max(18px,calc(50% - 606px))}
+.pg{padding:0 92px}nav .w.pg{padding:0 92px}
+.pn{display:flex;justify-content:space-between;gap:20px;margin-top:80px;padding-top:26px;border-top:1px solid #4a221d}
+.pn a{display:flex;align-items:center;gap:14px}.pn a:last-child{flex-direction:row-reverse;text-align:right}.pn img{width:64px;height:64px;border-radius:50%;object-fit:cover}.pn b{display:block;font-size:20px;line-height:1.4}.pn i{font-style:normal;color:var(--sub);font-size:15px}.pn a:hover b{color:var(--ro)}
+@media(max-width:700px){.pg,nav .w.pg{padding:0 20px}.ar{position:absolute;top:calc(20px + 26px + 45px + (100vw - 52px)/2);width:48px;height:48px;margin-top:-24px}.ar.l{left:8px}.ar.r{right:8px}.pn{margin-top:56px}.pn img{width:54px;height:54px}.pn b{font-size:18px}}
+::view-transition-group(*){animation-duration:.52s;animation-timing-function:cubic-bezier(.3,.75,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.36s}
+::view-transition-old(pic),::view-transition-new(pic){height:100%;width:100%;object-fit:cover;object-position:50% 20%}
+html:not([data-d]) .one .en{view-transition-name:en}
+@keyframes oL{to{transform:translateX(-70px);opacity:0}}@keyframes oR{to{transform:translateX(70px);opacity:0}}@keyframes iL{from{transform:translateX(-70px);opacity:0}}@keyframes iR{from{transform:translateX(70px);opacity:0}}
+::view-transition-old(sheet){animation:.2s ease-in both oL}::view-transition-new(sheet){animation:.38s .14s cubic-bezier(.2,.7,.2,1) both iR}
+html[data-d=prev]::view-transition-old(sheet){animation-name:oR}html[data-d=prev]::view-transition-new(sheet){animation-name:iL}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body><div id="app"></div>
@@ -85,11 +104,40 @@ dionysos:{en:'DIONYSOS',n:'디오니소스',r:'포도주의 신',g:3,l:'당신�
 };
 const G=['주요 인물','이오네의 가족','신전 사람들','가까운 신들'],K=Object.keys(C),im=(k,s)=>`img/${C[k].im||k}${s?'_s':''}.jpg`,app=document.getElementById('app');
 const foot='<footer>원작 신화와 다른 작가 피셜이 듬뿍 들어간 작품이에요.<br>신화와 달라도 너그럽게, 즐겁게 즐겨 주세요!</footer>';
+const T={
+ares:[['낙천적','승부욕','장난기','퉁명스러운 걱정'],['전리품 선물','거짓말 못함','전직 바람둥이','꽃잎 묻은 갑옷']],
+ione:[['작은 목소리','돌려 말하기','애정 결핍','조심스러움'],['옷깃 움켜쥐기','당황하면 빨라지는 말','단둘이 있을 때','갑작스러운 병']],
+theron:[['투덜이 충신','한숨','진지한 핑계'],['식은땀','비밀을 아는 사람','떠나보낸 아내']],
+linos:[['온화함','먼저 챙기는 다정함','차가운 예의'],['금지된 짝사랑','아레스를 싫어함']],
+you:[['당신이 정한다'],['사랑을 보는 눈','나만 모르는 사랑','통하지 않는 사과','선택은 당신의 것']],
+melia:[['체면','자기애'],['딸은 두 명','“그 애”']],
+kallirhoe:[['넘치는 자신감','공주 대접'],['막내 부리기']],
+nesaia:[['직설적','질투'],['이해할 수 없는 일']],
+eudora:[['엄격함','할 말은 하는 성격'],['아레스도 조심하는 사람']],
+myrte:[['수다쟁이','숨기지 못하는 표정'],['숲의 소식통']],
+nikon:[['겁쟁이','가벼운 입'],['비밀 누설 담당']],
+kleon:[['책임감'],['황금사과 수색']],irene:[['책임감'],['황금사과 수색']],
+eros:[['장난꾸러기'],['쏘지 않은 화살']],
+hermes:[['능글맞음'],['가벼운 추파']],
+hephaistos:[['과묵함','정중함'],['불편한 다리','갑옷을 만든 손']],
+dionysos:[['나른함'],['말 대신 술 한 잔']]};
 const pic=k=>`<span class="ph"><img src="${im(k)}" alt=""></span>`,en=k=>`<span class="en" aria-hidden="true">${C[k].en}</span>`;
 const npc=(k,t)=>`<a href="#${k}">${pic(k)}<b class="ko">${C[k].n}</b><span class="ro">${t||C[k].r}</span></a>`;
 function home(){app.innerHTML=`<main class="w"><header><h1>전쟁의 신이 처음으로 사랑을 말했다.</h1><p class="sub">내가 아닌 다른 여자에게.</p></header>`+G.map((t,g)=>{const l=K.filter(k=>C[k].g==g);return g?`<h2>${t}</h2><div class="npc">${l.map(k=>npc(k)).join('')}</div>`:`<div class="big" style="margin-top:30px">${l.map(k=>`<a href="#${k}">${pic(k)}<span class="t">${en(k)}<b class="ko">${C[k].n}</b><span class="ro">${C[k].r}</span><p>${C[k].l}</p></span></a>`).join('')}</div>`}).join('')+'</main>'+foot;document.title='전쟁의 신이 처음으로 사랑을 말했다 | 등장인물'}
-function page(k){const c=C[k],i=K.indexOf(k),p=K[(i+K.length-1)%K.length],n=K[(i+1)%K.length],ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,L=c.en.length;
-app.innerHTML=`<nav><div class="w"><a href="#">전체 인물</a><span><a href="#${p}" aria-label="이전 인물 ${C[p].n}">‹ ${C[p].n}</a><a href="#${n}" aria-label="다음 인물 ${C[n].n}">${C[n].n} ›</a></span></div></nav><main class="w"><div class="one" style="--z:min(${Math.min(120,Math.floor(720/L))}px,${Math.min(11.5,70/L).toFixed(1)}vw);--m:min(${Math.min(22,112/L).toFixed(1)}vw,110px)">${pic(k)}<div class="t">${en(k).replace('<span','<div').replace('</span','</div')}<h1 class="ko">${c.n}</h1><span class="ro">${c.r}</span><p class="lead">${c.l}</p>${c.q?`<p class="q">${c.q}</p>`:''}<dl>${c.d.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div></div><div class="two"><section><h2>성격</h2>${ul(c.p)}</section><section><h2>특이사항</h2>${ul(c.s)}</section></div><h2>관계</h2><div class="npc">${c.c.map(x=>npc(x[0],x[1])).join('')}</div></main>`+foot;document.title=c.n+' | 전쟁의 신이 처음으로 사랑을 말했다'}
-function go(){const k=location.hash.slice(1);C[k]?page(k):home();scrollTo(0,0)}
-addEventListener('hashchange',go);go();
+function page(k){const c=C[k],i=K.indexOf(k),p=K[(i+K.length-1)%K.length],n=K[(i+1)%K.length],ul=(a,t)=>`<ul>${a.map((x,j)=>`<li><span class="pill">${T[k][t][j]}</span>${x}</li>`).join('')}</ul>`,arw=(q,c,d,l)=>`<a class="ar ${c}" data-d="${d}" href="#${q}" aria-label="${l} 인물 ${C[q].n}"><svg viewBox="0 0 24 24"><path d="${c=='l'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg></a>`,L=c.en.length;
+app.innerHTML=`${arw(p,"l","prev","이전")}${arw(n,"r","next","다음")}<nav><div class="w pg"><a href="#">‹ 전체 인물</a></div></nav><main class="w pg"><div class="one" style="--z:min(${Math.min(120,Math.floor(720/L))}px,${Math.min(11.5,70/L).toFixed(1)}vw);--m:min(${Math.min(22,112/L).toFixed(1)}vw,110px)">${pic(k)}<div class="t">${en(k).replace('<span','<div').replace('</span','</div')}<h1 class="ko">${c.n}</h1><span class="ro">${c.r}</span><p class="lead">${c.l}</p>${c.q?`<p class="q">${c.q}</p>`:''}<dl>${c.d.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div></div><div class="two"><section><h2>성격</h2>${ul(c.p,0)}</section><section><h2>특이사항</h2>${ul(c.s,1)}</section></div><h2>관계</h2><div class="npc">${c.c.map(x=>npc(x[0],x[1])).join('')}</div><div class="pn"><a data-d="prev" href="#${p}"><img src="${im(p,1)}" alt=""><span><i>이전 인물</i><b>${C[p].n}</b></span></a><a data-d="next" href="#${n}"><img src="${im(n,1)}" alt=""><span><i>다음 인물</i><b>${C[n].n}</b></span></a></div></main>`+foot;document.title=c.n+' | 전쟁의 신이 처음으로 사랑을 말했다'}
+let want,cur=null,homeY=0,hit=null,dir=null;
+const draw=k=>{k?page(k):home();cur=k;scrollTo(0,k?0:homeY);if(k){const i=K.indexOf(k);[1,K.length-1].forEach(d=>{new Image().src=im(K[(i+d)%K.length])})}};
+const cardOf=k=>k&&app.querySelector(`main a[href="#${k}"] .ph`);
+function go(){const h=location.hash.slice(1),k=C[h]?h:null,from=cur,d=dir,el=hit;if(k===want)return;want=k;dir=hit=null;
+if(!document.startViewTransition||!app.innerHTML||matchMedia('(prefers-reduced-motion:reduce)').matches)return draw(k);
+const R=document.documentElement;let a,b;if(d){R.dataset.d=d;a=app.querySelector('main');if(a)a.style.viewTransitionName='sheet'}else{delete R.dataset.d;a=el||(from?app.querySelector('.one .ph'):cardOf(k));if(a)a.style.viewTransitionName='pic'}
+const t=document.startViewTransition(async()=>{draw(k);b=d?app.querySelector('main'):k?app.querySelector('.one .ph'):cardOf(from);if(b){b.style.viewTransitionName=d?'sheet':'pic';const g=b.querySelector('img');if(g)await Promise.race([g.decode().catch(()=>{}),new Promise(r=>setTimeout(r,500))])}});
+t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{if(b)b.style.viewTransitionName=''})}
+app.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(!cur)homeY=scrollY;dir=a.dataset.d||null;hit=a.querySelector('.ph');if(a.getAttribute('href')=='#'){e.preventDefault();history.pushState(null,'',location.pathname+location.search);go()}});
+const step=d=>{const a=app.querySelector(`.ar[data-d=${d}]`);if(a)a.click()};
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')step('prev');if(e.key=='ArrowRight')step('next');if(e.key=='Escape'&&cur)app.querySelector('nav a').click()});
+let sx=0,sy=0;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(e.changedTouches.length==1&&Math.abs(x)>70&&Math.abs(x)>2*Math.abs(y))step(x>0?'prev':'next')},{passive:true});
+history.scrollRestoration='manual';addEventListener('popstate',go);addEventListener('hashchange',go);go();
 </script></body></html>
