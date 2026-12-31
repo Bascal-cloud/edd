@@ -70,6 +70,7 @@ html[data-d=prev]::view-transition-old(sheet){animation-name:oR}html[data-d=prev
 .play{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:14px 30px 15px;background:var(--red);color:#fff;font-size:20px;font-weight:700;line-height:1.4;transition:background .2s}.play:hover{background:#d8281c}.play svg{width:16px;height:18px;fill:#fff}
 @media(min-width:701px) and (max-width:1150px){.bn .man{right:-15vw}.bn .a{width:50%}.bn .k{width:61%}}
 @media(max-width:700px){.bn{height:auto}.bn .man{left:0;right:0;width:100%;height:auto;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}.bn:after{background:linear-gradient(transparent 40vw,#0e0909 108vw)}.bn .w{padding-top:68vw;padding-bottom:30px;align-items:center;text-align:center}.bn .a{width:88%;margin:0 auto}.bn .k{width:calc(100% + 24px);margin:14px -12px 0}.bn .sub{margin:8px 0 0}.play{width:100%;justify-content:center;margin-top:22px}}
+.cr{margin-top:44px;padding-top:32px;border-top:1px solid #3a1c18;font-size:14px;line-height:1.7}.cr img{display:block;height:24px;width:auto;margin:0 auto 14px;opacity:.9}
 </style>
 </head>
 <body><div id="app"></div>
@@ -114,7 +115,7 @@ hephaistos:{en:'HEPHAISTOS',n:'헤파이스토스',r:'대장장이 신',g:3,l:'�
 dionysos:{en:'DIONYSOS',n:'디오니소스',r:'포도주의 신',g:3,l:'당신이 속상한 날이면 술을 들고 찾아온다.',d:[['나이','겉모습 27살']],p:['나른하다. 편한 반말을 쓴다.'],s:['위로하는 말 대신 잔을 채워 준다.'],c:[['you','술친구인 여신.']]}
 };
 const G=['주요 인물','이오네의 가족','신전 사람들','가까운 신들'],K=Object.keys(C),im=(k,s)=>`img/${C[k].im||k}${s?'_s':''}.jpg`,app=document.getElementById('app');
-const foot='<footer>원작 신화와 다른 작가 피셜이 듬뿍 들어간 작품이에요.<br>신화와 달라도 너그럽게, 즐겁게 즐겨 주세요!</footer>';
+const foot='<footer>원작 신화와 다른 작가 피셜이 듬뿍 들어간 작품이에요.<br>신화와 달라도 너그럽게, 즐겁게 즐겨 주세요!<div class="cr"><img src="img/bascal.png" alt="BASCAL"><p>© 2027 BASCAL. All rights reserved.</p><p>이 사이트의 이미지와 글, 설정을 허락 없이 복제, 배포, 수정하거나 AI 학습에 사용할 수 없습니다.</p></div></footer>';
 const PLAY='https://crack.wrtn.ai/detail/6b3650fd65d1693eea5f6c9f';
 const T={
 ares:[['낙천적','승부욕','장난기','퉁명스러운 걱정'],['전리품 선물','거짓말 못함','전직 바람둥이','꽃잎 묻은 갑옷']],
