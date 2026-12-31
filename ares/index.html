@@ -6,42 +6,40 @@
 <meta property="og:title" content="전쟁의 신이 처음으로 사랑을 말했다"><meta property="og:description" content="내가 아닌 다른 여자에게."><meta property="og:image" content="https://bascal-cloud.github.io/edd/ares/img/ares.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel/700.css">
 <style>
-:root{--bg:#120c0b;--tx:#f5ece2;--sub:#cdb9ab;--gold:#d9ae62;--gold2:#fbe6b0;--c:#5c130e;--c2:#2a0a08;color-scheme:dark}
-*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font-family:'Gowun Batang',serif;word-break:keep-all;line-height:1.7;font-size:17px}
-a{color:inherit;text-decoration:none}ul{list-style:none;padding:0}
-.w{max-width:1080px;margin:0 auto;padding:0 20px}
-.g0{--c:#6a1710;--c2:#2b0a08}.g1{--c:#24452f;--c2:#0f2017}.g2{--c:#5b4526;--c2:#271c10}.g3{--c:#243a63;--c2:#0f1930}
-header{text-align:center;padding:64px 20px 10px}
-h1{font-size:clamp(28px,5.6vw,46px);line-height:1.35;text-wrap:balance}.sub{margin-top:12px;color:#ff9583;font-size:clamp(17px,2.6vw,21px)}
-h2{text-align:center;font-size:23px;margin:62px 0 24px;color:var(--gold2)}
-.deck{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
-.deck>a{width:190px;transition:transform .25s}.deck>a>.k{height:100%}
-.deck>a:hover{transform:translateY(-8px)}.deck>a:focus-visible,.rel a:focus-visible,nav a:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
-.k{position:relative;display:block;padding:9px;border-radius:14px;background:linear-gradient(150deg,#fbe6b0,#a87530 28%,#f0cd85 52%,#8a5b22 76%,#f3d795);box-shadow:0 14px 34px #000a}
-.k .in{position:relative;display:flex;flex-direction:column;height:100%;border-radius:7px;overflow:hidden;background:linear-gradient(var(--c),var(--c2));border:2px solid #1a0f0a}
-.k .pic{position:relative;margin:9px 9px 0;aspect-ratio:4/5;border:1px solid var(--gold);overflow:hidden}
-.k .pic img{display:block;width:100%;height:100%;object-fit:cover}
-.k .no{position:absolute;top:0;left:50%;transform:translateX(-50%);min-width:46px;text-align:center;padding:2px 12px 4px;background:var(--c2);border:1px solid var(--gold);border-top:0;color:var(--gold2);font:700 15px/1.3 Cinzel,serif}
-.k .pl{position:relative;flex:1;text-align:center;padding:12px 10px 15px}
-.k .pl b{display:block;font-size:25px;line-height:1.3}.k .pl em{display:block;font:700 12px/1.5 Cinzel,serif;color:var(--gold)}
-.k .pl i{display:block;font-style:normal;font-size:14.5px;line-height:1.45;color:#ead9ca;margin-top:5px}
-nav{position:sticky;top:0;z-index:5;background:#120c0bf2}nav .w{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:16px}nav a{padding:10px 0;color:var(--sub)}nav a:hover{color:var(--gold2)}nav span a{margin-left:22px}
-.open{display:grid;gap:22px;padding-top:18px}
-.open .one{max-width:420px;width:100%;margin:0 auto;animation:turn .6s cubic-bezier(.2,.7,.2,1) both}
-.open .one .pl b{font-size:38px}.open .one .pl em{font-size:16px}.open .one .pl i{font-size:17px}.open .one .no{font-size:19px;min-width:62px}
-@keyframes turn{from{transform:perspective(1200px) rotateY(70deg);opacity:0}to{transform:none;opacity:1}}
-.txt .in{padding:26px 22px 28px}.txt .in:after{content:'';position:absolute;inset:8px;border:1px solid #d9ae6266;pointer-events:none;border-radius:3px}
-.lead{font-size:19px;line-height:1.65}.q{margin-top:14px;font-size:19px;color:var(--gold2)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin-top:18px;font-size:16px}dt{color:var(--gold)}
-h3{font-size:19px;color:var(--gold2);margin:26px 0 8px;padding-bottom:7px;border-bottom:1px solid #d9ae6288}
-.txt li{padding:6px 0}
-.rel{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}.rel a{width:158px;transition:transform .25s}.rel a:hover{transform:translateY(-6px)}
-.rel .k{padding:6px;border-radius:10px}.rel .pic{margin:6px 6px 0;aspect-ratio:1}.rel .pl{padding:8px 8px 11px}.rel .pl b{font-size:19px}
-.rel .pl i{font-size:14.5px}.rel a>.k{height:100%}
-footer{margin-top:76px;padding:0 22px 60px;text-align:center;color:var(--sub);font-size:15px}
-@media(max-width:560px){.w{padding:0 14px}.deck,.rel{display:grid;grid-template-columns:1fr 1fr;gap:12px}.deck>a,.rel a{width:auto}.k{padding:6px;border-radius:11px}.k .pic{margin:6px 6px 0}.k .pl b{font-size:21px}.deck>a:last-child:nth-child(odd),.rel a:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}header{padding-top:44px}}
-@media(min-width:900px){.open{grid-template-columns:400px 1fr;gap:30px;align-items:start;padding-top:30px}.open .one{position:sticky;top:76px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--bg:#0e0909;--tx:#f3ebe4;--sub:#c9b3aa;--red:#b51a12;--ro:#ff8a78;color-scheme:dark}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font-family:'Gowun Batang',serif;word-break:keep-all;line-height:1.7;font-size:17px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}ul{list-style:none;padding:0}a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.w{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding:72px 0 26px}h1{font-size:clamp(29px,5.4vw,46px);line-height:1.35;text-wrap:balance}.sub{margin-top:10px;color:var(--ro);font-size:clamp(17px,2.4vw,21px)}
+h2{font-size:24px;margin:76px 0 26px}
+.ph{position:relative;display:block;isolation:isolate}
+.ph:before{content:'';position:absolute;inset:0;background:var(--red);transform:translate(12px,12px);clip-path:polygon(0 5%,97% 0,100% 100%,3% 97%);z-index:-1;transition:transform .3s}
+.ph img{display:block;width:100%;aspect-ratio:var(--r,1);object-fit:cover;object-position:50% 20%;clip-path:polygon(0 0,95% 3%,100% 97%,2% 100%)}
+a:hover>.ph:before{transform:translate(18px,18px)}
+.en{font:700 60px/.9 Cinzel,serif;letter-spacing:-.02em;color:#fff;text-shadow:0 3px 22px #000,0 0 8px #000a;white-space:nowrap}
+.ko{display:block;font-size:30px;font-weight:700;line-height:1.35}.ro{display:block;color:var(--ro);font-size:16px;line-height:1.5}
+.big{display:grid;gap:56px}
+.big>a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;position:relative}
+.big .t{padding-left:36px}.big .en{display:block;margin:0 0 22px -92px;position:relative;font-size:clamp(44px,8.4vw,92px)}
+.big>a:nth-child(even) .ph{order:2}.big>a:nth-child(even) .t{padding:0 36px 0 0}.big>a:nth-child(even) .en{margin:0 -92px 22px 0}
+.big>a:nth-child(even) .ph:before{transform:translate(-12px,12px);clip-path:polygon(3% 0,100% 5%,97% 97%,0 100%)}.big>a:nth-child(even) .ph img{clip-path:polygon(5% 3%,100% 0,98% 100%,0 97%)}
+.big .ph{--r:5/4}.big .ko{font-size:38px}.big p{margin-top:14px;font-size:18px}
+.npc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:44px 32px}.npc .ph{--r:4/5}.npc .ko{margin-top:24px;font-size:24px}.npc .ro{color:var(--sub)}
+nav{padding:20px 0 26px}nav .w{display:flex;align-items:center;justify-content:space-between;font-size:16px}nav a{display:inline-block;color:var(--sub);padding:8px 0}nav a:hover{color:#fff}nav span a{margin-left:22px}
+.one{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}.one .t{padding-left:44px;position:relative}
+.one .en{margin:0 0 26px -120px;font-size:var(--z)}.one .ko{font-size:46px;line-height:1.25}.one .ro{font-size:18px}
+.lead{margin-top:18px;font-size:19px}.q{margin-top:18px;padding-left:16px;border-left:3px solid #d8281c;font-size:19px;color:#fff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin-top:20px;font-size:16px}dt{color:var(--sub)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:20px}.two li{padding:7px 0}.two h2{margin:56px 0 12px}
+footer{margin-top:90px;padding:0 24px 60px;text-align:center;color:var(--sub);font-size:15px}
+@media(max-width:700px){.w{padding:0 20px}header{padding:48px 0 10px}h2{margin:60px 0 22px}
+.big>a,.one{display:block;min-width:0}.big .t,.big>a:nth-child(even) .t,.one .t{padding:0}.big .ph{margin-right:12px}.big>a:nth-child(even) .ph{margin:0 0 0 12px}
+.big .en,.big>a:nth-child(even) .en{margin:-38px 0 14px 4px;font-size:62px}.big>a:nth-child(even) .en{text-align:right;margin-right:4px}.big .ko{font-size:32px}
+.npc{grid-template-columns:1fr 1fr;gap:34px 30px;padding-right:10px}.npc .ko{margin-top:20px;font-size:22px}.npc .ro{font-size:15px}
+.one .ph{margin-right:12px}.one .en{margin:-40px 0 16px 4px;font-size:var(--m)}.two{grid-template-columns:1fr}.two h2{margin:46px 0 8px}.one .ko{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.big>a:nth-child(5) .en{font-size:clamp(40px,7.2vw,76px)}
+@media(max-width:700px){.big>a:nth-child(5) .en{font-size:min(13vw,60px)}}
 </style>
 </head>
 <body><div id="app"></div>
@@ -87,11 +85,11 @@ dionysos:{en:'DIONYSOS',n:'디오니소스',r:'포도주의 신',g:3,l:'당신�
 };
 const G=['주요 인물','이오네의 가족','신전 사람들','가까운 신들'],K=Object.keys(C),im=(k,s)=>`img/${C[k].im||k}${s?'_s':''}.jpg`,app=document.getElementById('app');
 const foot='<footer>원작 신화와 다른 작가 피셜이 듬뿍 들어간 작품이에요.<br>신화와 달라도 너그럽게, 즐겁게 즐겨 주세요!</footer>';
-const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'];
-const card=(k,t)=>`<span class="k g${C[k].g}"><span class="in"><span class="pic"><img src="${im(k)}" alt="">${t?'':`<span class="no" aria-hidden="true">${R[K.indexOf(k)]}</span>`}</span><span class="pl"><b>${C[k].n}</b>${t?'':`<em aria-hidden="true">${C[k].en}</em>`}<i>${t||C[k].r}</i></span></span></span>`;
-function home(){app.innerHTML=`<header><h1>전쟁의 신이 처음으로 사랑을 말했다.</h1><p class="sub">내가 아닌 다른 여자에게.</p></header><main class="w">`+G.map((t,g)=>`<h2>${t}</h2><div class="deck${g?'':' big'}">${K.filter(k=>C[k].g==g).map(k=>`<a href="#${k}">${card(k)}</a>`).join('')}</div>`).join('')+'</main>'+foot;document.title='전쟁의 신이 처음으로 사랑을 말했다 | 등장인물'}
-function page(k){const c=C[k],i=K.indexOf(k),p=K[(i+K.length-1)%K.length],n=K[(i+1)%K.length],ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-app.innerHTML=`<nav><div class="w"><a href="#">전체 카드</a><span><a href="#${p}" aria-label="이전 인물 ${C[p].n}">‹ ${C[p].n}</a><a href="#${n}" aria-label="다음 인물 ${C[n].n}">${C[n].n} ›</a></span></div></nav><main class="w"><div class="open"><div class="one">${card(k)}</div><div class="k txt g${c.g}"><div class="in"><p class="lead">${c.l}</p>${c.q?`<p class="q">“${c.q}”</p>`:''}<dl>${c.d.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl><h3>성격</h3>${ul(c.p)}<h3>특이사항</h3>${ul(c.s)}</div></div></div><h2>관계</h2><div class="rel">${c.c.map(x=>`<a href="#${x[0]}">${card(x[0],x[1])}</a>`).join('')}</div></main>`+foot;document.title=c.n+' | 전쟁의 신이 처음으로 사랑을 말했다'}
+const pic=k=>`<span class="ph"><img src="${im(k)}" alt=""></span>`,en=k=>`<span class="en" aria-hidden="true">${C[k].en}</span>`;
+const npc=(k,t)=>`<a href="#${k}">${pic(k)}<b class="ko">${C[k].n}</b><span class="ro">${t||C[k].r}</span></a>`;
+function home(){app.innerHTML=`<main class="w"><header><h1>전쟁의 신이 처음으로 사랑을 말했다.</h1><p class="sub">내가 아닌 다른 여자에게.</p></header>`+G.map((t,g)=>{const l=K.filter(k=>C[k].g==g);return g?`<h2>${t}</h2><div class="npc">${l.map(k=>npc(k)).join('')}</div>`:`<div class="big" style="margin-top:30px">${l.map(k=>`<a href="#${k}">${pic(k)}<span class="t">${en(k)}<b class="ko">${C[k].n}</b><span class="ro">${C[k].r}</span><p>${C[k].l}</p></span></a>`).join('')}</div>`}).join('')+'</main>'+foot;document.title='전쟁의 신이 처음으로 사랑을 말했다 | 등장인물'}
+function page(k){const c=C[k],i=K.indexOf(k),p=K[(i+K.length-1)%K.length],n=K[(i+1)%K.length],ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,L=c.en.length;
+app.innerHTML=`<nav><div class="w"><a href="#">전체 인물</a><span><a href="#${p}" aria-label="이전 인물 ${C[p].n}">‹ ${C[p].n}</a><a href="#${n}" aria-label="다음 인물 ${C[n].n}">${C[n].n} ›</a></span></div></nav><main class="w"><div class="one" style="--z:min(${Math.min(120,Math.floor(720/L))}px,${Math.min(11.5,70/L).toFixed(1)}vw);--m:min(${Math.min(22,112/L).toFixed(1)}vw,110px)">${pic(k)}<div class="t">${en(k).replace('<span','<div').replace('</span','</div')}<h1 class="ko">${c.n}</h1><span class="ro">${c.r}</span><p class="lead">${c.l}</p>${c.q?`<p class="q">${c.q}</p>`:''}<dl>${c.d.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div></div><div class="two"><section><h2>성격</h2>${ul(c.p)}</section><section><h2>특이사항</h2>${ul(c.s)}</section></div><h2>관계</h2><div class="npc">${c.c.map(x=>npc(x[0],x[1])).join('')}</div></main>`+foot;document.title=c.n+' | 전쟁의 신이 처음으로 사랑을 말했다'}
 function go(){const k=location.hash.slice(1);C[k]?page(k):home();scrollTo(0,0)}
 addEventListener('hashchange',go);go();
 </script></body></html>
