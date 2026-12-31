@@ -59,6 +59,17 @@ html:not([data-d]) .one .en{view-transition-name:en}
 ::view-transition-old(sheet){animation:.2s ease-in both oL}::view-transition-new(sheet){animation:.38s .14s cubic-bezier(.2,.7,.2,1) both iR}
 html[data-d=prev]::view-transition-old(sheet){animation-name:oR}html[data-d=prev]::view-transition-new(sheet){animation-name:iL}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+.bn{position:relative;overflow:hidden;height:clamp(560px,56vw,760px);background:#1a0c0a;isolation:isolate}
+.bn .bg{position:absolute;inset:-60px;background:url(img/hero.jpg) 10% 20%/cover;filter:blur(34px) brightness(.38) saturate(1.1);z-index:-3}
+.bn .man{position:absolute;right:max(0px,calc(50% - 760px));top:0;height:100%;aspect-ratio:1;background:url(img/hero.jpg) 50% 0/cover;z-index:-2;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.bn:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 62%,#0e0909),linear-gradient(90deg,#0e0909b0,transparent 60%)}
+.bn .w{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:64px;max-width:1160px}
+.bn h1{width:100%}.bn .a{display:block;width:min(58%,640px);filter:drop-shadow(0 6px 26px #0009)}.bn .k{display:block;width:min(80%,800px);margin:18px 0 0 -8px;filter:drop-shadow(0 2px 10px #000c)}
+.bn .sub{margin:4px 0 0 4px;color:#fff;font-size:clamp(18px,2.2vw,23px);text-shadow:0 2px 10px #000}
+.play{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:14px 30px 15px;background:var(--red);color:#fff;font-size:20px;font-weight:700;line-height:1.4;transition:background .2s}.play:hover{background:#d8281c}.play svg{width:16px;height:18px;fill:#fff}
+@media(min-width:701px) and (max-width:1150px){.bn .man{right:-15vw}.bn .a{width:50%}.bn .k{width:61%}}
+@media(max-width:700px){.bn{height:auto}.bn .man{left:0;right:0;width:100%;height:auto;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}.bn:after{background:linear-gradient(transparent 40vw,#0e0909 108vw)}.bn .w{padding-top:68vw;padding-bottom:30px;align-items:center;text-align:center}.bn .a{width:88%;margin:0 auto}.bn .k{width:calc(100% + 24px);margin:14px -12px 0}.bn .sub{margin:8px 0 0}.play{width:100%;justify-content:center;margin-top:22px}}
 </style>
 </head>
 <body><div id="app"></div>
@@ -104,6 +115,7 @@ dionysos:{en:'DIONYSOS',n:'디오니소스',r:'포도주의 신',g:3,l:'당신�
 };
 const G=['주요 인물','이오네의 가족','신전 사람들','가까운 신들'],K=Object.keys(C),im=(k,s)=>`img/${C[k].im||k}${s?'_s':''}.jpg`,app=document.getElementById('app');
 const foot='<footer>원작 신화와 다른 작가 피셜이 듬뿍 들어간 작품이에요.<br>신화와 달라도 너그럽게, 즐겁게 즐겨 주세요!</footer>';
+const PLAY='https://crack.wrtn.ai/detail/6b3650fd65d1693eea5f6c9f';
 const T={
 ares:[['낙천적','승부욕','장난기','퉁명스러운 걱정'],['전리품 선물','거짓말 못함','전직 바람둥이','꽃잎 묻은 갑옷']],
 ione:[['작은 목소리','돌려 말하기','애정 결핍','조심스러움'],['옷깃 움켜쥐기','당황하면 빨라지는 말','단둘이 있을 때','갑작스러운 병']],
@@ -123,7 +135,7 @@ hephaistos:[['과묵함','정중함'],['불편한 다리','갑옷을 만든 손'
 dionysos:[['나른함'],['말 대신 술 한 잔']]};
 const pic=k=>`<span class="ph"><img src="${im(k)}" alt=""></span>`,en=k=>`<span class="en" aria-hidden="true">${C[k].en}</span>`;
 const npc=(k,t)=>`<a href="#${k}">${pic(k)}<b class="ko">${C[k].n}</b><span class="ro">${t||C[k].r}</span></a>`;
-function home(){app.innerHTML=`<main class="w"><header><h1>전쟁의 신이 처음으로 사랑을 말했다.</h1><p class="sub">내가 아닌 다른 여자에게.</p></header>`+G.map((t,g)=>{const l=K.filter(k=>C[k].g==g);return g?`<h2>${t}</h2><div class="npc">${l.map(k=>npc(k)).join('')}</div>`:`<div class="big" style="margin-top:30px">${l.map(k=>`<a href="#${k}">${pic(k)}<span class="t">${en(k)}<b class="ko">${C[k].n}</b><span class="ro">${C[k].r}</span><p>${C[k].l}</p></span></a>`).join('')}</div>`}).join('')+'</main>'+foot;document.title='전쟁의 신이 처음으로 사랑을 말했다 | 등장인물'}
+function home(){app.innerHTML=`<section class="bn"><div class="bg"></div><div class="man"></div><div class="w"><h1><img class="a" src="img/logo_ares.webp" alt="ARES"><img class="k" src="img/logo_ko.webp" alt="전쟁의 신이 처음으로 사랑을 말했다."></h1><p class="sub">내가 아닌 다른 여자에게.</p><a class="play" href="${PLAY}" target="_blank" rel="noopener"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z"/></svg>플레이 하러가기</a></div></section><main class="w">`+G.map((t,g)=>{const l=K.filter(k=>C[k].g==g);return g?`<h2>${t}</h2><div class="npc">${l.map(k=>npc(k)).join('')}</div>`:`<div class="big" style="margin-top:56px">${l.map(k=>`<a href="#${k}">${pic(k)}<span class="t">${en(k)}<b class="ko">${C[k].n}</b><span class="ro">${C[k].r}</span><p>${C[k].l}</p></span></a>`).join('')}</div>`}).join('')+'</main>'+foot;document.title='전쟁의 신이 처음으로 사랑을 말했다 | 등장인물'}
 function page(k){const c=C[k],i=K.indexOf(k),p=K[(i+K.length-1)%K.length],n=K[(i+1)%K.length],ul=(a,t)=>`<ul>${a.map((x,j)=>`<li><span class="pill">${T[k][t][j]}</span>${x}</li>`).join('')}</ul>`,arw=(q,c,d,l)=>`<a class="ar ${c}" data-d="${d}" href="#${q}" aria-label="${l} 인물 ${C[q].n}"><svg viewBox="0 0 24 24"><path d="${c=='l'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg></a>`,L=c.en.length;
 app.innerHTML=`${arw(p,"l","prev","이전")}${arw(n,"r","next","다음")}<nav><div class="w pg"><a href="#">‹ 전체 인물</a></div></nav><main class="w pg"><div class="one" style="--z:min(${Math.min(120,Math.floor(720/L))}px,${Math.min(11.5,70/L).toFixed(1)}vw);--m:min(${Math.min(22,112/L).toFixed(1)}vw,110px)">${pic(k)}<div class="t">${en(k).replace('<span','<div').replace('</span','</div')}<h1 class="ko">${c.n}</h1><span class="ro">${c.r}</span><p class="lead">${c.l}</p>${c.q?`<p class="q">${c.q}</p>`:''}<dl>${c.d.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div></div><div class="two"><section><h2>성격</h2>${ul(c.p,0)}</section><section><h2>특이사항</h2>${ul(c.s,1)}</section></div><h2>관계</h2><div class="npc">${c.c.map(x=>npc(x[0],x[1])).join('')}</div><div class="pn"><a data-d="prev" href="#${p}"><img src="${im(p,1)}" alt=""><span><i>이전 인물</i><b>${C[p].n}</b></span></a><a data-d="next" href="#${n}"><img src="${im(n,1)}" alt=""><span><i>다음 인물</i><b>${C[n].n}</b></span></a></div></main>`+foot;document.title=c.n+' | 전쟁의 신이 처음으로 사랑을 말했다'}
 let want,cur=null,homeY=0,hit=null,dir=null;
